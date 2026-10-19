@@ -1,0 +1,60 @@
+from agents.divulgador import divulgador_prompt
+from agents.guionista import guionista_prompt
+
+
+def test_guionista_prompt_embeds_idea():
+    prompt = guionista_prompt("satelite")
+    assert '"satelite"' in prompt
+
+
+def test_guionista_prompt_requests_schema_fields():
+    prompt = guionista_prompt("Falcon 9")
+    campos = [
+        "tarjeta_mision",
+        "pasos",
+        "pista_narrada",
+        "opciones",
+        "indice_correcto",
+        "mensaje_acierto",
+        "mensaje_error",
+        "resolucion",
+        "bitacora",
+        "hechos_categoricos",
+    ]
+    for campo in campos:
+        assert campo in prompt
+
+
+def _guion_de_ejemplo():
+    return {
+        "tarjeta_mision": "Una mision de prueba sobre Marte y sus lunas",
+        "pasos": [],
+        "resolucion": "Fin de la mision",
+        "bitacora": "Dato curioso",
+        "hechos_categoricos": ["Marte tiene dos lunas"],
+    }
+
+
+def test_divulgador_prompt_embeds_guion_json():
+    guion = _guion_de_ejemplo()
+    prompt = divulgador_prompt(guion)
+    assert "Una mision de prueba sobre Marte y sus lunas" in prompt
+
+
+def test_divulgador_prompt_embeds_hechos_categoricos():
+    guion = _guion_de_ejemplo()
+    prompt = divulgador_prompt(guion)
+    assert "- Marte tiene dos lunas" in prompt
+
+
+def test_divulgador_prompt_hechos_vacios_usa_fallback():
+    guion = _guion_de_ejemplo()
+    guion["hechos_categoricos"] = []
+    prompt = divulgador_prompt(guion)
+    assert "(el guionista no listo ninguno)" in prompt
+
+
+def test_divulgador_prompt_embeds_catalogo():
+    prompt = divulgador_prompt(_guion_de_ejemplo())
+    assert "Fuentes disponibles para validar" in prompt
+    assert "Datos ya cargados en el catalogo" in prompt
