@@ -20,8 +20,10 @@ Reglas para esta corrida:
    cambio necesario que no está en el ticket y cae en los casos de la regla de
    plan de CLAUDE.md, no lo hagas: anotalo en el resumen final.
 2. **Nada que llame al modelo.** No corras el eval del guionista ni ningún
-   comando que haga llamadas a Gemini, Groq u otro modelo. Dejalo listo para
-   correr y anotá en el resumen el comando exacto.
+   comando que haga llamadas a Gemini, Groq u otro modelo. El último criterio
+   de aceptación del ticket ("el eval del guionista se corrió a mano") lo
+   cierra Facundo después de revisar: marcalo como "pendiente de Facundo" en
+   el resumen y anotá el comando exacto para correrlo.
 3. **Python 3.9.** El código tiene que funcionar en Python 3.9. No uses `match`,
    tipos con `X | Y` ni otra sintaxis de versiones más nuevas.
 4. **Tests.** `pytest tests/ -q` tiene que pasar antes de cada commit. No
