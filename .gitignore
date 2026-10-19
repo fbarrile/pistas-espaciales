@@ -1,0 +1,19 @@
+# Entorno Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secretos
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Temporales de Google Drive
+.tmp.drivedownload/
+.tmp.driveupload/
+
+# Config local de Claude Code (la compartida sí se versiona)
+.claude/settings.local.json
