@@ -20,7 +20,6 @@ from pathlib import Path
 
 from agents.client import crear_cliente, pedir_json
 
-CAMPOS_PASO = ("pista_narrada", "mensaje_acierto", "mensaje_error")
 CAMPOS_PROBLEMA = ("campo", "frase", "tipo", "motivo")
 
 JUEZ_ESTILO_TEMPLATE = """Sos revisor de estilo de "Pistas Espaciales", un juego para chicos
@@ -48,7 +47,12 @@ def _es_texto(valor) -> bool:
 
 
 def textos_a_juzgar(guion: dict) -> list[tuple[str, str]]:
-    """Pares (campo, texto) del texto narrado. Saltea lo que falta."""
+    """Pares (campo, texto) del texto narrado. Saltea lo que falta.
+
+    Por cada paso se juzgan la pista y la devolucion de cada opcion: las
+    devoluciones tambien se narran al chico, asi que entran en el chequeo
+    de lenguaje literal.
+    """
     textos = []
     if _es_texto(guion.get("tarjeta_mision")):
         textos.append(("tarjeta_mision", guion["tarjeta_mision"]))
@@ -56,9 +60,12 @@ def textos_a_juzgar(guion: dict) -> list[tuple[str, str]]:
     for n, paso in enumerate(pasos if isinstance(pasos, list) else [], start=1):
         if not isinstance(paso, dict):
             continue
-        for campo in CAMPOS_PASO:
-            if _es_texto(paso.get(campo)):
-                textos.append((f"paso {n} · {campo}", paso[campo]))
+        if _es_texto(paso.get("pista_narrada")):
+            textos.append((f"paso {n} · pista_narrada", paso["pista_narrada"]))
+        opciones = paso.get("opciones")
+        for m, opcion in enumerate(opciones if isinstance(opciones, list) else [], start=1):
+            if isinstance(opcion, dict) and _es_texto(opcion.get("devolucion")):
+                textos.append((f"paso {n} · opcion {m} · devolucion", opcion["devolucion"]))
     if _es_texto(guion.get("resolucion")):
         textos.append(("resolucion", guion["resolucion"]))
     return textos
