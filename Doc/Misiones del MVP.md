@@ -26,7 +26,7 @@ Nave (narra Bip):
 
 El chico toca DESPEGAR. El porqué de esta nave se cuenta en la Llegada (ver notas).
 
-**Etapa 2: Pistas** (narra Bip) · *borrador: lo reescribe el guionista y lo edita Facundo*
+**Etapa 2: Pistas** (narra Bip) · *borrador: lo reescribe el guionista; Facundo lo revisa antes de mostrarlo a chicos*
 
 En cada acierto la nave avanza un tramo en la ruta y la vista de la Tierra se acerca despacio: planeta → Sudamérica → Argentina.
 
