@@ -34,7 +34,7 @@ Hay pocos juegos educativos sobre el espacio pensados para nivel inicial, y toda
 
 1. Fomentar la curiosidad, la investigación y el conocimiento: que cada misión termine con algo nuevo aprendido y con nuevas preguntas.
 2. Enseñar conceptos básicos del Sistema Solar, el universo y los programas espaciales.
-3. Introducir el pensamiento secuencial (instrucciones paso a paso) como primer contacto con la programación.
+3. Introducir el pensamiento secuencial (instrucciones paso a paso) como primer contacto con la programación. *Fuera del MVP: Programar la ruta salió de la misión hasta revisarlo (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).*
 4. Acompañar la alfabetización temprana: reconocer letras y palabras, leyendo junto a un adulto.
 5. Ofrecer una experiencia accesible y regulada para personas dentro del espectro autista.
 6. Promover una relación sana con las pantallas: sesiones con principio y fin, y actividades fuera de la pantalla.
@@ -97,28 +97,30 @@ El jugador es astronauta, y el juego siempre lo llama por su nombre (o por el de
 
 ## Loop de juego y misiones
 
-Cada misión dura entre 5 y 10 minutos y sigue siempre los mismos seis pasos, que se muestran en una agenda visual en la parte de arriba de la pantalla.
+Cada misión dura entre 5 y 10 minutos y sigue siempre las mismas tres etapas: Inicio, Pistas y Llegada (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)). Lo central del juego es la etapa Pistas: una cadena de 2 o 3 pasos al estilo Carmen Sandiego, donde cada respuesta correcta acerca la nave al destino.
 
 ```mermaid
 flowchart LR
-  A[1. Tarjeta<br/>de misión] --> B[2. Explorar<br/>y juntar pistas]
-  B --> C[3. Elegir<br/>destino]
-  C -->|no coincide| B
-  C -->|coincide| D[4. Conocer<br/>la nave]
-  D --> E[5. Programar<br/>la ruta]
-  E --> F[6. Cumplir la misión<br/>y ganar figurita]
+  A[Inicio<br/>objetivo, nave, despegue] --> B[Paso 1<br/>pista y 3 opciones]
+  B -->|opción incorrecta:<br/>devolución| B
+  B -->|correcta| C[Paso 2<br/>pista y 3 opciones]
+  C -->|opción incorrecta:<br/>devolución| C
+  C -->|correcta| D[Llegada<br/>encargo y figurita]
 ```
 
-Si el chico elige un destino que no coincide, vuelve a explorar con una pista extra: nunca hay derrota.
-
-| Paso | Qué hace el chico | Qué aprende |
+| Etapa | Qué hace el chico | Qué aprende |
 | --- | --- | --- |
-| 1. Tarjeta de misión | Ve el tipo de misión, escucha el encargo y recibe la primera pista | Comprensión de consignas, vocabulario |
-| 2. Explorar | Toca objetos del escenario; cada uno revela una pista | Observación, datos del lugar |
-| 3. Elegir destino | Compara las pistas con 2 o 3 opciones | Deducción, clasificación (color, tamaño, temperatura) |
-| 4. Conocer la nave | Bip presenta la nave de la misión y explica por qué es la indicada para ese destino | Naves reales, historia de la exploración espacial |
-| 5. Programar la ruta | Arma la ruta de la nave con flechas o bloques y la ejecuta | Secuencias, causa y efecto, depuración |
-| 6. Cumplir la misión | Rescata, entrega, fotografía o aterriza; celebra y recibe una figurita con su palabra | Refuerzo de lo aprendido y de la palabra |
+| Inicio | Ve el tipo de misión, escucha el objetivo, conoce la nave y toca DESPEGAR | Comprensión de consignas, vocabulario, naves reales |
+| Pistas | En cada paso escucha una pista y elige entre 3 opciones; la nave avanza un tramo con cada acierto | Deducción, clasificación (color, tamaño, temperatura), datos del lugar |
+| Llegada | Cumple el encargo con un toque (rescata, entrega, fotografía, repara); celebra y recibe una figurita con su palabra | Refuerzo de lo aprendido y de la palabra |
+
+**Reglas de los pasos**
+
+- Cada paso tiene una pista, 3 opciones y una sola opción correcta. Las opciones incorrectas son plausibles, pero ninguna cumple la pista.
+- Cada opción trae su devolución. Si el chico elige una incorrecta, Bip le da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. La opción elegida se pone gris, sin cruces ni sonidos de error, y el chico puede volver a elegir todas las veces que quiera. Nunca hay derrota.
+- Al elegir bien, la nave avanza en la ruta y la vista se acerca despacio al destino.
+
+**La ruta es la agenda visual.** Una sola línea, siempre en el mismo lugar de la pantalla: empieza en la plataforma de despegue (Inicio), tiene un punto por cada paso (Pistas) y termina en el pictograma del encargo (Llegada). El final muestra qué se va a hacer, nunca el destino, para no adelantar la respuesta.
 
 **Estructura del contenido:** las misiones se agrupan en regiones (la Tierra y la Luna, los planetas rocosos, los gigantes gaseosos, más allá del Sistema Solar) y en misiones históricas (el Apolo 11, la Estación Espacial Internacional, los rovers en Marte, los satélites argentinos). Cada región se desbloquea al completar la anterior, pero las ya jugadas se pueden repetir siempre.
 
@@ -133,25 +135,27 @@ El contenido cubre cuatro ejes y se valida con docentes de nivel inicial, para a
 | Sistema Solar | El Sol, los planetas (color, tamaño, frío o calor, si tienen anillos), la Luna y sus fases, el día y la noche |
 | Universo | Qué es una estrella, las constelaciones, los cometas, la Vía Láctea |
 | Programas espaciales | Los astronautas y su trabajo, los cohetes, el Apolo 11, la Estación Espacial Internacional, los rovers en Marte, los satélites argentinos (ARSAT, SAOCOM) y la CONAE |
-| Tecnología | Secuencias, instrucciones, causa y efecto, repetición, corregir errores (depurar) |
+| Tecnología | Secuencias, instrucciones, causa y efecto, repetición, corregir errores (depurar). *Fuera del MVP, junto con Programar la ruta.* |
 
 **Criterio de contenido:** los datos son reales y se simplifican sin volverse falsos. Se evitan los temas que pueden angustiar, como accidentes o animales enviados al espacio.
 
 **Progresión de dificultad**
 
-| Nivel | Pistas | Opciones de destino | Lectura | Programar la nave |
-| --- | --- | --- | --- | --- |
-| 1 | 1 pista, con pictograma y voz | 2 | La palabra aparece debajo del pictograma | 1 a 3 flechas |
-| 2 | 2 pistas | 3 | Pista por letra inicial ("empieza con M") | 4 a 6 flechas |
-| 3 | Pistas combinadas ("rojo" y "tiene un robot") | 3 | Reconocer una palabra entre dos | Bloques de repetición y rutas con obstáculos |
+| Nivel | Pista de cada paso | Opciones por paso | Lectura |
+| --- | --- | --- | --- |
+| 1 | 1 dato, con pictograma y voz | 3 | La palabra aparece debajo del pictograma |
+| 2 | 2 datos | 3 | Pista por letra inicial ("empieza con M") |
+| 3 | Datos combinados ("rojo" y "tiene un robot") | 3 | Reconocer una palabra entre dos |
+
+Programar la nave con flechas o bloques salió del MVP (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).
 
 El juego sugiere subir de nivel cuando el chico completa varias misiones sin ayuda, pero el adulto puede fijar el nivel a mano.
 
 ## Naves de cada misión
 
-En el MVP, cada misión tiene una nave real ya asignada. Después de elegir el destino, Bip presenta la nave y explica por qué es la indicada para ese lugar. Así el chico conoce naves reales y su historia sin tener que tomar otra decisión.
+En el MVP, cada misión tiene una nave real ya asignada. En el Inicio, Bip presenta la nave: es lo que pone la misión en marcha. Así el chico conoce naves reales y su historia sin tener que tomar otra decisión.
 
-La nave se muestra recién cuando el destino es correcto, para no adelantar la respuesta.
+Si explicar por qué se eligió esa nave adelanta el destino, el Inicio solo dice su nombre y el porqué se cuenta en la Llegada. Por ejemplo, en la Misión 1 el Falcon 9 "llevó al espacio a los satélites argentinos SAOCOM", y en la Misión 5 la Europa Clipper "viaja hacia Europa".
 
 **Naves del MVP**
 
@@ -204,7 +208,7 @@ Toda instrucción y toda acción combinan tres elementos: **pictograma** (para q
 
 ```
 +-----------------------------------------+
-|  [agenda: * * o o o]         [PAUSA]    |
+|  [ruta: despegue * o (camara)]  [PAUSA] |
 |                                         |
 |        [pictograma: planeta rojo]       |
 |                                         |
@@ -221,10 +225,10 @@ La accesibilidad es un requisito de base, no un modo aparte: todo el juego se di
 
 | Área | Requisitos |
 | --- | --- |
-| Previsibilidad | Agenda visual siempre visible; avisos antes de cada transición ("En un ratito vamos a despegar"); la interfaz no cambia entre misiones; la estructura de cada misión es fija |
+| Previsibilidad | Agenda visual (la ruta) siempre visible; avisos antes de cada transición ("En un ratito vamos a despegar"); la interfaz no cambia entre misiones; la estructura de cada misión es fija |
 | Cuidado sensorial | Sin destellos, sin sonidos fuertes repentinos, sin sustos; volúmenes separados para música, efectos y voz; modo con animaciones reducidas y colores suaves |
 | Lenguaje | Frases literales y cortas, sin ironías, metáforas ni dobles sentidos; las emociones se muestran con la cara y se nombran |
-| Sin presión | Sin tiempo límite ni derrota; el error recibe una respuesta amable con otra pista; se puede pausar en cualquier momento y retomar en el mismo punto |
+| Sin presión | Sin tiempo límite ni derrota; el error recibe una devolución amable que enseña algo de la opción elegida; se puede pausar en cualquier momento y retomar en el mismo punto |
 | Autorregulación | Botón de "rincón tranquilo" (una pantalla calma con estrellas y respiración guiada); aviso suave cuando se cumple el tiempo de juego que definió el adulto |
 | Intereses especiales | Modo enciclopedia para profundizar cuanto quiera en cada planeta o misión |
 | Motricidad | Botones grandes (mínimo 60 px) y separados; solo toques simples, sin gestos complejos ni arrastres obligatorios |
@@ -279,9 +283,9 @@ Al crear un perfil, el adulto elige si juega una persona sola o un grupo, por ej
 
 Como en las tripulaciones reales, donde cada astronauta tiene una tarea, en el modo grupal cada chico tiene un rol:
 
-- **Piloto:** programa la ruta de la nave.
+- **Piloto:** toca DESPEGAR en el Inicio y hace la acción final de la Llegada.
 - **Lectora o lector:** lee las palabras junto al docente.
-- **Exploradora o explorador:** toca los objetos para encontrar pistas.
+- **Exploradora o explorador:** toca la opción que eligió el grupo en cada paso.
 - **Guardiana o guardián de preguntas:** anota las preguntas del grupo.
 
 Los roles rotan en cada misión y la agenda visual muestra a quién le toca. A un chico dentro del espectro, el docente le puede asignar un rol fijo o el que le resulte más cómodo.
@@ -352,9 +356,9 @@ Hay dos formas de implementarlo:
 | ID | Requerimiento | Prioridad |
 | --- | --- | --- |
 | RF1 | Perfiles individuales o de grupo (hasta 6 por dispositivo), con el nombre del chico o del equipo, grabado por el adulto o el grupo | Alta |
-| RF2 | Misiones con la estructura fija de seis pasos y la agenda visual | Alta |
-| RF3 | Pistas con pictograma, palabra y voz; botón para repetir | Alta |
-| RF4 | Minijuego de programación de la ruta con flechas y bloques | Alta |
+| RF2 | Misiones con la estructura fija de tres etapas (Inicio, Pistas, Llegada) y la ruta como agenda visual | Alta |
+| RF3 | Pistas con pictograma, palabra y voz; 3 opciones por paso, cada una con su devolución; botón para repetir | Alta |
+| RF4 | Minijuego de programación de la ruta con flechas y bloques (fuera del MVP, ver ADR 0001) | Baja |
 | RF5 | Guardado automático y retomar en el mismo punto | Alta |
 | RF6 | Álbum de figuritas con datos e historias reales, y enciclopedia | Alta |
 | RF7 | Panel del adulto: ajustes, límite de tiempo, progreso y preguntas anotadas | Alta |
@@ -382,7 +386,7 @@ Hay dos formas de implementarlo:
 
 ## MVP, roadmap, riesgos y preguntas abiertas
 
-**Alcance del MVP:** 5 misiones en nivel 1, de lo más cercano a lo más lejano (la Tierra, la Estación Espacial, la Luna, Marte y Europa, una luna de Júpiter). Son de cuatro tipos (foto, entrega, rescate y reparación) y cada una tiene una nave real asignada. Incluye los requerimientos RF1 a RF13, con los modos solo y en grupo y la narración en español. Alcanza para validar la mecánica, la claridad de los pictogramas y la experiencia sensorial. El detalle de cada misión está en [Misiones del MVP](Misiones%20del%20MVP.md).
+**Alcance del MVP:** 5 misiones en nivel 1, de lo más cercano a lo más lejano (la Tierra, la Estación Espacial, la Luna, Marte y Europa, una luna de Júpiter). Son de cuatro tipos (foto, entrega, rescate y reparación) y cada una tiene una nave real asignada. Incluye los requerimientos RF1 a RF13, salvo RF4, con los modos solo y en grupo y la narración en español. Alcanza para validar la mecánica, la claridad de los pictogramas y la experiencia sensorial. El detalle de cada misión está en [Misiones del MVP](Misiones%20del%20MVP.md).
 
 **Roadmap**
 
@@ -391,7 +395,7 @@ Hay dos formas de implementarlo:
 | 0. Descubrimiento | Entrevistas con familias, docentes y terapeutas; vocabulario de pictogramas | Lista de palabras y acciones aprobada |
 | 1. Prototipo | Una misión ("Lumi en Marte") en papel o clickeable | Pruebas con 8 a 10 chicos, incluidos chicos del espectro |
 | 2. MVP | Primera región jugable en tablet | Piloto en 2 o 3 jardines o centros durante 4 semanas |
-| 3. Expansión | Niveles 2 y 3, planetas gigantes, misiones históricas, hangar con elección libre de nave, Bip con inteligencia artificial (a evaluar) | Métricas de éxito del piloto |
+| 3. Expansión | Niveles 2 y 3, revisar si vuelve Programar la ruta, planetas gigantes, misiones históricas, hangar con elección libre de nave, Bip con inteligencia artificial (a evaluar) | Métricas de éxito del piloto |
 | 4. Escala | Más idiomas, pictogramas propios, modo aula | Adopción institucional |
 
 **Riesgos**
@@ -401,7 +405,8 @@ Hay dos formas de implementarlo:
 | Los perfiles del espectro son muy diversos: lo que calma a un chico puede molestar a otro | Ajustes sensoriales amplios y pruebas con perfiles distintos |
 | Los pictogramas no se entienden sin explicación | Probar el vocabulario antes de producir el arte final |
 | La licencia de ARASAAC impide un uso comercial | Definir el modelo de negocio temprano; pictogramas propios si hace falta |
-| El minijuego de programación es difícil para chicos de 4 años | Empezar con 1 a 3 flechas y ofrecer una ayuda visual paso a paso |
+| El minijuego de programación es difícil para chicos de 4 años | Salió del MVP. Si vuelve, empezar con 1 a 3 flechas y ofrecer una ayuda visual paso a paso |
+| Una opción incorrecta también cumple la pista (por ejemplo, Uruguay también tiene un sol en la bandera) | El divulgador cruza cada opción incorrecta contra la pista de su paso |
 | Errores o simplificaciones excesivas en el contenido científico | Revisión por un divulgador o una institución científica |
 | El reconocimiento de voz entiende mal a chicos pequeños | Pictogramas y escritura del adulto como alternativas; la voz nunca es la única forma |
 | Bip da una respuesta incorrecta o confusa | Banco de respuestas revisado en el MVP; la inteligencia artificial solo después, con reglas y registro que el adulto puede revisar |

@@ -1,49 +1,81 @@
 # Misiones del MVP
 
-Las cinco misiones del MVP van de lo más cercano a lo más lejano: la Tierra, la Estación Espacial, la Luna, Marte y una luna de Júpiter. Todas siguen los seis pasos del PRD: tarjeta de misión, explorar, elegir destino, conocer la nave, programar la ruta y cumplir la misión. Los textos entre comillas son los que narra el juego; están escritos para nivel 1. En ellos, \[nombre\] es el nombre de la persona o del equipo, y las frases con "vos" se graban también con "ustedes" para el modo grupal.
+Las cinco misiones del MVP van de lo más cercano a lo más lejano: la Tierra, la Estación Espacial, la Luna, Marte y una luna de Júpiter. Todas siguen las tres etapas del PRD: Inicio, Pistas y Llegada (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)). En la etapa Pistas hay una cadena de 2 o 3 pasos: cada paso tiene una pista y 3 opciones, y una sola es correcta. Cada opción trae su devolución.
+
+La Misión 1 ya está escrita en el formato nuevo. Las Misiones 2 a 5 siguen en el formato anterior (seis pasos, pista extra, 2 opciones) y están pendientes de pasar a tres etapas.
+
+Los textos entre comillas son los que narra el juego; están escritos para nivel 1. En ellos, \[nombre\] es el nombre de la persona o del equipo, y las frases con "vos" se graban también con "ustedes" para el modo grupal.
 
 ## Misión 1: La primera foto del satélite
 
 El o la astronauta lleva al espacio un satélite que saca fotos, y la primera foto tiene que ser de nuestro país. Las dos ideas se combinan: el satélite es el motivo y la foto de Argentina es el lugar a encontrar.
 
-**Tipo:** Foto · **Destino:** la órbita de la Tierra, sobre Argentina · **Nave:** cohete Falcon 9 · **Duración:** 6 a 8 minutos
+**Tipo:** Foto · **Destino:** la órbita de la Tierra, sobre Argentina · **Nave:** cohete Falcon 9 · **Pasos:** 2 · **Duración:** 5 a 7 minutos
 
-**1. Tarjeta de misión** (narra Lumi)
+**Ruta:** despegue → paso 1 → paso 2 → pictograma de la cámara (el encargo, no el destino).
 
-> "Hola, \[nombre\]. Hoy vamos a llevar un satélite al espacio. Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. Su primera foto tiene que ser de nuestro país. Busquemos pistas para encontrarlo."
+**Etapa 1: Inicio**
 
-**2. Explorar** (Centro de Control)
+Objetivo (narra Lumi):
 
-| Objeto que toca | Pista narrada | Palabra |
-| --- | --- | --- |
-| Mapa en la pared | "Nuestro país tiene montañas muy altas de un lado. Se llaman los Andes." | MONTAÑA |
-| Foto de un pingüino | "Abajo de nuestro país hay hielo y pingüinos." | HIELO |
-| Vaso de agua | "Nuestro país tiene un río muy ancho, de color marrón." | RÍO |
-| Pista extra, si hace falta | "La bandera de nuestro país es celeste y blanca, con un sol." | SOL |
+> "Hola, \[nombre\]. Hoy vamos a llevar un satélite al espacio. Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. Su primera foto tiene que ser de nuestro país. Vamos a responder preguntas para encontrarlo."
 
-**3. Elegir destino:** dos vistas de la Tierra desde el espacio. Una muestra Sudamérica con Argentina resaltada (montañas y hielo al sur). La otra muestra África con Egipto resaltado (desierto amarillo). Respuesta: ARGENTINA.
+Nave (narra Bip):
 
-**4. Conocer la nave**
+> "Vamos en el cohete Falcon 9. Un cohete sirve para subir cosas al espacio. En un ratito vamos a despegar."
 
-> "Vamos en el cohete Falcon 9. Un cohete sirve para subir cosas al espacio. Este cohete llevó al espacio a los satélites argentinos SAOCOM."
+El chico toca DESPEGAR. El porqué de esta nave se cuenta en la Llegada (ver notas).
 
-**5. Programar la ruta:** 3 flechas (arriba, arriba, derecha) para despegar y entrar en órbita.
+**Etapa 2: Pistas** (narra Bip) · *borrador: lo reescribe el guionista y lo edita Facundo*
 
-**6. Cumplir la misión:** el satélite se separa del cohete y el chico toca el botón de la cámara.
+En cada acierto la nave avanza un tramo en la ruta y la vista de la Tierra se acerca despacio: planeta → Sudamérica → Argentina.
 
-> "El satélite ya da vueltas alrededor de la Tierra. ¡Mirá su primera foto! Es Argentina. Este satélite ayuda a las personas que cultivan alimentos a saber si la tierra tiene agua."
+*Paso 1: el continente*
 
-**Figuritas:** el satélite SAOCOM y el cohete Falcon 9. Dato para el álbum: *"Los satélites SAOCOM son argentinos. Miden el agua que hay en la tierra."*
+> Pista: "Nuestro país está en la parte de abajo de la Tierra. Cerca hay mucho hielo y pingüinos. ¿Dónde está nuestro país?"
 
-**Palabras nuevas:** SATÉLITE, FOTO, ARGENTINA, MONTAÑA, HIELO, RÍO.
+| Opción | Devolución |
+| --- | --- |
+| SUDAMÉRICA ✓ | "¡Sí! Nuestro país está en Sudamérica. Sudamérica está en la parte de abajo de la Tierra." |
+| EUROPA | "Europa está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo." |
+| ASIA | "Casi toda Asia está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo." |
+
+*Paso 2: el país*
+
+> Pista: "La bandera de nuestro país es celeste y blanca. En el medio tiene un sol. ¿Cuál es nuestro país?"
+
+| Opción | Devolución |
+| --- | --- |
+| ARGENTINA ✓ | "¡Sí! Es Argentina. La bandera de Argentina es celeste y blanca, con un sol." |
+| BRASIL | "La bandera de Brasil es verde, amarilla y azul. No tiene un sol." |
+| COLOMBIA | "La bandera de Colombia es amarilla, azul y roja. No tiene un sol." |
+
+**Etapa 3: Llegada**
+
+El satélite se separa del cohete y el chico toca el botón de la cámara.
+
+> "El satélite ya da vueltas alrededor de la Tierra. ¡Mirá su primera foto! Es Argentina. Este satélite ayuda a las personas que cultivan alimentos a saber si el suelo tiene agua."
+>
+> "¿Sabés por qué vinimos en este cohete? Porque el Falcon 9 llevó al espacio a los satélites argentinos SAOCOM."
+
+**Figuritas:** el satélite SAOCOM y el cohete Falcon 9. Dato para el álbum: *"Los satélites SAOCOM son argentinos. Miden el agua que hay en el suelo."*
+
+**Palabras nuevas:** SATÉLITE, FOTO, ARGENTINA, HIELO, SOL (pendiente de validar).
 
 **Notas:**
 
 - Hay un aviso antes del despegue. El sonido del cohete es suave y se puede silenciar; la cuenta regresiva es opcional.
+- El porqué del Falcon 9 ("satélites argentinos") adelanta la respuesta del paso 2. Por eso se cuenta en la Llegada y no en el Inicio.
+- Ninguna opción incorrecta cumple la pista de su paso. Por eso salieron estas pistas del formato anterior: "montañas muy altas" (África, Europa y Colombia también tienen), "río muy ancho" (Egipto tiene el Nilo) y "hielo y pingüinos" como pista de país (Chile también). Uruguay no puede ser opción del paso 2: su bandera también es celeste y blanca, con un sol.
+- "Arriba" y "abajo" de la Tierra se refieren a cómo se ve en la pantalla, con el norte arriba. Hay que revisarlo con el divulgador.
+- "La tierra" se cambió por "el suelo", para no confundirla con la Tierra, el planeta.
+- El dato del Falcon 9 y los SAOCOM está pendiente de verificar. Se puede jugar en el prototipo, pero no mostrar a chicos hasta verificarlo.
 - El país debería ser configurable si el juego se usa fuera de Argentina.
 - El eclipse, el equinoccio y la salida del sol son difíciles de convertir en un lugar a encontrar y son abstractos a los 4 años. Quedan como figuritas o para misiones de niveles superiores.
 
 ## Misión 2: Fruta para la Estación Espacial
+
+> Formato anterior, pendiente de pasar a tres etapas (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).
 
 El o la astronauta lleva fruta fresca y dibujos de los chicos a Ana y Tomás, dos astronautas que viven en la Estación Espacial. Para eso tiene que encontrar la Estación Espacial entre las otras cosas que dan vueltas alrededor de la Tierra.
 
@@ -85,6 +117,8 @@ El o la astronauta lleva fruta fresca y dibujos de los chicos a Ana y Tomás, do
 - Cambio respecto del PRD: la nave pasa de Crew Dragon a Dragon de carga, que es la versión que lleva provisiones.
 
 ## Misión 3: La cámara del Apolo 11
+
+> Formato anterior, pendiente de pasar a tres etapas (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).
 
 Los astronautas del Apolo 11 dejaron en la Luna sus cámaras de fotos, y el o la astronauta tiene que encontrar el lugar donde aterrizaron para rescatar una. La historia se apoya en un hecho real: dejaron las cámaras para que la nave pesara menos al volver y se trajeron solo los rollos de fotos. Por eso el juego dice "dejaron" y no "olvidaron": es más literal y es verdad.
 
@@ -128,6 +162,8 @@ Los astronautas del Apolo 11 dejaron en la Luna sus cámaras de fotos, y el o la
 
 ## Misión 4: El rover sin batería
 
+> Formato anterior, pendiente de pasar a tres etapas (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).
+
 Un rover que explora Marte se quedó sin energía. El o la astronauta lo encuentra gracias a las últimas fotos que mandó, le limpia los paneles y le pone una batería nueva. El rover, Rodi, es un personaje del juego inspirado en los rovers reales Spirit y Opportunity, que funcionaban con paneles solares.
 
 **Tipo:** Reparación (tipo nuevo) · **Destino:** al lado del volcán Monte Olimpo, en Marte · **Nave:** Mars 2020 · **Duración:** 7 a 9 minutos
@@ -168,6 +204,8 @@ Un rover que explora Marte se quedó sin energía. El o la astronauta lo encuent
 - Tipo de misión nuevo, Reparación: hay que sumarlo a la tabla de tipos del PRD, con su pictograma y su color.
 
 ## Misión 5: ¿Dónde está Lumi?
+
+> Formato anterior, pendiente de pasar a tres etapas (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).
 
 Es la misión final y la más larga. Lumi manda mensajes con pistas y el o la astronauta la sigue en tres partes, desde Marte hasta Europa, una luna de Júpiter. Para que no genere angustia, Lumi no está perdida: está jugando a las escondidas y quiere que la encuentren.
 
@@ -219,7 +257,7 @@ Después, Lumi y \[nombre\] vuelven juntos al Centro de Control.
 
 | # | Misión | Tipo | Destino | Nave | Palabras nuevas |
 | --- | --- | --- | --- | --- | --- |
-| 1 | La primera foto del satélite | Foto | Órbita de la Tierra, sobre Argentina | Falcon 9 | SATÉLITE, FOTO, ARGENTINA, MONTAÑA, HIELO, RÍO |
+| 1 | La primera foto del satélite | Foto | Órbita de la Tierra, sobre Argentina | Falcon 9 | SATÉLITE, FOTO, ARGENTINA, HIELO, SOL |
 | 2 | Fruta para la Estación Espacial | Entrega | Estación Espacial Internacional | Dragon de carga | ESTACIÓN, FRUTA, ASTRONAUTA, PANEL, LUZ |
 | 3 | La cámara del Apolo 11 | Rescate | Mar de la Tranquilidad, Luna | Orion | LUNA, MAR, HUELLA, CÁMARA, BANDERA |
 | 4 | El rover sin batería | Reparación | Monte Olimpo, Marte | Mars 2020 | MARTE, ROVER, VOLCÁN, POLVO, BATERÍA |
@@ -230,6 +268,7 @@ En total son unas 26 palabras y unos 40 minutos de juego repartidos en 5 misione
 **Datos a verificar con fuentes oficiales antes de producir los textos**
 
 - [ ] El Falcon 9 llevó al espacio a los satélites SAOCOM 1A y 1B, y SAOCOM mide la humedad del suelo (CONAE).
+- [ ] Misión 1: Sudamérica está en el hemisferio sur y Europa y casi toda Asia en el norte; las banderas de Brasil y Colombia no tienen sol.
 - [ ] La Estación Espacial mide lo mismo que una cancha de fútbol y se ve de noche desde la Tierra (NASA).
 - [ ] El Apolo 11 dejó cámaras en la Luna y trajo los rollos de fotos (NASA).
 - [ ] Qué dice hoy la NASA sobre la nave Orion y las misiones Artemis con astronautas.
