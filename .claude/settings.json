@@ -1,10 +1,18 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pytest tests/*)"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {
         "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": "pytest tests/ -q 2>&1 | tail -20" }
+          {
+            "type": "command",
+            "command": "python3 -m pytest tests/ -q 2>&1 | tail -20"
+          }
         ]
       }
     ]
