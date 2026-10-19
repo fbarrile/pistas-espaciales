@@ -26,7 +26,7 @@ Cada paso tiene una pista y exactamente 3 opciones. Una sola opcion es
 la correcta. Las otras dos son plausibles, pero ninguna opcion
 incorrecta cumple la pista.
 
-Cada opcion trae su propia devolucion, que es lo que dice el personaje
+Cada opcion trae su propia devolucion, que es lo que dice Bip
 despues de que el chico elige esa opcion:
 - Para la opcion correcta: una devolucion que confirma por que es
   correcta, con carinio.
@@ -42,9 +42,9 @@ Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
     {{
       "pista_narrada": "una pista que da informacion y plantea que hay que elegir",
       "opciones": [
-        {{"texto": "opcion A", "devolucion": "lo que dice el personaje si eligen la opcion A"}},
-        {{"texto": "opcion B", "devolucion": "lo que dice el personaje si eligen la opcion B"}},
-        {{"texto": "opcion C", "devolucion": "lo que dice el personaje si eligen la opcion C"}}
+        {{"texto": "opcion A", "devolucion": "lo que dice Bip si eligen la opcion A"}},
+        {{"texto": "opcion B", "devolucion": "lo que dice Bip si eligen la opcion B"}},
+        {{"texto": "opcion C", "devolucion": "lo que dice Bip si eligen la opcion C"}}
       ],
       "indice_correcto": 0
     }}

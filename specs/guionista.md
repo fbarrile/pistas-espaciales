@@ -25,9 +25,9 @@ Un JSON con esta forma exacta, sin texto antes ni después:
     {
       "pista_narrada": "una pista que da información y plantea qué hay que elegir",
       "opciones": [
-        {"texto": "opción A", "devolucion": "lo que dice el personaje si eligen A"},
-        {"texto": "opción B", "devolucion": "lo que dice el personaje si eligen B"},
-        {"texto": "opción C", "devolucion": "lo que dice el personaje si eligen C"}
+        {"texto": "opción A", "devolucion": "lo que dice Bip si eligen A"},
+        {"texto": "opción B", "devolucion": "lo que dice Bip si eligen B"},
+        {"texto": "opción C", "devolucion": "lo que dice Bip si eligen C"}
       ],
       "indice_correcto": 0
     }
