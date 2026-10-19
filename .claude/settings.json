@@ -1,9 +1,6 @@
 {
   "permissions": {
     "allow": [
-      "Bash(ls /Applications | grep -i -E \"docker|orbstack|colima|rancher\"; ls /usr/local/bin/docker /opt/homebrew/bin/docker ~/.docker/bin/docker ~/.orbstack/bin/docker 2>&1; which colima podman 2>&1)",
-      "Read(//Applications/**)",
-      "Read(//usr/local/bin/**)",
       "Bash(python3 -m pytest tests/*)"
     ]
   },
