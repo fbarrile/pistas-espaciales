@@ -26,7 +26,7 @@ Cada paso tiene una `pista_narrada`, exactamente 3 `opciones` y el `indice_corre
 }
 ```
 
-La **devolución** es lo que dice el personaje después de elegir una opción. Para la correcta, confirma por qué lo es; para una incorrecta, da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. No hay "mensaje de acierto" ni "mensaje de error" por paso — esos campos del formato viejo desaparecen y los reemplaza la devolución de cada opción. El contrato completo del guionista está en [`specs/guionista.md`](specs/guionista.md).
+La **devolución** es lo que dice Bip después de elegir una opción. Para la correcta, confirma por qué lo es; para una incorrecta, da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. No hay "mensaje de acierto" ni "mensaje de error" por paso — esos campos del formato viejo desaparecen y los reemplaza la devolución de cada opción. El contrato completo del guionista está en [`specs/guionista.md`](specs/guionista.md).
 
 ## Reglas de contenido
 
