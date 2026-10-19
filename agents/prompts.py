@@ -14,7 +14,7 @@ Reglas de estilo, siempre:
 - Frases cortas, tono calmo y amable.
 - Nada que pueda angustiar: evitar palabras como "perdido" o "muerto";
   preferir formas como "apagado", "jugando a las escondidas".
-- El texto narrado lo dice un personaje del juego (Lumi o Bip), con carinio.
+- El texto narrado lo dice un personaje del juego (Lumi o Bip), con cariño.
 
 Idea suelta para una mision nueva: "{idea}"
 
@@ -29,10 +29,10 @@ incorrecta cumple la pista.
 Cada opcion trae su propia devolucion, que es lo que dice Bip
 despues de que el chico elige esa opcion:
 - Para la opcion correcta: una devolucion que confirma por que es
-  correcta, con carinio.
+  correcta, con cariño.
 - Para cada opcion incorrecta: una devolucion con un dato real sobre
   esa opcion que la diferencia de la pista. El error tambien ensenia:
-  no reganies ni digas "mal", conta algo cierto de esa opcion.
+  no regañes ni digas "mal", conta algo cierto de esa opcion.
 
 Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
 
