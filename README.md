@@ -6,9 +6,27 @@ Este repositorio contiene el prototipo de la **Etapa 1 (contenido)**: agentes qu
 
 ## Cómo funciona el juego
 
-- Cada misión es una cadena de 2-3 pistas.
-- Cada pista trae sus propias opciones de elección múltiple, estilo Carmen Sandiego.
-- Elegir bien revela la pista siguiente. No se juntan pistas para elegir al final: cada paso es una decisión.
+- Cada misión es una cadena de 2-3 **pasos**.
+- Cada paso trae una **pista** narrada y exactamente **3 opciones** de elección múltiple, estilo Carmen Sandiego. Una sola opción es la correcta.
+- Elegir bien revela el paso siguiente. No se juntan pistas para elegir al final: cada paso es una decisión.
+
+### Formato del paso
+
+Cada paso tiene una `pista_narrada`, exactamente 3 `opciones` y el `indice_correcto` (la posición, empezando en 0, de la única opción correcta). Cada opción es un objeto con su `texto` y su `devolucion`:
+
+```json
+{
+  "pista_narrada": "...",
+  "opciones": [
+    {"texto": "opción A", "devolucion": "lo que dice Bip si eligen A"},
+    {"texto": "opción B", "devolucion": "lo que dice Bip si eligen B"},
+    {"texto": "opción C", "devolucion": "lo que dice Bip si eligen C"}
+  ],
+  "indice_correcto": 0
+}
+```
+
+La **devolución** es lo que dice Bip después de elegir una opción. Para la correcta, confirma por qué lo es; para una incorrecta, da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. No hay "mensaje de acierto" ni "mensaje de error" por paso — esos campos del formato viejo desaparecen y los reemplaza la devolución de cada opción. El contrato completo del guionista está en [`specs/guionista.md`](specs/guionista.md).
 
 ## Reglas de contenido
 
@@ -24,7 +42,7 @@ idea suelta → Guionista → guion → Divulgador científico → veredictos
                           Doc/fuentes-oficiales-universo.md
 ```
 
-- **Guionista** (agente, produce): devuelve tarjeta de misión, pasos con pistas y opciones, resolución, bitácora y lista de hechos categóricos.
+- **Guionista** (agente, produce): devuelve tarjeta de misión, pasos (cada uno con su pista y 3 opciones con devolución), resolución, bitácora y lista de hechos categóricos. Contrato completo en [`specs/guionista.md`](specs/guionista.md).
 - **Divulgador científico** (agente, evalúa): valida cada hecho contra las fuentes oficiales. Hecho simple → `aprobado` o `no_verificable`. Superlativo o comparación → revisión humana.
 - **Experto en autismo** y **Docente de nivel inicial**: son humanos por ahora. No se automatizan porque todavía no hay una fuente documentada real.
 

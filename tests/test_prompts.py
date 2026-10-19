@@ -14,15 +14,38 @@ def test_guionista_prompt_requests_schema_fields():
         "pasos",
         "pista_narrada",
         "opciones",
+        "texto",
+        "devolucion",
         "indice_correcto",
-        "mensaje_acierto",
-        "mensaje_error",
         "resolucion",
         "bitacora",
         "hechos_categoricos",
     ]
     for campo in campos:
         assert campo in prompt
+
+
+def test_guionista_prompt_pide_3_opciones_una_sola_correcta():
+    prompt = " ".join(guionista_prompt("satelite").split())
+    assert "3 opciones" in prompt
+    assert "una sola opcion es" in prompt.lower()
+    assert "ninguna opcion incorrecta cumple la pista" in prompt
+
+
+def test_guionista_prompt_pide_devolucion_por_opcion():
+    prompt = guionista_prompt("satelite")
+    # Cada opcion del esquema pide su propia devolucion.
+    assert prompt.count('"devolucion"') >= 3
+    assert "opcion correcta" in prompt and "opcion incorrecta" in prompt
+
+
+def test_guionista_prompt_prohibe_el_formato_viejo():
+    prompt = guionista_prompt("satelite")
+    # Los campos viejos solo pueden aparecer como prohibicion explicita,
+    # nunca como parte del esquema que se pide.
+    assert "No uses los campos viejos" in prompt
+    assert '"mensaje_acierto": "lo que se dice' not in prompt
+    assert '"mensaje_error": "pista extra' not in prompt
 
 
 def _guion_de_ejemplo():

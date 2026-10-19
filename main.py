@@ -18,6 +18,7 @@ import sys
 from agents.client import crear_cliente
 from agents.divulgador import generar_veredictos
 from agents.guionista import generar_guion
+from evals.validacion import validar_guion
 
 
 def jugar_pasos(guion: dict):
@@ -29,17 +30,21 @@ def jugar_pasos(guion: dict):
         print(paso.get("pista_narrada", ""))
         opciones = paso.get("opciones", [])
         for idx, op in enumerate(opciones):
-            print(f"  {idx + 1}. {op}")
+            print(f"  {idx + 1}. {op.get('texto', '')}")
         while True:
             try:
                 elegido = int(input("Elegi una opcion (numero): ")) - 1
             except ValueError:
                 elegido = -1
+            if not 0 <= elegido < len(opciones):
+                print("Elegí un número de la lista.")
+                continue
+            # La devolucion de la opcion elegida ocupa el lugar del viejo
+            # mensaje de acierto/error: siempre se muestra.
+            print(opciones[elegido].get("devolucion", ""))
             if elegido == paso.get("indice_correcto"):
-                print(paso.get("mensaje_acierto", "¡Bien!"))
                 break
-            else:
-                print(paso.get("mensaje_error", "No es esa, probá de nuevo."))
+            # Si la opcion es incorrecta, se repite el mismo paso.
 
     print("\n--- RESOLUCION ---")
     print(guion.get("resolucion", ""))
@@ -71,6 +76,15 @@ def main():
 
     print("\nGenerando guion...")
     guion = generar_guion(client, idea)
+
+    # Un guion mal formado no se recorre: jugar_pasos asume la forma nueva
+    # del paso y con otra forma se cae o repite un paso sin fin.
+    errores = validar_guion(guion)
+    if errores:
+        print("\nEl guion no tiene la forma esperada:")
+        for error in errores:
+            print(f"  - {error}")
+        sys.exit(1)
 
     jugar_pasos(guion)
 

@@ -3,7 +3,8 @@
     "allow": [
       "Bash(ls /Applications | grep -i -E \"docker|orbstack|colima|rancher\"; ls /usr/local/bin/docker /opt/homebrew/bin/docker ~/.docker/bin/docker ~/.orbstack/bin/docker 2>&1; which colima podman 2>&1)",
       "Read(//Applications/**)",
-      "Read(//usr/local/bin/**)"
+      "Read(//usr/local/bin/**)",
+      "Bash(python3 -m pytest tests/*)"
     ]
   },
   "hooks": {
@@ -13,7 +14,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -m pytest tests/ -q 2>&1 | tail -20"
+            "command": "python3 -m pytest tests/ -q 2>&1 | tail -20"
           }
         ]
       }

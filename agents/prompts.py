@@ -6,7 +6,7 @@ Gemini vive en agents/guionista.py y agents/divulgador.py.
 """
 
 GUIONISTA_TEMPLATE = """Sos el guionista de "Pistas Espaciales", un juego de deduccion
-espacial para chicos desde los 4 anios, con foco en accesibilidad para
+espacial para chicos desde los 4 años, con foco en accesibilidad para
 el espectro autista.
 
 Reglas de estilo, siempre:
@@ -14,13 +14,25 @@ Reglas de estilo, siempre:
 - Frases cortas, tono calmo y amable.
 - Nada que pueda angustiar: evitar palabras como "perdido" o "muerto";
   preferir formas como "apagado", "jugando a las escondidas".
-- El texto narrado lo dice un personaje del juego (Lumi o Bip), con carinio.
+- El texto narrado lo dice un personaje del juego (Lumi o Bip), con cariño.
 
 Idea suelta para una mision nueva: "{idea}"
 
 El corazon del juego es una cadena de decisiones, como en Carmen
 Sandiego: cada pista viene con su propia pregunta de opcion multiple,
 y elegir bien te lleva a la pista siguiente.
+
+Cada paso tiene una pista y exactamente 3 opciones. Una sola opcion es
+la correcta. Las otras dos son plausibles, pero ninguna opcion
+incorrecta cumple la pista.
+
+Cada opcion trae su propia devolucion, que es lo que dice Bip
+despues de que el chico elige esa opcion:
+- Para la opcion correcta: una devolucion que confirma por que es
+  correcta, con cariño.
+- Para cada opcion incorrecta: una devolucion con un dato real sobre
+  esa opcion que la diferencia de la pista. El error tambien enseña:
+  no regañes ni digas "mal", conta algo cierto de esa opcion.
 
 Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
 
@@ -29,10 +41,12 @@ Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
   "pasos": [
     {{
       "pista_narrada": "una pista que da informacion y plantea que hay que elegir",
-      "opciones": ["opcion A", "opcion B", "opcion C"],
-      "indice_correcto": 0,
-      "mensaje_acierto": "lo que se dice al elegir bien",
-      "mensaje_error": "pista extra suave si elige mal, sin reganiar"
+      "opciones": [
+        {{"texto": "opcion A", "devolucion": "lo que dice Bip si eligen la opcion A"}},
+        {{"texto": "opcion B", "devolucion": "lo que dice Bip si eligen la opcion B"}},
+        {{"texto": "opcion C", "devolucion": "lo que dice Bip si eligen la opcion C"}}
+      ],
+      "indice_correcto": 0
     }}
   ],
   "resolucion": "texto que cierra la mision una vez acertados todos los pasos",
@@ -40,9 +54,13 @@ Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
   "hechos_categoricos": ["cada afirmacion verificable que incluiste arriba, en tus propias palabras, una por linea"]
 }}
 
+"indice_correcto" es la posicion (empezando en 0) de la unica opcion
+correcta dentro de "opciones".
+
 La lista "pasos" debe tener entre 2 y 3 elementos, apoyados en
 informacion real y verificable, con opciones incorrectas plausibles,
-no absurdas."""
+no absurdas. No uses los campos viejos "mensaje_acierto" ni
+"mensaje_error": su lugar lo ocupa la devolucion de cada opcion."""
 
 
 DIVULGADOR_TEMPLATE = """Sos el divulgador cientifico de "Pistas Espaciales". Tu trabajo
