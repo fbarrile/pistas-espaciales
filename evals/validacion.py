@@ -2,17 +2,33 @@
 
 Funcion pura, sin red: recibe el dict y devuelve una lista de errores
 (vacia = guion valido). La forma sale de agents/prompts.py::GUIONISTA_TEMPLATE.
+
+Formato del paso (contrato nuevo, ADR 0001 / GLOSSARY): una pista, 3
+opciones exactas y un indice_correcto. Cada opcion es un objeto con
+'texto' y 'devolucion'. No existe el formato viejo (mensaje_acierto /
+mensaje_error en el paso): su lugar lo ocupa la devolucion de cada opcion.
 """
 
 CAMPOS_TEXTO = ("tarjeta_mision", "resolucion", "bitacora")
-CAMPOS_TEXTO_PASO = ("pista_narrada", "mensaje_acierto", "mensaje_error")
+CAMPOS_TEXTO_OPCION = ("texto", "devolucion")
+CAMPOS_VIEJOS_PASO = ("mensaje_acierto", "mensaje_error")
 MIN_PASOS = 2
 MAX_PASOS = 3
-MIN_OPCIONES = 2
+OPCIONES_POR_PASO = 3
 
 
 def _es_texto(valor) -> bool:
     return isinstance(valor, str) and valor.strip() != ""
+
+
+def _validar_opcion(opcion, n: int, m: int) -> list[str]:
+    if not isinstance(opcion, dict):
+        return [f"paso {n}: opcion {m} no es un objeto"]
+    errores = []
+    for campo in CAMPOS_TEXTO_OPCION:
+        if not _es_texto(opcion.get(campo)):
+            errores.append(f"paso {n}: opcion {m} '{campo}' falta o esta vacio")
+    return errores
 
 
 def _validar_paso(paso, n: int) -> list[str]:
@@ -20,16 +36,24 @@ def _validar_paso(paso, n: int) -> list[str]:
         return [f"paso {n}: no es un objeto"]
 
     errores = []
-    for campo in CAMPOS_TEXTO_PASO:
-        if not _es_texto(paso.get(campo)):
-            errores.append(f"paso {n}: '{campo}' falta o esta vacio")
+    if not _es_texto(paso.get("pista_narrada")):
+        errores.append(f"paso {n}: 'pista_narrada' falta o esta vacio")
+
+    # El formato viejo (un mensaje de acierto o de error por paso) ya no
+    # se acepta: la devolucion de cada opcion ocupa ese lugar.
+    for campo in CAMPOS_VIEJOS_PASO:
+        if campo in paso:
+            errores.append(
+                f"paso {n}: '{campo}' es del formato viejo; usa la devolucion de cada opcion"
+            )
 
     opciones = paso.get("opciones")
-    if not isinstance(opciones, list) or len(opciones) < MIN_OPCIONES:
-        errores.append(f"paso {n}: 'opciones' debe ser una lista de al menos {MIN_OPCIONES}")
+    if not isinstance(opciones, list) or len(opciones) != OPCIONES_POR_PASO:
+        errores.append(f"paso {n}: 'opciones' debe ser una lista de exactamente {OPCIONES_POR_PASO}")
         opciones = None
-    elif not all(_es_texto(o) for o in opciones):
-        errores.append(f"paso {n}: 'opciones' tiene elementos vacios o que no son texto")
+    else:
+        for m, opcion in enumerate(opciones, start=1):
+            errores.extend(_validar_opcion(opcion, n, m))
 
     indice = paso.get("indice_correcto")
     # bool es subclase de int: True no es un indice valido.

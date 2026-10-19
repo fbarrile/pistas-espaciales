@@ -28,11 +28,13 @@ def _guion_con_hecho(hecho: str) -> dict:
     """Guion minimo y valido: pistas neutras sin datos, y un solo hecho
     en la bitacora, para que el veredicto no sea ambiguo."""
     paso = {
-        "pista_narrada": "Bip ve dos botones en la nave. ¿Qué botón apretamos?",
-        "opciones": ["el botón azul", "el botón verde"],
+        "pista_narrada": "Bip ve tres botones en la nave. ¿Qué botón apretamos?",
+        "opciones": [
+            {"texto": "el botón azul", "devolucion": "El botón azul prende una luz."},
+            {"texto": "el botón verde", "devolucion": "El botón verde abre una ventana."},
+            {"texto": "el botón rojo", "devolucion": "El botón rojo hace sonar la bocina."},
+        ],
         "indice_correcto": 0,
-        "mensaje_acierto": "¡Muy bien! Se prendió una luz.",
-        "mensaje_error": "Probemos con el otro botón, con calma.",
     }
     return {
         "tarjeta_mision": "Hola, soy Lumi. Hoy vamos a jugar con los botones de la nave.",
