@@ -18,6 +18,7 @@ import sys
 from agents.client import crear_cliente
 from agents.divulgador import generar_veredictos
 from agents.guionista import generar_guion
+from evals.validacion import validar_guion
 
 
 def jugar_pasos(guion: dict):
@@ -75,6 +76,15 @@ def main():
 
     print("\nGenerando guion...")
     guion = generar_guion(client, idea)
+
+    # Un guion mal formado no se recorre: jugar_pasos asume la forma nueva
+    # del paso y con otra forma se cae o repite un paso sin fin.
+    errores = validar_guion(guion)
+    if errores:
+        print("\nEl guion no tiene la forma esperada:")
+        for error in errores:
+            print(f"  - {error}")
+        sys.exit(1)
 
     jugar_pasos(guion)
 
