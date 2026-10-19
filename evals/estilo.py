@@ -23,7 +23,7 @@ from agents.client import crear_cliente, pedir_json
 CAMPOS_PROBLEMA = ("campo", "frase", "tipo", "motivo")
 
 JUEZ_ESTILO_TEMPLATE = """Sos revisor de estilo de "Pistas Espaciales", un juego para chicos
-desde los 4 anios, con foco en accesibilidad para el espectro autista.
+desde los 4 años, con foco en accesibilidad para el espectro autista.
 
 La regla de estilo es:
 - Lenguaje literal. Sin metaforas (ej.: "la Luna es un queso").

@@ -6,7 +6,7 @@ Gemini vive en agents/guionista.py y agents/divulgador.py.
 """
 
 GUIONISTA_TEMPLATE = """Sos el guionista de "Pistas Espaciales", un juego de deduccion
-espacial para chicos desde los 4 anios, con foco en accesibilidad para
+espacial para chicos desde los 4 años, con foco en accesibilidad para
 el espectro autista.
 
 Reglas de estilo, siempre:
@@ -31,7 +31,7 @@ despues de que el chico elige esa opcion:
 - Para la opcion correcta: una devolucion que confirma por que es
   correcta, con cariño.
 - Para cada opcion incorrecta: una devolucion con un dato real sobre
-  esa opcion que la diferencia de la pista. El error tambien ensenia:
+  esa opcion que la diferencia de la pista. El error tambien enseña:
   no regañes ni digas "mal", conta algo cierto de esa opcion.
 
 Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
