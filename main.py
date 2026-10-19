@@ -29,17 +29,21 @@ def jugar_pasos(guion: dict):
         print(paso.get("pista_narrada", ""))
         opciones = paso.get("opciones", [])
         for idx, op in enumerate(opciones):
-            print(f"  {idx + 1}. {op}")
+            print(f"  {idx + 1}. {op.get('texto', '')}")
         while True:
             try:
                 elegido = int(input("Elegi una opcion (numero): ")) - 1
             except ValueError:
                 elegido = -1
+            if not 0 <= elegido < len(opciones):
+                print("Elegí un número de la lista.")
+                continue
+            # La devolucion de la opcion elegida ocupa el lugar del viejo
+            # mensaje de acierto/error: siempre se muestra.
+            print(opciones[elegido].get("devolucion", ""))
             if elegido == paso.get("indice_correcto"):
-                print(paso.get("mensaje_acierto", "¡Bien!"))
                 break
-            else:
-                print(paso.get("mensaje_error", "No es esa, probá de nuevo."))
+            # Si la opcion es incorrecta, se repite el mismo paso.
 
     print("\n--- RESOLUCION ---")
     print(guion.get("resolucion", ""))
