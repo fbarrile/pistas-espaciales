@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          { "type": "command", "command": "pytest tests/ -q 2>&1 | tail -20" }
+        ]
+      }
+    ]
+  }
+}
