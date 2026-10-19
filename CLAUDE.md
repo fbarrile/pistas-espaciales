@@ -41,9 +41,10 @@ Misiones del MVP.md.
   comportamiento, no toques la spec.
 
 ## Stack
-- Agentes en Python. Proveedor del modelo: Groq (SDK `groq`), modelo
-  `llama-3.3-70b-versatile`. La constante del modelo vive en
-  agents/client.py, no repetida en cada script.
+- Agentes en Python. Proveedor del modelo: en transición. El código usa
+  Gemini (SDK `google-genai`); Groq (SDK `groq`, modelo
+  `llama-3.3-70b-versatile`) está en evaluación. La constante del
+  modelo vive en agents/client.py, no repetida en cada script.
 - agents/ — cliente y lógica de cada agente.
 - evals/ — evals con llamado real al modelo (run_guionista.py,
   run_divulgador.py, estilo.py). Consumen cuota — no corren solos.
@@ -59,10 +60,32 @@ Misiones del MVP.md.
   — no los ignores si fallan, arreglalos antes de seguir.
 - Los evals con red (evals/run_*.py, evals/estilo.py) NO corren solos.
   Corrélos a mano antes de cerrar la tarea, uno por agente tocado.
-- Entrá en plan mode vos mismo (Shift+Tab) antes de pedir una tarea si
-  el cambio: toca más de un archivo en agents/ o evals/, cambia la
+- Antes de implementar, el cambio tiene que tener un plan aprobado por
+  Facundo si: toca más de un archivo en agents/ o evals/, cambia la
   firma de una función existente, agrega o saca una dependencia, o
   toca algo descripto en specs/. Un typo, un mensaje de error o un
   comentario no lo necesitan.
+  - En una sesión interactiva, el plan es plan mode (Shift+Tab).
+  - En un ticket que salió de /to-tickets, el ticket es el plan
+    aprobado. Si al implementarlo aparece un cambio que no está en el
+    ticket y cae en alguno de los casos de arriba, no lo hagas:
+    dejalo anotado en el resumen final para que Facundo decida.
 - Commit con mensaje que referencia qué spec motivó el cambio, no solo
   "fix" o "update".
+
+## Agent skills
+
+### Issue tracker
+
+Las issues viven en GitHub Issues (fbarrile/pistas-espaciales), con el
+CLI `gh`. Ver `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Etiquetas por defecto: needs-triage, needs-info, ready-for-agent,
+ready-for-human, wontfix. Ver `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Un solo contexto: `GLOSSARY.md` y `docs/adr/` en la raíz. Ver
+`docs/agents/domain.md`.
