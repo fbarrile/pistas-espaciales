@@ -20,4 +20,4 @@ __pycache__/
 node_modules/
 
 #Evals
-evals/resultados/
+evals/resultados*/
