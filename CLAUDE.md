@@ -18,6 +18,7 @@ Misiones del MVP.md.
 - Nunca las palabras "perdido"/"muerto" (ni sus variantes de género y
   número). Preferir "apagado", "jugando a las escondidas".
 - El texto lo narra Lumi o Bip.
+- Todo texto en español, incluidos los prompts, va con tildes y eñes.
 
 ## Arquitectura de agentes (Etapa 1: contenido)
 - Guionista (agente, produce): recibe una idea suelta, devuelve
