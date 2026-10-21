@@ -63,18 +63,18 @@ En este paso, "opciones" es una lista plana de 3 objetos, cada uno con
 
 [EJEMPLO_PASO]
 {{
-  "pista_narrada": "Bip dice: ¡Hola! Estamos cerca de un planeta que tiene dos lunas. Una luna se llama Fobos. La otra luna se llama Deimos. ¿Cuál es ese planeta?",
+  "pista_narrada": "Estamos cerca de un planeta que tiene dos lunas. Una luna se llama Fobos. La otra luna se llama Deimos. ¿Cuál es ese planeta?",
   "opciones": [
     {{"texto": "Marte", "devolucion": "¡Muy bien! Marte tiene dos lunas: Fobos y Deimos. Llegamos al planeta correcto."}},
     {{"texto": "La Tierra", "devolucion": "La Tierra tiene una sola luna, que se llama Luna. El planeta de las dos lunas es Marte."}},
-    {{"texto": "Júpiter", "devolucion": "Júpiter tiene una luna de hielo que se llama Europa. No tiene a Fobos ni a Deimos como Marte."}}
+    {{"texto": "Júpiter", "devolucion": "Júpiter tiene muchas lunas, no solo dos. Fobos y Deimos son lunas de Marte."}}
   ],
   "indice_correcto": 0
 }}
 [/EJEMPLO_PASO]
 
-En el ejemplo, "opciones" es una lista de 3 objetos, uno por opcion, no
-una lista que contiene otra lista. Copia esa forma plana en cada paso.
+En el ejemplo, "opciones" es una lista de 3 objetos, uno por opción, no
+una lista que contiene otra lista. Copiá esa forma plana en cada paso.
 
 La lista "pasos" debe tener entre 2 y 3 elementos, apoyados en
 informacion real y verificable, con opciones incorrectas plausibles,
