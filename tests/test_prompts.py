@@ -60,7 +60,7 @@ def _extraer_ejemplo_paso(prompt):
 
 
 def test_guionista_prompt_trae_ejemplo_de_paso_con_opciones_planas():
-    paso = _extraer_ejemplo_paso(guionista_prompt("satelite"))
+    paso = _extraer_ejemplo_paso(guionista_prompt("satélite"))
     # "opciones" es una lista plana de 3 objetos, no una lista que contiene una lista.
     assert isinstance(paso["opciones"], list)
     assert len(paso["opciones"]) == 3
@@ -72,7 +72,7 @@ def test_guionista_prompt_trae_ejemplo_de_paso_con_opciones_planas():
 
 
 def test_guionista_prompt_ejemplo_no_usa_palabras_que_angustian():
-    paso = _extraer_ejemplo_paso(guionista_prompt("satelite"))
+    paso = _extraer_ejemplo_paso(guionista_prompt("satélite"))
     texto = json.dumps(paso, ensure_ascii=False).lower()
     prohibidas = (
         "perdido", "perdida", "perdidos", "perdidas",
