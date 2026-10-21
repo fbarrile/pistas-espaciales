@@ -8,8 +8,8 @@ projects:
 milestone:	
 issue-type:	
 parent:	
-sub-issues:	fbarrile/pistas-espaciales#2, fbarrile/pistas-espaciales#3, fbarrile/pistas-espaciales#4, fbarrile/pistas-espaciales#5, fbarrile/pistas-espaciales#6
-sub-issues-completed:	0/5
+sub-issues:	fbarrile/pistas-espaciales#2, fbarrile/pistas-espaciales#3, fbarrile/pistas-espaciales#4, fbarrile/pistas-espaciales#5, fbarrile/pistas-espaciales#6, fbarrile/pistas-espaciales#7
+sub-issues-completed:	1/6
 blocked-by:	
 blocking:	
 number:	1
