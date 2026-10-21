@@ -9,7 +9,7 @@ from google.genai import types
 # Se puede cambiar sin tocar el código: GEMINI_MODEL=otro-modelo python main.py
 # Si da error de modelo no encontrado, mirar los nombres vigentes en
 # ai.google.dev/gemini-api/docs/models
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 
 def crear_cliente(api_key: str) -> genai.Client:
