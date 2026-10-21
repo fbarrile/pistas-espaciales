@@ -57,6 +57,25 @@ Devolve SOLO un JSON con esta forma exacta, sin texto antes ni despues:
 "indice_correcto" es la posicion (empezando en 0) de la unica opcion
 correcta dentro de "opciones".
 
+Ejemplo de UN paso completo, ya resuelto, para que copies la forma.
+En este paso, "opciones" es una lista plana de 3 objetos, cada uno con
+"texto" y "devolucion". No es una lista que contiene otra lista adentro:
+
+[EJEMPLO_PASO]
+{{
+  "pista_narrada": "Bip dice: ¡Hola! Estamos cerca de un planeta que tiene dos lunas. Una luna se llama Fobos. La otra luna se llama Deimos. ¿Cuál es ese planeta?",
+  "opciones": [
+    {{"texto": "Marte", "devolucion": "¡Muy bien! Marte tiene dos lunas: Fobos y Deimos. Llegamos al planeta correcto."}},
+    {{"texto": "La Tierra", "devolucion": "La Tierra tiene una sola luna, que se llama Luna. El planeta de las dos lunas es Marte."}},
+    {{"texto": "Júpiter", "devolucion": "Júpiter tiene una luna de hielo que se llama Europa. No tiene a Fobos ni a Deimos como Marte."}}
+  ],
+  "indice_correcto": 0
+}}
+[/EJEMPLO_PASO]
+
+En el ejemplo, "opciones" es una lista de 3 objetos, uno por opcion, no
+una lista que contiene otra lista. Copia esa forma plana en cada paso.
+
 La lista "pasos" debe tener entre 2 y 3 elementos, apoyados en
 informacion real y verificable, con opciones incorrectas plausibles,
 no absurdas. No uses los campos viejos "mensaje_acierto" ni
