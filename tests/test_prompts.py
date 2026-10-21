@@ -65,15 +65,9 @@ def test_guionista_prompt_trae_ejemplo_de_paso_con_opciones_planas():
     assert isinstance(paso["opciones"], list)
     assert len(paso["opciones"]) == 3
     assert all(isinstance(o, dict) for o in paso["opciones"])
-    assert all(not isinstance(o, list) for o in paso["opciones"])
-    # Metido en un guion minimo valido, el ejemplo pasa validar_guion.
-    guion = {
-        "tarjeta_mision": "Mision de ejemplo",
-        "pasos": [paso, paso],
-        "resolucion": "Fin de la mision",
-        "bitacora": "Dato curioso",
-        "hechos_categoricos": ["Marte tiene dos lunas"],
-    }
+    # Metido en un guion mínimo válido, el ejemplo pasa validar_guion.
+    guion = _guion_de_ejemplo()
+    guion["pasos"] = [paso, paso]
     assert validar_guion(guion) == []
 
 
