@@ -118,7 +118,7 @@ Doc/               Documentos de diseño y fuentes
 - [Misiones del MVP](Doc/Misiones%20del%20MVP.md)
 - [Sistema multi-agente (Etapa 1)](Doc/Sistema%20multi-agente%20-%20Juego%20Astronautas%20(Etapa%201%20Contenido)%20(1).md)
 - [Fuentes oficiales del universo](Doc/fuentes-oficiales-universo.md)
-- [Catálogo de fuentes](Doc/Cat%C3%A1logo%20de%20fuentes%20(1).md)
+- [Catálogo de hechos](Doc/catalogo-de-hechos.md)
 
 ## Problemas frecuentes
 

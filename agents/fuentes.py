@@ -4,7 +4,7 @@ En vez de tener el catalogo duplicado a mano en Python, lo armamos
 leyendo directamente los .md que son la fuente de verdad del proyecto:
 
 - Doc/fuentes-oficiales-universo.md: lista de fuentes disponibles.
-- Doc/Catálogo de fuentes (1).md: hechos categoricos ya validados.
+- Doc/catalogo-de-hechos.md: hechos categoricos ya validados.
 
 El parseo es texto plano sobre tablas Markdown (sin dependencias
 nuevas) porque estos documentos son chicos y de formato estable.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 DOC_DIR = Path(__file__).resolve().parent.parent / "Doc"
 FUENTES_OFICIALES_MD = DOC_DIR / "fuentes-oficiales-universo.md"
-CATALOGO_DATOS_MD = next(DOC_DIR.glob("Cat*logo de fuentes*.md"))
+CATALOGO_DATOS_MD = DOC_DIR / "catalogo-de-hechos.md"
 
 HEADING_DATOS_VALIDADOS = "## Catálogo de datos validados (primer lote)"
 
