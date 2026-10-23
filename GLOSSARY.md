@@ -57,3 +57,10 @@ Lo que Bip dice después de que el astronauta elige una opción. Si la
 opción es incorrecta, da un dato real sobre esa opción que la
 diferencia de la pista: el error también enseña.
 _Evitar_: mensaje de error, pista extra, corrección
+
+**Catálogo de hechos**:
+El registro de hechos científicos ya confirmados
+(Doc/catalogo-de-hechos.md). Un hecho entra al contenido del juego solo
+si está en el catálogo. Un hecho nuevo se verifica primero en las
+fuentes oficiales y recién entonces se agrega.
+_Evitar_: catálogo de fuentes, fuentes oficiales (es otra lista)
