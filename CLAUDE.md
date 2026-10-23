@@ -53,8 +53,11 @@ Misiones del MVP.md.
   Corren solos en cada edición (ver hook).
 
 ## Fuentes
-- fuentes-oficiales-universo.md son las únicas fuentes válidas para el
-  divulgador científico. No inventar datos aunque suenen razonables.
+- Doc/catalogo-de-hechos.md es el registro de hechos confirmados. Un
+  hecho entra al contenido del juego solo si está en el catálogo.
+- fuentes-oficiales-universo.md es la lista de fuentes donde verificar
+  un hecho nuevo. Un hecho nuevo se verifica ahí y, recién entonces, se
+  agrega al catálogo.
 
 ## Flujo de desarrollo
 - Los tests de tests/ corren solos (hook PostToolUse) en cada edición
@@ -71,8 +74,7 @@ Misiones del MVP.md.
     aprobado. Si al implementarlo aparece un cambio que no está en el
     ticket y cae en alguno de los casos de arriba, no lo hagas:
     dejalo anotado en el resumen final para que Facundo decida.
-- Commit con mensaje que referencia qué spec motivó el cambio, no solo
-  "fix" o "update".
+- El mensaje referencia el ticket (#N) o la spec que motivó el cambio.
 
 ## Agent skills
 
