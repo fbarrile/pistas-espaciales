@@ -1,4 +1,4 @@
-"""Centro de Control — Etapa 1, con Gemini.
+"""Centro de Control — pipeline editorial, con Gemini.
 
 Mismo sistema de dos agentes que armamos en el artifact de Claude
 (guionista -> divulgador cientifico), corriendo contra la API de

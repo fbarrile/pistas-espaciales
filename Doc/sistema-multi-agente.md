@@ -1,4 +1,4 @@
-# Sistema multi-agente — Juego Astronautas (Etapa 1: Contenido)
+# Sistema multi-agente — Juego Astronautas (pipeline editorial)
 
 Sep 23, 2026 · @Facundo
 
@@ -8,18 +8,18 @@ Este documento consolida el diseño de un sistema multi-agente para *Juego Astro
 
 El objetivo real detrás de este proyecto no es solo terminar el juego: es aprender a diseñar y operar un sistema multi-agente de punta a punta, usando el desarrollo del juego como vehículo concreto. Facundo es, por ahora, el único humano en el loop.
 
-Este documento cubre únicamente la **Etapa 1: producción y validación de contenido** (guiones, misiones, diseño). La Etapa 2 (traducir ese contenido a software jugable) queda fuera de alcance por ahora, ver la sección de próximos pasos.
+Este documento cubre únicamente el **pipeline editorial**: la producción y validación de misiones (guiones, paquetes de misión, diseño). El motor, que reproduce esas misiones, queda fuera de alcance por ahora, ver la sección de próximos pasos.
 
-## Las dos etapas y la frontera entre ellas
+## Pipeline editorial, motor y publicación
 
-El flujo completo del proyecto se separa en dos etapas con distinto ritmo, distinto tipo de falla, y distinta gente (humana o agente) mirando cada una:
+El proyecto se separa en dos partes, cada una en su repo (ver [ADR 0002](../docs/adr/0002-paquetes-de-mision-y-dos-repos.md) y [arquitectura](../docs/arquitectura.md)):
 
-1. **Contenido** — llevar la idea a algo concreto y validado: guiones, misiones, diseño visual, datos.
-2. **Desarrollo** — traducir ese contenido validado en software jugable: historias de ingeniería, arquitectura, implementación.
+1. **Pipeline editorial** (repo Misiones): lleva una idea a un paquete de misión revisado: guion, archivo de misión, hechos y visuales.
+2. **Motor** (repo Motor): reproduce cualquier paquete de misión válido.
 
-La frontera entre las dos etapas es un gate de calidad, no un traspaso automático: nada pasa de Contenido a Desarrollo sin haber sido aprobado por la cadena de evaluadores de la Etapa 1 (ver siguiente sección). Este documento cubre en detalle solo la Etapa 1.
+El control de calidad no está entre las dos partes: el motor puede reproducir un borrador para probarlo. Está en la **publicación**: un paquete pasa a `publicada` solo después de pasar por la cadena de evaluadores (ver siguiente sección), con todos sus hechos verificados. Este documento cubre en detalle solo el pipeline editorial.
 
-## Roles de la Etapa 1
+## Roles del pipeline editorial
 
 | Rol | Tipo | Qué hace |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ La frontera entre las dos etapas es un gate de calidad, no un traspaso automáti
 
 ## Flujo de evaluación en cadena
 
-Guionista / Diseño → Divulgador científico (agente) → Experto en autismo (humano) → Docente de nivel inicial (humano) → aprobado, pasa a Etapa 2
+Guionista / Diseño → Divulgador científico (agente) → Experto en autismo (humano) → Docente de nivel inicial (humano) → aprobado: publicación
 
 **Orden por costo, de más barato a más caro:** el agente evalúa primero porque es rápido y no consume tiempo humano. Solo si los datos son correctos pasa a revisión humana, para no gastar el tiempo escaso de una persona en contenido que ya tiene un error de base.
 
@@ -45,7 +45,7 @@ Este es el mismo principio que un test unitario corriendo antes que un test end-
 
 Por ahora, el feedback de cada evaluador (agente o humano) pasa por un chequeo humano único: Facundo. Es él quien interpreta el rechazo y decide el siguiente paso, en vez de que el sistema reintente automáticamente con el guionista o el diseño.
 
-Es una decisión deliberadamente conservadora para esta etapa del proyecto: el sistema no tiene todavía suficiente criterio documentado como para resolver rechazos sin supervisión. A medida que el catálogo de criterio (ver abajo) madure, este punto de control se puede ir corriendo.
+Es una decisión deliberadamente conservadora para este momento del proyecto: el sistema no tiene todavía suficiente criterio documentado como para resolver rechazos sin supervisión. A medida que el catálogo de criterio (ver abajo) madure, este punto de control se puede ir corriendo.
 
 ## Catálogo de criterio
 
@@ -65,10 +65,10 @@ A medida que ese catálogo crezca y se vuelva confiable, la frontera de automati
 - Regla de validación: hecho categórico simple aprobado si aparece confirmado, no verificable si no aparece en ninguna fuente.
 - Superlativo o comparación va siempre a revisión humana, respaldado o no, porque el riesgo es de matiz científico.
 - Investigación de fuentes reales documentadas para autismo y pedagogía de nivel inicial, antes de poder diseñar esos dos evaluadores como agentes.
-- El diseño completo de la Etapa 2 (Product manager, Arquitecto, Desarrollo), todavía sin abordar.
+- El diseño de los roles del motor (Product manager, Arquitecto, Desarrollo), todavía sin abordar.
 
 ## Próximos pasos
 
-1. Diseñar la Etapa 2: roles de Product manager, Arquitecto y Desarrollo, y cómo se relaciona con la Etapa 1.
+1. Diseñar los roles del motor: Product manager, Arquitecto y Desarrollo, y cómo se relacionan con el pipeline editorial.
 2. Investigar fuentes documentadas reales para accesibilidad en autismo y pedagogía de nivel inicial (guías de diseño, estándares de comunicación aumentativa, currícula), para poder eventualmente convertir esos dos roles humanos en evaluadores agente.
 3. Definir las fuentes concretas contra las que valida el divulgador científico.

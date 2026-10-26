@@ -14,7 +14,7 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 
 **Ruta:** despegue → paso 1 → paso 2 → pictograma de la cámara (el encargo, no el destino).
 
-**Etapa 1: Inicio**
+**Inicio**
 
 Objetivo (narra Lumi):
 
@@ -26,7 +26,7 @@ Nave (narra Bip):
 
 El chico toca DESPEGAR. El porqué de esta nave se cuenta en la Llegada (ver notas).
 
-**Etapa 2: Pistas** (narra Bip) · *borrador: lo reescribe el guionista; Facundo lo revisa antes de mostrarlo a chicos*
+**Pistas** (narra Bip) · *borrador: lo reescribe el guionista; Facundo lo revisa antes de mostrarlo a chicos*
 
 En cada acierto la nave avanza un tramo en la ruta y la vista de la Tierra se acerca despacio: planeta → Sudamérica → Argentina.
 
@@ -50,7 +50,7 @@ En cada acierto la nave avanza un tramo en la ruta y la vista de la Tierra se ac
 | BRASIL | "La bandera de Brasil es verde, amarilla y azul. No tiene un sol." |
 | COLOMBIA | "La bandera de Colombia es amarilla, azul y roja. No tiene un sol." |
 
-**Etapa 3: Llegada**
+**Llegada**
 
 El satélite se separa del cohete y el chico toca el botón de la cámara.
 

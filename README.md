@@ -2,7 +2,7 @@
 
 Juego de deducción espacial para chicos desde los 4 años, con foco en accesibilidad para el espectro autista. Los textos los narran **Lumi** y **Bip**.
 
-Este repositorio contiene el prototipo de la **Etapa 1 (contenido)**: agentes que generan y validan los guiones de las misiones.
+Este repositorio contiene el prototipo del **pipeline editorial**: agentes que generan y validan los guiones de las misiones.
 
 ## Cómo funciona el juego
 
@@ -34,7 +34,7 @@ La **devolución** es lo que dice Bip después de elegir una opción. Para la co
 - Frases cortas, tono calmo y amable.
 - Nunca usar "perdido" ni "muerto". Preferir "apagado" o "jugando a las escondidas".
 
-## Arquitectura (Etapa 1)
+## Arquitectura (pipeline editorial)
 
 Flujo de `main.py`:
 
@@ -127,7 +127,7 @@ Doc/               Documentos de diseño y fuentes
 
 - [PRD](Doc/PRD.md)
 - [Misiones del MVP](Doc/Misiones%20del%20MVP.md)
-- [Sistema multi-agente (Etapa 1)](Doc/Sistema%20multi-agente%20-%20Juego%20Astronautas%20(Etapa%201%20Contenido)%20(1).md)
+- [Sistema multi-agente (pipeline editorial)](Doc/sistema-multi-agente.md)
 - [Fuentes oficiales del universo](Doc/fuentes-oficiales-universo.md)
 - [Catálogo de hechos](Doc/catalogo-de-hechos.md)
 

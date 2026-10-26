@@ -100,6 +100,13 @@ motor que ya existe no podría reproducir el archivo nuevo. El motor
 rechaza los formatos que no conoce.
 _Evitar_: versión de la misión
 
+**Pipeline editorial**:
+El proceso que lleva una idea a un paquete de misión revisado: el
+guionista escribe, el divulgador y el juez de estilo revisan, y
+Facundo decide. Termina en la publicación.
+_Evitar_: Etapa 1, etapa de contenido, contenido (como nombre del
+proceso)
+
 **Motor**:
 El juego que reproduce cualquier paquete de misión válido. No contiene
 misiones: las recibe.

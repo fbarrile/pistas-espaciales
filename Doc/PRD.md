@@ -177,7 +177,7 @@ Datos escritos de memoria: hay que verificarlos con fuentes oficiales (NASA, ESA
 - Las fichas cuentan logros y evitan los accidentes.
 - Cada nave nueva se suma como figurita al álbum.
 
-**Próximas etapas:** un hangar donde el chico elige la nave entre las que ya conoce. Tendría una nave favorita que se elige con un toque y un desafío opcional: *"¿Qué nave fue de verdad a este lugar?"*. Naves candidatas para sumar: la Vostok 1, la Crew Dragon, el transbordador espacial, la Soyuz, la Voyager 1 y el cohete argentino Tronador II, que desarrolla la CONAE.
+**Próximas fases:** un hangar donde el chico elige la nave entre las que ya conoce. Tendría una nave favorita que se elige con un toque y un desafío opcional: *"¿Qué nave fue de verdad a este lugar?"*. Naves candidatas para sumar: la Vostok 1, la Crew Dragon, el transbordador espacial, la Soyuz, la Voyager 1 y el cohete argentino Tronador II, que desarrolla la CONAE.
 
 ## Formato: pictogramas, lectura y voz
 
@@ -241,7 +241,7 @@ La accesibilidad es un requisito de base, no un modo aparte: todo el juego se di
 - Pictogramas propios: cargar los que el chico ya usa en su casa o en terapia.
 - Nivel de dificultad, duración de la sesión y ajustes sensoriales.
 
-**Validación:** revisión con una terapista ocupacional, una fonoaudióloga y docentes de educación especial, más pruebas con familias en cada etapa.
+**Validación:** revisión con una terapista ocupacional, una fonoaudióloga y docentes de educación especial, más pruebas con familias en cada fase.
 
 ## Acompañamiento adulto
 
@@ -390,7 +390,7 @@ Hay dos formas de implementarlo:
 
 **Roadmap**
 
-| Etapa | Entregable | Validación |
+| Fase | Entregable | Validación |
 | --- | --- | --- |
 | 0. Descubrimiento | Entrevistas con familias, docentes y terapeutas; vocabulario de pictogramas | Lista de palabras y acciones aprobada |
 | 1. Prototipo | Una misión ("Lumi en Marte") en papel o clickeable | Pruebas con 8 a 10 chicos, incluidos chicos del espectro |
@@ -418,7 +418,7 @@ Hay dos formas de implementarlo:
 - [ ] Elegir el nombre del juego. Opciones: *¿Adónde vamos, Bip?*, *Pistas Espaciales*, *Exploradores del Espacio*, *Base Estelar*, *Rumbo a las Estrellas*.
 - [ ] ¿El proyecto es personal, educativo (escuelas) o comercial? Define la licencia de pictogramas y el modelo de negocio.
 - [ ] ¿Qué equipo y presupuesto hay disponibles?
-- [ ] El jugador se llama "astronauta" (decidido). Falta validarlo con chicos de 4 y 5 años en la etapa de descubrimiento.
+- [ ] El jugador se llama "astronauta" (decidido). Falta validarlo con chicos de 4 y 5 años en la fase de descubrimiento.
 - [ ] ¿Qué variante de español se usa para la voz: rioplatense, neutro o ambas?
 - [ ] ¿Hay instituciones aliadas para el piloto (jardines, escuelas especiales, la CONAE, planetarios)?
-- [ ] ¿Bip con inteligencia artificial entra en alguna etapa? ¿Con qué reglas y qué proveedor?
+- [ ] ¿Bip con inteligencia artificial entra en alguna fase? ¿Con qué reglas y qué proveedor?

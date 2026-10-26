@@ -20,7 +20,7 @@ Misiones del MVP.md.
 - El texto lo narra Lumi o Bip.
 - Todo texto en español, incluidos los prompts, va con tildes y eñes.
 
-## Arquitectura de agentes (Etapa 1: contenido)
+## Arquitectura de agentes (pipeline editorial)
 - Guionista (agente, produce): recibe una idea suelta, devuelve
   tarjeta de misión + 2-3 pasos con pista/opciones/índice correcto +
   resolución + bitácora + lista de hechos categóricos.
