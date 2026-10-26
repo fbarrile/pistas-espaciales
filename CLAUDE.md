@@ -24,14 +24,20 @@ Misiones del MVP.md.
 - Guionista (agente, produce): recibe una idea suelta, devuelve
   tarjeta de misión + 2-3 pasos con pista/opciones/índice correcto +
   resolución + bitácora + lista de hechos categóricos.
+- Validador de forma (evals/validacion.py, función pura, sin red):
+  revisa que el JSON del guion tenga la forma esperada. Corre antes de
+  recorrer o revisar un guion; si falla, el guion no se recorre.
 - Divulgador científico (agente, evalúa): valida cada hecho del guion
-  contra fuentes-oficiales-universo.md. Hecho simple → aprobado o
-  no_verificable. Superlativo o comparación → siempre a revisión
-  humana, esté o no respaldado — el riesgo ahí es de matiz científico,
-  no de dato mal escrito.
+  contra Doc/catalogo-de-hechos.md (hechos confirmados) y usa
+  Doc/fuentes-oficiales-universo.md como lista de fuentes donde
+  verificar. Ambos se leen en agents/fuentes.py. Hecho simple →
+  aprobado o no_verificable. Superlativo o comparación → siempre a
+  revisión humana, esté o no respaldado — el riesgo ahí es de matiz
+  científico, no de dato mal escrito.
 - Juez de estilo (agente, evalúa): chequeo aparte, independiente del
   guionista y del divulgador, que valida solo la regla de lenguaje
-  literal de arriba. No opina de precisión científica.
+  literal de arriba. No opina de precisión científica. Corre a mano
+  (evals/estilo.py), no dentro de main.py.
 - Experto en autismo y Docente de nivel inicial: humanos por ahora
   (Facundo). No automatizar — no hay fuente documentada real todavía.
 
@@ -55,7 +61,7 @@ Misiones del MVP.md.
 ## Fuentes
 - Doc/catalogo-de-hechos.md es el registro de hechos confirmados. Un
   hecho entra al contenido del juego solo si está en el catálogo.
-- fuentes-oficiales-universo.md es la lista de fuentes donde verificar
+- Doc/fuentes-oficiales-universo.md es la lista de fuentes donde verificar
   un hecho nuevo. Un hecho nuevo se verifica ahí y, recién entonces, se
   agrega al catálogo.
 

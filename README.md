@@ -36,14 +36,25 @@ La **devolución** es lo que dice Bip después de elegir una opción. Para la co
 
 ## Arquitectura (Etapa 1)
 
+Flujo de `main.py`:
+
 ```
-idea suelta → Guionista → guion → Divulgador científico → veredictos
-                                          ↑
-                          Doc/fuentes-oficiales-universo.md
+idea suelta → Guionista → guion → Validador de forma → recorrido por consola → Divulgador científico → veredictos
+                                                                                        ↑
+                                                                    Doc/catalogo-de-hechos.md
+                                                                    Doc/fuentes-oficiales-universo.md
+```
+
+Aparte, a mano:
+
+```
+guion guardado → Juez de estilo → problemas de estilo
 ```
 
 - **Guionista** (agente, produce): devuelve tarjeta de misión, pasos (cada uno con su pista y 3 opciones con devolución), resolución, bitácora y lista de hechos categóricos. Contrato completo en [`specs/guionista.md`](specs/guionista.md).
-- **Divulgador científico** (agente, evalúa): valida cada hecho contra las fuentes oficiales. Hecho simple → `aprobado` o `no_verificable`. Superlativo o comparación → revisión humana.
+- **Validador de forma** ([`evals/validacion.py`](evals/validacion.py), sin red): revisa que el JSON del guion tenga la forma esperada antes de recorrerlo. Si falla, muestra los errores y el guion no se recorre.
+- **Divulgador científico** (agente, evalúa): valida cada hecho contra el catálogo de hechos confirmados (`Doc/catalogo-de-hechos.md`) y usa `Doc/fuentes-oficiales-universo.md` como lista de fuentes. Los dos se leen en [`agents/fuentes.py`](agents/fuentes.py). Hecho simple → `aprobado` o `no_verificable`. Superlativo o comparación → revisión humana.
+- **Juez de estilo** (agente, evalúa): chequeo aparte, independiente del guionista y del divulgador. Marca metáforas, dobles sentidos y palabras prohibidas en el texto narrado; no opina de precisión científica. No corre dentro de `main.py`: se corre a mano sobre un guion guardado con `python -m evals.estilo <guion.json>`.
 - **Experto en autismo** y **Docente de nivel inicial**: son humanos por ahora. No se automatizan porque todavía no hay una fuente documentada real.
 
 ## Instalación
