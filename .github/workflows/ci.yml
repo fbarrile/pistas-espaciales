@@ -1,0 +1,38 @@
+# CI de Misiones: corre en cada PR a main. Sin red al modelo ni secretos
+# (los evals que llaman a Gemini/Groq NO corren acá). Ver ADR 0002 y el
+# ticket #9.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests-y-validador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Python 3.9, igual que la Mac de Facundo.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Tests (sin red)
+        run: python -m pytest tests/ -q
+
+      - name: Validar paquetes de misiones
+        run: |
+          shopt -s nullglob
+          carpetas=(misiones/*/)
+          if [ ${#carpetas[@]} -eq 0 ]; then
+            echo "Todavía no hay paquetes en misiones/; nada que validar."
+          else
+            for carpeta in "${carpetas[@]}"; do
+              echo "Validando $carpeta"
+              python -m validador "$carpeta"
+            done
+          fi
