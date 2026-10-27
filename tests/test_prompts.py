@@ -3,7 +3,7 @@ import re
 
 from agents.divulgador import divulgador_prompt
 from agents.guionista import guionista_prompt
-from evals.validacion import validar_guion
+from validador.guion import validar_guion
 
 
 def test_guionista_prompt_embeds_idea():

@@ -1,7 +1,7 @@
 import pytest
 
 from evals.run_divulgador import CASOS, evaluar_veredictos
-from evals.validacion import validar_guion
+from validador.guion import validar_guion
 
 CASO = {"nombre": "x", "palabras_clave": ["urano", "frio"], "esperado": "revision_humana"}
 
