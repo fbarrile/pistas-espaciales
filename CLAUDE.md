@@ -25,6 +25,7 @@ Misiones del MVP.md.
   número). Preferir "apagado", "jugando a las escondidas".
 - El texto lo narra Lumi o Bip.
 - Todo texto en español, incluidos los prompts, va con tildes y eñes.
+  Eso incluye los comentarios y docstrings del código.
 
 ## Arquitectura de agentes (pipeline editorial)
 - Guionista (agente, produce): recibe una idea suelta, devuelve
