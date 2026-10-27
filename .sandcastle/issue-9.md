@@ -2,7 +2,7 @@ title:	Validador fuera de evals/ y CI en cada PR
 state:	OPEN
 author:	fbarrile (Facundo)
 labels:	ready-for-agent
-comments:	0
+comments:	1
 assignees:	
 projects:	
 milestone:	
@@ -41,3 +41,10 @@ El validador de forma sale de `evals/` y pasa a ser un módulo propio, `validado
 
 Ninguno.
 
+author:	fbarrile
+association:	owner
+edited:	false
+status:	none
+--
+Aclaración antes de implementar: el workflow usa Python 3.9 (igual que la Mac de Facundo). Si actions/setup-python no la ofrece, usar la versión más baja disponible y anotarlo en el resumen.
+--
