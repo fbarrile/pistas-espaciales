@@ -37,6 +37,10 @@ Reglas para esta corrida:
    issues de GitHub.
 7. **Español.** Todo texto en español, incluidos los prompts, va con tildes y
    eñes.
+8. **Lo que solo se verifica en GitHub.** El CI (GitHub Actions) corre recién
+   cuando Facundo abre el pull request. No lo podés ejecutar desde acá: dejá el
+   workflow listo, corré localmente los mismos comandos que corre el CI, y marcá
+   como "pendiente de Facundo" el criterio de que el CI pase en el PR.
 
 # Fin
 

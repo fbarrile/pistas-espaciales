@@ -6,7 +6,7 @@ import { docker } from "@ai-hero/sandcastle/sandboxes/docker";
 // and commit it, so the sandbox can see it.
 // Run with: npx tsx .sandcastle/main.mts
 
-const TICKET = "7";
+const TICKET = "9";
 
 await run({
   agent: claudeCode("claude-opus-4-8"),
