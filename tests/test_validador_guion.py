@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from evals.validacion import validar_guion
+from validador.guion import validar_guion
 
 
 def _opciones(cantidad=3):

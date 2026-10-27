@@ -19,7 +19,7 @@ from pathlib import Path
 
 from agents.client import crear_cliente
 from agents.guionista import generar_guion
-from evals.validacion import validar_guion
+from validador.guion import validar_guion
 
 IDEAS = ["satelite", "primera foto", "Argentina", "Falcon 9", "la Luna"]
 

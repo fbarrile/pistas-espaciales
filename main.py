@@ -18,7 +18,7 @@ import sys
 from agents.client import crear_cliente
 from agents.divulgador import generar_veredictos
 from agents.guionista import generar_guion
-from evals.validacion import validar_guion
+from validador.guion import validar_guion
 
 
 def jugar_pasos(guion: dict):

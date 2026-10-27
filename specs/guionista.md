@@ -7,7 +7,7 @@ escriben a mano a partir de "Misiones del MVP").
 
 Implementación: `agents/guionista.py` (arma el prompt y llama al modelo)
 y `agents/prompts.py::GUIONISTA_TEMPLATE` (la plantilla). El validador de
-forma vive en `evals/validacion.py::validar_guion`.
+forma vive en `validador/guion.py::validar_guion`.
 
 ## Input
 
