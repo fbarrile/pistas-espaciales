@@ -15,7 +15,7 @@ flowchart LR
         cliente["agents/client.py<br/>cliente Gemini + MODEL"]
         guionista["Guionista<br/>agents/guionista.py"]
         guion[/"guion (JSON en memoria)"/]
-        validador["Validador de forma<br/>evals/validacion.py"]
+        validador["Validador de forma<br/>validador/guion.py"]
         consola["Recorrido por consola<br/>main.py · jugar_pasos"]
         divulgador["Divulgador científico<br/>agents/divulgador.py"]
         fuentes["agents/fuentes.py"]

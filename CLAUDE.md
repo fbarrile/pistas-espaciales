@@ -5,6 +5,12 @@ Juego de deducción espacial para chicos desde los 4 años, con foco en
 accesibilidad para el espectro autista. Diseño completo en PRD.md y
 Misiones del MVP.md.
 
+## Repos (ADR 0002)
+- Son dos repos. Este es el de **Misiones** (`pistas-espaciales`): el
+  pipeline editorial, el validador, el catálogo y los paquetes de misión.
+- El **Motor** (`pistas-espaciales-motor`) es un repo aparte: reproduce
+  cualquier paquete de misión válido y no contiene misiones.
+
 ## Mecánica del juego (no negociable)
 - Cada misión es una cadena de 2-3 pasos. Cada paso trae su propia
   pista narrada y sus propias opciones de elección múltiple, estilo
@@ -24,9 +30,10 @@ Misiones del MVP.md.
 - Guionista (agente, produce): recibe una idea suelta, devuelve
   tarjeta de misión + 2-3 pasos con pista/opciones/índice correcto +
   resolución + bitácora + lista de hechos categóricos.
-- Validador de forma (evals/validacion.py, función pura, sin red):
-  revisa que el JSON del guion tenga la forma esperada. Corre antes de
-  recorrer o revisar un guion; si falla, el guion no se recorre.
+- Validador de forma (validador/guion.py, función pura, sin red): revisa
+  que el JSON del guion tenga la forma esperada. Corre antes de recorrer
+  o revisar un guion; si falla, el guion no se recorre. Vive en
+  validador/, no en evals/: no consume cuota y lo corre el CI.
 - Divulgador científico (agente, evalúa): valida cada hecho del guion
   contra Doc/catalogo-de-hechos.md (hechos confirmados) y usa
   Doc/fuentes-oficiales-universo.md como lista de fuentes donde
@@ -53,6 +60,8 @@ Misiones del MVP.md.
   `llama-3.3-70b-versatile`) está en evaluación. La constante del
   modelo vive en agents/client.py, no repetida en cada script.
 - agents/ — cliente y lógica de cada agente.
+- validador/ — validador de forma, función pura sin red: guion.py y la
+  entrada `python -m validador <ruta>`. No vive en evals/.
 - evals/ — evals con llamado real al modelo (run_guionista.py,
   run_divulgador.py, estilo.py). Consumen cuota — no corren solos.
 - tests/ — tests unitarios sin red (validación de forma del JSON).
@@ -81,6 +90,11 @@ Misiones del MVP.md.
     ticket y cae en alguno de los casos de arriba, no lo hagas:
     dejalo anotado en el resumen final para que Facundo decida.
 - El mensaje referencia el ticket (#N) o la spec que motivó el cambio.
+- El CI (GitHub Actions) corre pytest y el validador en cada PR a `main`.
+  No se pushea directo a `main` ni se mergea un PR con el CI en rojo. La
+  rama no se puede proteger en la cuenta Free con repo privado; antes de
+  aceptar misiones de otras personas hay que activar la protección real
+  (repo público o GitHub Pro).
 
 ## Agent skills
 

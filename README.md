@@ -52,7 +52,7 @@ guion guardado → Juez de estilo → problemas de estilo
 ```
 
 - **Guionista** (agente, produce): devuelve tarjeta de misión, pasos (cada uno con su pista y 3 opciones con devolución), resolución, bitácora y lista de hechos categóricos. Contrato completo en [`specs/guionista.md`](specs/guionista.md).
-- **Validador de forma** ([`evals/validacion.py`](evals/validacion.py), sin red): revisa que el JSON del guion tenga la forma esperada antes de recorrerlo. Si falla, muestra los errores y el guion no se recorre.
+- **Validador de forma** ([`validador/guion.py`](validador/guion.py), sin red): revisa que el JSON del guion tenga la forma esperada antes de recorrerlo. Si falla, muestra los errores y el guion no se recorre. Vive en `validador/` (no en `evals/`): no consume cuota y lo corre el CI. Se puede correr suelto con `python -m validador <guion.json>`.
 - **Divulgador científico** (agente, evalúa): valida cada hecho contra el catálogo de hechos confirmados (`Doc/catalogo-de-hechos.md`) y usa `Doc/fuentes-oficiales-universo.md` como lista de fuentes. Los dos se leen en [`agents/fuentes.py`](agents/fuentes.py). Hecho simple → `aprobado` o `no_verificable`. Superlativo o comparación → revisión humana.
 - **Juez de estilo** (agente, evalúa): chequeo aparte, independiente del guionista y del divulgador. Marca metáforas, dobles sentidos y palabras prohibidas en el texto narrado; no opina de precisión científica. No corre dentro de `main.py`: se corre a mano sobre un guion guardado con `python -m evals.estilo <guion.json>`.
 - **Experto en autismo** y **Docente de nivel inicial**: son humanos por ahora. No se automatizan porque todavía no hay una fuente documentada real.
@@ -98,11 +98,25 @@ python -m evals.run_guionista                        # solo valida
 python -m evals.run_guionista --salida evals/resultados   # guarda cada guion
 ```
 
+Validar la forma de un guion guardado (sin red, no consume cuota):
+
+```bash
+python -m validador evals/resultados/la_Luna.json
+```
+
+Muestra los errores de forma y sale con código distinto de 0 si hay alguno. Cuando exista el validador de paquete, la misma entrada va a recibir una carpeta `misiones/<id>/`.
+
 Tests (no llaman a Gemini):
 
 ```bash
 pytest
 ```
+
+## Integración continua
+
+Hay un workflow de GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) que corre en cada pull request a `main`: instala las dependencias, corre `pytest` y corre `python -m validador` sobre cada carpeta de `misiones/`. No llama al modelo ni usa secretos (los evals no corren en CI).
+
+No se pushea directo a `main` ni se mergea un PR con el CI en rojo. La rama todavía no se puede proteger (cuenta Free con repo privado); antes de aceptar misiones de otras personas hay que activar la protección real.
 
 ## Estructura del proyecto
 
@@ -114,10 +128,16 @@ agents/
   guionista.py     Genera el guion
   divulgador.py    Valida los hechos del guion
   fuentes.py       Arma el catálogo leyendo los .md de Doc/
-evals/             Eval del guionista y validación de forma del JSON
-tests/             Tests unitarios
+validador/
+  guion.py         Validador de forma del guion (función pura, sin red)
+  __main__.py      Entrada python -m validador
+evals/             Evals con red (guionista, divulgador, juez de estilo); no corren solos
+tests/             Tests unitarios (sin red)
+.github/workflows/ CI: pytest + validador en cada PR
 Doc/               Documentos de diseño y fuentes
 ```
+
+Este es el repo de **Misiones** (`pistas-espaciales`): el pipeline editorial, el validador, el catálogo y los paquetes de misión. El **Motor** (`pistas-espaciales-motor`), que reproduce cualquier paquete válido, vive en un repo aparte. El detalle está en [ADR 0002](docs/adr/0002-paquetes-de-mision-y-dos-repos.md) y en la [arquitectura](docs/arquitectura.md).
 
 ## Fuentes de datos
 
@@ -125,6 +145,8 @@ Doc/               Documentos de diseño y fuentes
 
 ## Documentación de diseño
 
+- [Arquitectura](docs/arquitectura.md)
+- [ADR 0002 — Paquetes de misión y dos repos](docs/adr/0002-paquetes-de-mision-y-dos-repos.md)
 - [PRD](Doc/PRD.md)
 - [Misiones del MVP](Doc/Misiones%20del%20MVP.md)
 - [Sistema multi-agente (pipeline editorial)](Doc/sistema-multi-agente.md)
