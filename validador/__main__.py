@@ -4,10 +4,10 @@ Uso:
   python -m validador <ruta>
 
 Hoy <ruta> es un guion guardado (.json): muestra los errores de forma y
-sale con codigo distinto de 0 si hay alguno. Cuando exista el validador
+sale con código distinto de 0 si hay alguno. Cuando exista el validador
 de paquete (#3), <ruta> va a poder ser una carpeta misiones/<id>/.
 
-Funcion pura, sin red: no llama a ningun modelo ni consume cuota.
+Función pura, sin red: no llama a ningún modelo ni consume cuota.
 """
 
 import argparse
@@ -19,7 +19,7 @@ from validador.guion import validar_guion
 
 
 def validar_json(ruta: Path) -> int:
-    """Valida un guion guardado en un .json. Devuelve el codigo de salida
+    """Valida un guion guardado en un .json. Devuelve el código de salida
     (0 sin errores, 1 con errores o si el archivo no se puede leer)."""
     try:
         guion = json.loads(ruta.read_text(encoding="utf-8"))
@@ -48,7 +48,8 @@ def main():
     ruta = args.ruta
 
     # El validador de paquete llega con el #3; por ahora una carpeta no se
-    # puede validar todavia.
+    # puede validar todavía. Sale con error a propósito: un paquete sin
+    # validar no tiene que pasar el CI.
     if ruta.is_dir():
         print(
             f"{ruta}: el validador de paquete todavía no existe (#3). "
