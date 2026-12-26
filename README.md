@@ -95,7 +95,7 @@ Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). No 
 
 - El orden de las misiones está en `misiones/indice.json`. Una misión con `"id": null` todavía no tiene paquete y se ve en gris.
 - Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
-- La voz es la del navegador. Se elige primero una del dispositivo, y el adulto puede cambiarla en la primera pantalla.
+- La voz es la del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en la primera pantalla.
 
 ## Uso del pipeline editorial
 

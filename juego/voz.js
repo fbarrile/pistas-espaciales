@@ -12,7 +12,10 @@ const VOCES_RARAS = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
 
 // Versiones de mejor calidad de una misma voz, si están instaladas.
 const VOCES_BUENAS = /(premium|enhanced|mejorada|natural|neural)/i;
-const CLAVE_VOZ = "pistas-espaciales:voz";
+const CLAVE_VOZ = "pistas-espaciales:voz-";
+// Además de tener otra voz, cada personaje habla en otro tono. Así se
+// distinguen aunque el dispositivo tenga una sola voz en español.
+const TONOS = { lumi: 1.3, bip: 0.8 };
 const REINTENTOS = 2;
 
 let turno = 0;
@@ -44,16 +47,22 @@ export function vocesDisponibles() {
   return claras.length ? claras : voces;
 }
 
-// La que eligió el adulto en este dispositivo o, si no eligió, la primera.
-export function vozElegida() {
+// La que eligió el adulto para ese personaje en este dispositivo. Si no
+// eligió, Lumi usa la primera y Bip la segunda. Una voz que usa internet
+// no se elige sola si hay otra del dispositivo.
+export function vozElegida(personaje) {
   const voces = vocesDisponibles();
   let guardada = null;
-  try { guardada = localStorage.getItem(CLAVE_VOZ); } catch { /* sin almacenamiento */ }
-  return voces.find((v) => v.voiceURI === guardada) || voces[0] || null;
+  try { guardada = localStorage.getItem(CLAVE_VOZ + personaje); } catch { /* sin almacenamiento */ }
+  const elegida = voces.find((v) => v.voiceURI === guardada);
+  if (elegida) return elegida;
+  const [primera, segunda] = voces;
+  const conviene = segunda && (segunda.localService || !primera.localService);
+  return (personaje === "bip" && conviene ? segunda : primera) || null;
 }
 
-export function elegirVoz(voiceURI) {
-  try { localStorage.setItem(CLAVE_VOZ, voiceURI); } catch { /* sin almacenamiento */ }
+export function elegirVoz(personaje, voiceURI) {
+  try { localStorage.setItem(CLAVE_VOZ + personaje, voiceURI); } catch { /* sin almacenamiento */ }
 }
 
 export function alCambiarVoces(funcion) {
@@ -66,28 +75,32 @@ export function ponerNombre(texto, nombre) {
 
 export function callar() {
   turno += 1;
-  enCurso = null;
   clearTimeout(reloj);
-  sintesis?.cancel();
+  // cancel() también corta la voz de las otras pestañas del navegador: se
+  // usa solo si esta está diciendo algo.
+  if (enCurso) sintesis.cancel();
+  enCurso = null;
   avisarHabla(false);
 }
 
-// partes: [{ texto, alEmpezar, alTerminar }]. Corta lo que se esté diciendo.
+// partes: [{ personaje, texto, alEmpezar, alTerminar }]. Corta lo que se esté diciendo.
 //
 // Las frases se piden de a una. El navegador a veces corta una frase o no
 // la empieza, y descarta las que siguen: acá se detecta y se vuelve a decir.
 export function decir(partes, nombre) {
   callar();
-  const voz = vozElegida();
-  if (!voz) return;
+  if (!vozElegida("bip")) return;
 
   const miTurno = turno;
-  const nombreDicho = voz.localService ? nombre : "";
   const frases = partes.flatMap((parte) => {
+    const voz = vozElegida(parte.personaje);
+    const nombreDicho = voz.localService ? nombre : "";
     // Frase por frase: algunos navegadores cortan los textos largos.
     const textos = ponerNombre(parte.texto, nombreDicho).match(/[^.!?]+[.!?]*/g) || [];
     return textos.map((texto, i) => ({
       texto: texto.trim(),
+      voz,
+      tono: TONOS[parte.personaje],
       alEmpezar: i === 0 ? parte.alEmpezar : null,
       alTerminar: i === textos.length - 1 ? parte.alTerminar : null,
     }));
@@ -95,8 +108,11 @@ export function decir(partes, nombre) {
 
   function decirFrase(n, intento) {
     if (miTurno !== turno) return;
-    if (n === frases.length) return avisarHabla(false);
-    const { texto, alEmpezar, alTerminar } = frases[n];
+    if (n === frases.length) {
+      enCurso = null;
+      return avisarHabla(false);
+    }
+    const { texto, voz, tono, alEmpezar, alTerminar } = frases[n];
     let cerrada = false;
     const cerrar = (seguir) => {
       if (cerrada || miTurno !== turno) return;
@@ -105,10 +121,10 @@ export function decir(partes, nombre) {
       seguir();
     };
     const terminar = () => cerrar(() => { alTerminar?.(); decirFrase(n + 1, 0); });
-    const fallar = () => {
+    const fallar = (trabada) => {
       if (intento >= REINTENTOS) return terminar();
       cerrar(() => {
-        sintesis.cancel();
+        if (trabada) sintesis.cancel();
         reloj = setTimeout(() => decirFrase(n, intento + 1), 200);
       });
     };
@@ -117,11 +133,12 @@ export function decir(partes, nombre) {
     dicho.voice = voz;
     dicho.lang = voz.lang;
     dicho.rate = 0.85;
+    dicho.pitch = tono;
     dicho.onstart = () => {
       if (cerrada || miTurno !== turno) return;
       clearTimeout(reloj);
       // Mucho más de lo que tarda en decirla: solo salta si se trabó.
-      reloj = setTimeout(fallar, 5000 + texto.length * 160);
+      reloj = setTimeout(() => fallar(true), 5000 + texto.length * 160);
       avisarHabla(true);
       alEmpezar?.();
     };
@@ -129,10 +146,10 @@ export function decir(partes, nombre) {
     dicho.onerror = (e) => {
       // Sin un toque previo el navegador no deja hablar: insistir no sirve.
       if (e.error === "not-allowed") return cerrar(callar);
-      fallar();
+      fallar(false);
     };
     enCurso = dicho;
-    reloj = setTimeout(fallar, 4000);
+    reloj = setTimeout(() => fallar(true), 4000);
     sintesis.speak(dicho);
   }
   decirFrase(0, 0);

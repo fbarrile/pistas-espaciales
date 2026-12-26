@@ -44,8 +44,9 @@ function mostrar(clase, ...hijos) {
 }
 
 const conNombre = (texto) => ponerNombre(texto, ajustes.nombre);
-const hablar = (...partes) =>
-  decir(partes.map((p) => (typeof p === "string" ? { texto: p } : p)), ajustes.nombre);
+// Dice las partes con la voz de ese personaje.
+const hablar = (personaje, ...partes) =>
+  decir(partes.map((p) => ({ personaje, ...(typeof p === "string" ? { texto: p } : p) })), ajustes.nombre);
 
 // ---------- Pantalla del adulto ----------
 
@@ -59,20 +60,32 @@ function pantallaAdulto() {
       crear("span", { texto }));
 
   const avisoVoz = crear("p", { clase: "aviso" });
-  const listaVoces = crear("select", { id: "voz", onchange: () => { elegirVoz(listaVoces.value); revisarVoz(); probarVoz(); } });
-  const campoVoz = crear("label", { clase: "campo", htmlFor: "voz" }, crear("span", { texto: "Voz" }), listaVoces);
-  const probarVoz = () => {
-    ajustes.nombre = nombre.value.trim();
-    hablar("Hola, [nombre]. Así suena la voz del juego.");
+  const SALUDOS = {
+    lumi: { personaje: "lumi", texto: "Hola, [nombre]. Soy Lumi." },
+    bip: { personaje: "bip", texto: "Hola, [nombre]. Soy Bip." },
   };
+  const probarVoces = (...personajes) => {
+    ajustes.nombre = nombre.value.trim();
+    decir(personajes.map((p) => SALUDOS[p]), ajustes.nombre);
+  };
+  const listas = Object.keys(SALUDOS).map((personaje) => {
+    const lista = crear("select", {
+      id: `voz-${personaje}`,
+      onchange: () => { elegirVoz(personaje, lista.value); revisarVoz(); probarVoces(personaje); },
+    });
+    return { personaje, lista };
+  });
+  const campoVoces = crear("div", { clase: "voces" }, ...listas.map(({ personaje, lista }) =>
+    crear("label", { clase: "campo", htmlFor: lista.id }, crear("span", { texto: `Voz de ${personaje}` }), lista)));
   const revisarVoz = () => {
-    const voz = vozElegida();
-    listaVoces.replaceChildren(...vocesDisponibles().map((v) =>
-      crear("option", { value: v.voiceURI, selected: v === voz, texto: nombreDeVoz(v) })));
-    campoVoz.hidden = !voz;
-    avisoVoz.hidden = Boolean(voz?.localService);
-    avisoVoz.textContent = voz
-      ? "La voz de este dispositivo usa internet. Por eso va a decir “astronauta” en lugar del nombre."
+    const elegidas = listas.map(({ personaje }) => vozElegida(personaje));
+    listas.forEach(({ lista }, i) => lista.replaceChildren(...vocesDisponibles().map((v) =>
+      crear("option", { value: v.voiceURI, selected: v === elegidas[i], texto: nombreDeVoz(v) }))));
+    const hay = elegidas.every(Boolean);
+    campoVoces.hidden = !hay;
+    avisoVoz.hidden = hay && elegidas.every((v) => v.localService);
+    avisoVoz.textContent = hay
+      ? "Hay una voz elegida que usa internet. Esa voz va a decir “astronauta” en lugar del nombre."
       : "Este dispositivo no tiene una voz en español. Vas a tener que leer los textos en voz alta.";
   };
   avisoVoz.hidden = true;
@@ -95,12 +108,12 @@ function pantallaAdulto() {
     crear("p", { clase: "subtitulo", texto: "Esta pantalla es para el adulto." }),
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
     crear("label", { clase: "campo", htmlFor: "nombre" }, crear("span", { texto: "¿Quién juega?" }), nombre),
-    campoVoz,
+    campoVoces,
     casilla("sonido", "Sonido del despegue (suave)"),
     casilla("cuenta", "Cuenta regresiva antes del despegue"),
     avisoVoz,
     crear("div", { clase: "fila" },
-      boton("amarillo", "repetir", "Probar la voz", probarVoz),
+      boton("amarillo", "repetir", "Probar las voces", () => probarVoces("lumi", "bip")),
       boton("verde", "seguir", "Empezar", empezar)),
     !suelta && completadas().size > 0 && controlBorrar());
 }
@@ -150,7 +163,7 @@ function pantallaMisiones() {
         ? "Esta misión todavía no está lista."
         : `Primero hacemos la Misión ${pendiente + 1}.`;
       globo.cambiar("bip", texto);
-      hablar(texto);
+      hablar("bip", texto);
     };
     const nota = { "no-lista": "Todavía no está lista", bloqueada: "Bloqueada", completada: "Completada", disponible: "" }[estado];
     return crear("button", { type: "button", clase: `tarjeta ${estado}`, onclick: tocar },
@@ -164,9 +177,9 @@ function pantallaMisiones() {
     globo.nodo,
     crear("div", { clase: "tarjetas" }, ...tarjetas),
     crear("div", { clase: "pie" },
-      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); hablar(pregunta); }),
+      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); hablar("lumi", pregunta); }),
       boton("discreto", null, "Para el adulto: volver al principio", pantallaAdulto)));
-  hablar(pregunta);
+  hablar("lumi", pregunta);
 }
 
 // ---------- Escena de una misión ----------
@@ -233,8 +246,8 @@ function armarEscena({ mision, asset }) {
       panel.replaceChildren(...[globo.nodo, extra].filter(Boolean));
       opciones.replaceChildren();
       opciones.hidden = true;
-      repetir = alRepetir || (() => hablar(texto));
-      hablar(texto);
+      repetir = alRepetir || (() => hablar(personaje, texto));
+      hablar(personaje, texto);
       return globo;
     },
     seguir(funcion, texto = "Seguir", nombreDibujo = "seguir") {
@@ -289,8 +302,8 @@ function cuentaRegresiva() {
   escena.seguir(null);
   const globo = escena.contar("bip", "3");
   // Cada número dura lo mismo, con voz o sin voz.
-  setTimeout(() => { globo.cambiar("bip", "2"); hablar("2"); }, 1500);
-  setTimeout(() => { globo.cambiar("bip", "1"); hablar("1"); }, 3000);
+  setTimeout(() => { globo.cambiar("bip", "2"); hablar("bip", "2"); }, 1500);
+  setTimeout(() => { globo.cambiar("bip", "1"); hablar("bip", "1"); }, 3000);
   setTimeout(despegar, 4500);
 }
 
@@ -324,7 +337,7 @@ function paso(n) {
   const decirPista = () => {
     limpiar();
     globo.cambiar("bip", pista);
-    hablar(pista, ...opciones
+    hablar("bip", pista, ...opciones
       .map((opcion, i) => ({ i, texto: opcion.texto }))
       .filter(({ i }) => !botones[i].classList.contains("gris"))
       .map(({ i, texto }) => ({
@@ -338,7 +351,7 @@ function paso(n) {
     limpiar();
     const { devolucion } = opciones[i];
     globo.cambiar("bip", devolucion);
-    hablar(devolucion);
+    hablar("bip", devolucion);
     if (i !== correcta) {
       botones[i].classList.add("gris");
       return;
@@ -346,7 +359,7 @@ function paso(n) {
     botones.forEach((b) => (b.disabled = true));
     botones[i].classList.add("correcta");
     botones[i].append(dibujo("tilde"));
-    escena.definirRepetir(() => hablar(devolucion));
+    escena.definirRepetir(() => hablar("bip", devolucion));
     escena.avanzar(n + 1);
     if (siguienteVista) escena.ver(siguienteVista);
     escena.seguir(() => (ultima ? llegadaAccion() : paso(n + 1)));
