@@ -1,4 +1,4 @@
-# CI de Misiones: corre en cada PR a main. Sin red al modelo ni secretos
+# CI: corre en cada PR a main. Sin red al modelo ni secretos
 # (los evals que llaman a Gemini/Groq NO corren acá). Ver ADR 0002 y el
 # ticket #9.
 name: CI
@@ -9,7 +9,8 @@ on:
 
 jobs:
   tests-y-validador:
-    runs-on: ubuntu-latest
+    # Fija a propósito: ubuntu-latest (26.04) ya no trae Python 3.9.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 

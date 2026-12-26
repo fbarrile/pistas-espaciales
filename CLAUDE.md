@@ -5,11 +5,15 @@ Juego de deducción espacial para chicos desde los 4 años, con foco en
 accesibilidad para el espectro autista. Diseño completo en PRD.md y
 Misiones del MVP.md.
 
-## Repos (ADR 0002)
-- Son dos repos. Este es el de **Misiones** (`pistas-espaciales`): el
-  pipeline editorial, el validador, el catálogo y los paquetes de misión.
-- El **Motor** (`pistas-espaciales-motor`) es un repo aparte: reproduce
-  cualquier paquete de misión válido y no contiene misiones.
+## Un solo repo, dividido por carpetas (ADR 0003)
+- `juego/`: el **Motor**, una web estática que reproduce cualquier
+  paquete de misión válido. No contiene misiones ni usa código del
+  pipeline editorial. Todavía no existe: se crea en el #6.
+- `misiones/`: un paquete por misión (ADR 0002). Todavía no existe: se
+  crea en el #3.
+- `agents/`, `validador/`, `evals/` y `Doc/`: el pipeline editorial.
+- A la web se publica solo `juego/` y los paquetes `publicada`, sin
+  `hechos.json` ni `NOTAS.md` (#11).
 
 ## Mecánica del juego (no negociable)
 - Cada misión es una cadena de 2-3 pasos. Cada paso trae su propia

@@ -1,5 +1,7 @@
 # Misiones como paquetes, en un repo separado del motor
 
+> **Reemplazado en parte por el [ADR 0003](0003-un-solo-repo-y-juego-en-la-web.md):** el motor y las misiones viven en un solo repo. El resto sigue vigente.
+
 Hasta ahora la misión vivía como texto en "Misiones del MVP.md" y el único recorrido posible era el de `main.py` por consola, sobre un guion recién generado. Decidimos que cada misión sea un **paquete de misión** (una carpeta autocontenida) y que el juego sea un **motor** que reproduce cualquier paquete válido. Los paquetes y todo el pipeline editorial (guionista, divulgador, juez de estilo, validador, catálogo de hechos y fuentes) viven en el repo de Misiones (`pistas-espaciales`); el motor vive en un repo nuevo (`pistas-espaciales-motor`). Así lo que llega a los chicos se controla con pull requests: el validador corre en cada PR y el merge que pasa un paquete a `publicada` es la publicación.
 
 Las descargas de misiones nuevas y las misiones escritas por otras personas quedan fuera de alcance. Las decisiones de abajo son las que les dejan la puerta abierta.
