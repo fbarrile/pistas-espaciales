@@ -18,6 +18,7 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 - **Fotos reales:** las dos son de dominio público, y están recortadas y achicadas.
   - `foto-despegue-saocom-1b.jpg`: el Falcon 9 que llevó el SAOCOM 1B, el 30 de agosto de 2020. Foto de Joshua Conti, U.S. Space Force. [Original](https://commons.wikimedia.org/wiki/File:45th_Space_Wing_Supports_Successful_Falcon_9_SAOCOM_1B_Launch_02.jpg).
   - `foto-satelite-hubble.jpg`: el telescopio espacial Hubble, un satélite que saca fotos del espacio. Foto de la NASA, 2009. [Original](https://commons.wikimedia.org/wiki/File:Hubble_Space_Telescope_in_Earth_Orbit_(2024-025).jpg). No es el satélite de la misión, que no tiene nombre.
+- **Primera foto (`foto-argentina.svg`):** imagen satelital real de la NASA, Blue Marble, tomada del servicio [Worldview Snapshots](https://wvs.earthdata.nasa.gov/). No es una sola foto: son muchas tomas unidas para que no haya nubes, y el azul del mar se agregó según la profundidad. El contorno de Argentina y el oscurecido de afuera son nuestros. La costa sale de la imagen; las fronteras son aproximadas y las tiene que revisar Facundo.
 - **Imágenes:** las demás son provisorias. Las formas de los países son aproximadas. El Falcon 9 es un dibujo simplificado, un poco más ancho que el real para que se vea bien.
 
 ## Decisiones
