@@ -8,7 +8,8 @@ import { armarDespegue, SEGUNDOS_DESPEGUE } from "./despegue.js";
 import { prepararSonido } from "./sonido.js";
 import { DIBUJOS } from "./dibujos.js";
 import { cargarIndice, cargarPaquete, TIPOS } from "./paquete.js";
-import { alCambiarVoces, callar, decir, ponerNombre, vozElegida } from "./voz.js";
+import { armarRuta } from "./ruta.js";
+import { alCambiarVoces, alHablar, callar, decir, elegirVoz, ponerNombre, vocesDisponibles, vozElegida } from "./voz.js";
 
 const INDICE = "../misiones/indice.json";
 
@@ -58,8 +59,17 @@ function pantallaAdulto() {
       crear("span", { texto }));
 
   const avisoVoz = crear("p", { clase: "aviso" });
+  const listaVoces = crear("select", { id: "voz", onchange: () => { elegirVoz(listaVoces.value); revisarVoz(); probarVoz(); } });
+  const campoVoz = crear("label", { clase: "campo", htmlFor: "voz" }, crear("span", { texto: "Voz" }), listaVoces);
+  const probarVoz = () => {
+    ajustes.nombre = nombre.value.trim();
+    hablar("Hola, [nombre]. Así suena la voz del juego.");
+  };
   const revisarVoz = () => {
     const voz = vozElegida();
+    listaVoces.replaceChildren(...vocesDisponibles().map((v) =>
+      crear("option", { value: v.voiceURI, selected: v === voz, texto: nombreDeVoz(v) })));
+    campoVoz.hidden = !voz;
     avisoVoz.hidden = Boolean(voz?.localService);
     avisoVoz.textContent = voz
       ? "La voz de este dispositivo usa internet. Por eso va a decir “astronauta” en lugar del nombre."
@@ -77,23 +87,31 @@ function pantallaAdulto() {
     if (suelta) jugar(suelta, null);
     else pantallaMisiones();
   };
-  nombre.onkeydown = (e) => e.key === "Enter" && empezar();
+  // Con llaves: si la función devolviera false, el navegador anularía la tecla.
+  nombre.onkeydown = (e) => { if (e.key === "Enter") empezar(); };
 
   mostrar("adulto",
     crear("h1", { texto: "Pistas Espaciales" }),
     crear("p", { clase: "subtitulo", texto: "Esta pantalla es para el adulto." }),
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
     crear("label", { clase: "campo", htmlFor: "nombre" }, crear("span", { texto: "¿Quién juega?" }), nombre),
+    campoVoz,
     casilla("sonido", "Sonido del despegue (suave)"),
     casilla("cuenta", "Cuenta regresiva antes del despegue"),
     avisoVoz,
     crear("div", { clase: "fila" },
-      boton("amarillo", "repetir", "Probar la voz", () => {
-        ajustes.nombre = nombre.value.trim();
-        hablar("Hola, [nombre]. Así suena la voz del juego.");
-      }),
+      boton("amarillo", "repetir", "Probar la voz", probarVoz),
       boton("verde", "seguir", "Empezar", empezar)),
     !suelta && completadas().size > 0 && controlBorrar());
+}
+
+// "Paulina · México". Las que usan internet lo dicen.
+function nombreDeVoz(voz) {
+  const region = voz.lang.split(/[-_]/)[1];
+  let pais = region || "";
+  try { pais = region ? new Intl.DisplayNames(["es"], { type: "region" }).of(region) : ""; } catch { /* queda el código */ }
+  return [voz.name.replace(/\s*\(.*$/, (resto) => (/premium|enhanced|mejorada/i.test(resto) ? " (mejorada)" : "")), pais, voz.localService ? "" : "usa internet"]
+    .filter(Boolean).join(" · ");
 }
 
 function controlBorrar() {
@@ -155,11 +173,15 @@ function pantallaMisiones() {
 
 function armarGlobo(personaje, texto) {
   const quien = dibujo(personaje, "personaje");
+  const nombre = crear("span", { clase: "nombre-personaje", texto: personaje });
   const parrafo = crear("p", { texto: conNombre(texto) });
   return {
-    nodo: crear("div", { clase: "globo" }, quien, parrafo),
+    nodo: crear("div", { clase: "globo" },
+      crear("div", { clase: "quien" }, quien, nombre),
+      crear("div", { clase: "bocadillo" }, parrafo)),
     cambiar(nuevo, nuevoTexto) {
-      quien.innerHTML = DIBUJOS[nuevo];
+      if (nombre.textContent !== nuevo) quien.innerHTML = DIBUJOS[nuevo];
+      nombre.textContent = nuevo;
       parrafo.textContent = conNombre(nuevoTexto);
     },
   };
@@ -171,16 +193,7 @@ let escena;
 
 function armarEscena({ mision, asset }) {
   const tramos = mision.pistas.pasos.length + 1;
-  const nave = dibujo("cohete", "nave");
-  const paradas = Array.from({ length: tramos + 1 }, (_, i) => {
-    const punto = crear("span", { clase: i === 0 || i === tramos ? "extremo" : "punto" });
-    if (i === 0) punto.innerHTML = DIBUJOS.plataforma;
-    if (i === tramos) punto.innerHTML = DIBUJOS[mision.tipo];
-    punto.style.left = `${(i / tramos) * 100}%`;
-    return punto;
-  });
-  const linea = crear("div", { clase: "linea" }, ...paradas, nave);
-  const ruta = crear("div", { clase: "ruta", role: "img" }, linea);
+  const ruta = armarRuta(mision.tipo, tramos);
 
   const vista = crear("div", { clase: "vista" });
   const panel = crear("div", { clase: "panel" });
@@ -188,7 +201,7 @@ function armarEscena({ mision, asset }) {
   const lugarSeguir = crear("div", { clase: "lugar-seguir" });
   let repetir = () => {};
 
-  mostrar("escena", ruta,
+  mostrar("escena", ruta.nodo,
     crear("div", { clase: "centro" }, vista, panel),
     opciones,
     crear("div", { clase: "pie" }, boton("amarillo", "repetir", "Repetir", () => repetir()), lugarSeguir));
@@ -196,11 +209,7 @@ function armarEscena({ mision, asset }) {
   let vistaActual = null;
   escena = {
     panel, opciones,
-    avanzar(tramo) {
-      // Al llegar se detiene justo antes, para no tapar el pictograma.
-      nave.style.left = tramo === tramos ? "calc(100% - 10vh)" : `${(tramo / tramos) * 100}%`;
-      ruta.ariaLabel = `Ruta: tramo ${tramo} de ${tramos}`;
-    },
+    avanzar: ruta.avanzar,
     // Cambia la imagen acercándose despacio.
     ver(rutaAsset, clase = "") {
       const url = asset(rutaAsset);
@@ -305,7 +314,9 @@ function paso(n) {
   const globo = escena.contar("bip", pista);
 
   const botones = opciones.map((opcion, i) =>
-    crear("button", { type: "button", clase: "opcion", onclick: () => elegir(i) }, crear("span", { texto: opcion.texto })));
+    crear("button", { type: "button", clase: "opcion", onclick: () => elegir(i) },
+      opcion.imagen ? crear("img", { src: actual.asset(opcion.imagen), alt: "" }) : null,
+      crear("span", { texto: opcion.texto })));
   escena.opciones.hidden = false;
   escena.opciones.replaceChildren(...botones);
 
@@ -362,7 +373,9 @@ function llegadaCierre() {
 }
 
 function llegadaNave() {
-  mostrarNave();
+  const { foto_nave: foto } = actual.mision.llegada;
+  if (foto) escena.ver(foto);
+  else mostrarNave();
   escena.contar("bip", actual.mision.llegada.porque_nave);
   escena.seguir(llegadaFigurita);
 }
@@ -418,5 +431,13 @@ async function arrancar() {
   }
 }
 
+// Mientras se escucha la voz, el personaje mueve la boca.
+alHablar((habla) => document.body.classList.toggle("hablando", habla));
+
 window.addEventListener("pagehide", callar);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  callar();
+  document.querySelectorAll(".leyendo").forEach((n) => n.classList.remove("leyendo"));
+});
 arrancar();

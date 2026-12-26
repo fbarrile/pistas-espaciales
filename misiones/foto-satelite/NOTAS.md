@@ -14,6 +14,7 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 > La primera foto del satélite. Un satélite nuevo tiene que sacar su primera foto, y tiene que ser de nuestro país, Argentina. La misión tiene exactamente 2 pasos. Paso 1: en qué continente está nuestro país; opciones: Sudamérica (correcta), Europa y Asia. Paso 2: cuál es nuestro país, por su bandera; opciones: Argentina (correcta), Brasil y Colombia. La pista del paso 1 dice que nuestro país está en la parte de abajo de la Tierra, y que cerca hay mucho hielo y pingüinos. La pista del paso 2 dice que la bandera de nuestro país es celeste y blanca, con un sol en el medio. Las pistas no nombran la respuesta. Las devoluciones del paso 1 dicen si ese continente está en la parte de arriba o de abajo de la Tierra. Las devoluciones del paso 2 dicen los colores de esa bandera
 
 - **Figurita:** "Misiones del MVP" proponía dos, el satélite SAOCOM y el cohete Falcon 9. El formato admite una, y quedó la del satélite, sin nombre propio.
+- **Banderas:** las opciones del paso 2 muestran la bandera de cada país, porque la pista habla de la bandera. Son dibujos simplificados: las estrellas de Brasil y el sol de Argentina no tienen todos los detalles oficiales.
 - **Imágenes:** son provisorias. Las formas de los países son aproximadas. El Falcon 9 es un dibujo simplificado, un poco más ancho que el real para que se vea bien.
 
 ## Decisiones

@@ -60,7 +60,15 @@ def _assets_de(mision: dict) -> list[tuple[str, object, bool]]:
     ]
     for n, paso in enumerate(pasos if isinstance(pasos, list) else [], start=1):
         assets.append((f"paso {n}: 'vista'", _objeto(paso).get("vista"), False))
+        opciones = _objeto(paso).get("opciones")
+        opciones = opciones if isinstance(opciones, list) else []
+        # Todas las opciones de un paso tienen imagen, o ninguna: si solo
+        # una la tiene, se distingue de las demás y adelanta la respuesta.
+        con_imagen = any(_objeto(o).get("imagen") is not None for o in opciones)
+        for m, opcion in enumerate(opciones, start=1):
+            assets.append((f"paso {n}, opción {m}: 'imagen'", _objeto(opcion).get("imagen"), con_imagen))
     assets.append(("llegada: 'vista'", llegada.get("vista"), False))
+    assets.append(("llegada: 'foto_nave'", llegada.get("foto_nave"), False))
     assets.append(("llegada: 'imagen'", llegada.get("imagen"), True))
     assets.append(("figurita: 'imagen'", figurita.get("imagen"), True))
     return assets
@@ -132,8 +140,8 @@ def _validar_mision(mision, carpeta: Path) -> list[str]:
     for donde, ruta, obligatoria in _assets_de(mision):
         # Si falta la etapa o la figurita, ese error ya está en la lista.
         contenedor_falta = (
-            not isinstance(mision.get("llegada"), dict)
-            or donde.startswith("figurita") and not isinstance(mision["llegada"].get("figurita"), dict)
+            donde.startswith("llegada") and not isinstance(mision.get("llegada"), dict)
+            or donde.startswith("figurita") and not isinstance(_objeto(mision.get("llegada")).get("figurita"), dict)
         )
         if ruta is None and (not obligatoria or contenedor_falta):
             continue

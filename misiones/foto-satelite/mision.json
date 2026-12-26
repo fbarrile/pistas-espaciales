@@ -39,14 +39,17 @@
         "opciones": [
           {
             "texto": "Brasil",
+            "imagen": "assets/bandera-brasil.svg",
             "devolucion": "La bandera de Brasil es verde y amarilla, con un círculo azul. La bandera de nuestro país tiene otros colores."
           },
           {
             "texto": "Colombia",
+            "imagen": "assets/bandera-colombia.svg",
             "devolucion": "La bandera de Colombia es amarilla, azul y roja. La bandera de nuestro país tiene otros colores."
           },
           {
             "texto": "Argentina",
+            "imagen": "assets/bandera-argentina.svg",
             "devolucion": "¡Muy bien! La bandera de Argentina es celeste y blanca, con un sol en el medio. Encontraste nuestro país."
           }
         ],
