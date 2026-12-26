@@ -117,12 +117,31 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--aire);
 }
 .dibujo-grande .dibujo { height: 70%; aspect-ratio: 1; }
+.dibujo-grande img { height: 82%; min-height: 0; }
 .figurita img { min-height: 0; max-width: 90%; flex: 0 1 auto; border-radius: 16px; }
 .figurita span, .dibujo-grande > span:last-child { font-size: 1.4em; }
 
-.cielo { height: 100%; position: relative; background: linear-gradient(#1b2440, #5b9bd5); }
-.despega { position: absolute; left: 50%; bottom: 0; width: 32%; aspect-ratio: 1; transform: translateX(-50%); animation: despega 4s ease-in both; }
-@keyframes despega { from { bottom: 0; } to { bottom: 60%; } }
+/* Despegue. Todo es lento y continuo: nada parpadea. */
+.despegue { --despegue: 8s; height: 100%; }
+.llama { opacity: 0; transform-box: fill-box; transform-origin: top; }
+.nube { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.encendido .llama { animation: prende 4s ease-in both; }
+.encendido .cohete-sube { animation: sube calc(var(--despegue) - 2s) cubic-bezier(0.55, 0, 0.9, 0.7) 1.5s both; }
+.encendido .brazos { animation: apaga 1.2s ease-in-out both; }
+.encendido .nube { animation: crece 6s ease-out var(--demora) both; }
+.encendido .estela { animation-duration: 4s; }
+@keyframes prende {
+  from { opacity: 0; transform: scaleY(0.1); }
+  35% { opacity: 1; transform: scaleY(0.25); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes apaga { to { opacity: 0; } }
+@keyframes sube { to { transform: translateY(-860px); } }
+@keyframes crece {
+  from { opacity: 0; transform: scale(0.2); }
+  25% { opacity: 0.95; }
+  to { opacity: 0.75; transform: translate(var(--dx), var(--dy)) scale(1.25); }
+}
 
 .panel { overflow: auto; display: flex; flex-direction: column; justify-content: safe center; gap: var(--aire); }
 .tipo { align-self: center; display: flex; align-items: center; gap: 14px; padding: 6px 20px; background: var(--papel); border-radius: 16px; }
@@ -154,5 +173,7 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 @media (prefers-reduced-motion: reduce) {
   .entra, .sale, .nave { animation: none; transition: none; }
   .sale { opacity: 0; }
-  .despega { animation: none; bottom: 40%; }
+  .encendido .llama, .encendido .nube, .encendido .cohete-sube, .encendido .brazos { animation: none; }
+  .encendido .nube:not(.estela) { opacity: 0.9; transform: translate(var(--dx), var(--dy)); }
+  .encendido .cohete-sube { opacity: 0; transition: opacity 4s; }
 }

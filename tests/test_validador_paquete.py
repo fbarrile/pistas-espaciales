@@ -187,6 +187,13 @@ def test_vista_de_un_paso_tambien_se_revisa(armar):
     assert len(errores) == 1 and "paso 1: 'vista'" in errores[0]
 
 
+def test_la_imagen_de_la_nave_es_opcional_pero_se_revisa(armar):
+    mision = _mision()
+    mision["nave_imagen"] = "assets/no-existe.svg"
+    errores = _errores(armar(mision))
+    assert len(errores) == 1 and "'nave_imagen'" in errores[0]
+
+
 def test_asset_sin_usar_es_advertencia_y_no_error(armar):
     ruta = armar()
     (ruta / "assets" / "suelto.png").write_text("x")

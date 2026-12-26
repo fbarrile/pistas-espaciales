@@ -6,6 +6,7 @@
   "tipo": "foto",
   "destino": "La órbita de la Tierra, sobre Argentina",
   "nave": "Falcon 9",
+  "nave_imagen": "assets/nave-falcon-9.svg",
   "inicio": {
     "vista": "assets/vista-planeta.svg",
     "objetivo": "Hola, [nombre]. Hoy vamos a llevar un satélite al espacio. Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. Su primera foto tiene que ser de nuestro país. Vamos a responder preguntas para encontrarlo.",

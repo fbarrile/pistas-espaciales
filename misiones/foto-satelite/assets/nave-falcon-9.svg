@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 700" role="img">
+  <title>Cohete Falcon 9</title>
+  <g stroke="#22304f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Motores -->
+    <path d="M33,682 L30,697 H40 L38,682 Z M45,682 L43,698 H57 L55,682 Z M62,682 L60,697 H70 L67,682 Z" fill="#59616f"/>
+    <!-- Primera etapa -->
+    <rect x="29" y="292" width="42" height="376" fill="#fbfbf9"/>
+    <rect x="28" y="664" width="44" height="20" fill="#2f3542"/>
+    <!-- Segunda etapa -->
+    <rect x="29" y="138" width="42" height="96" fill="#fbfbf9"/>
+    <!-- Unión entre etapas -->
+    <rect x="29" y="232" width="42" height="62" fill="#2f3542"/>
+    <!-- Cofia: adentro viaja el satélite -->
+    <path d="M22,122 V58 Q24,22 50,4 Q76,22 78,58 V122 L71,140 H29 Z" fill="#fbfbf9"/>
+    <path d="M22,122 H78" fill="none" stroke-width="1.5"/>
+    <!-- Aletas de rejilla plegadas -->
+    <path d="M22,238 H29 V272 H22 Z M71,238 H78 V272 H71 Z" fill="#8a909c"/>
+    <path d="M22,249 H29 M22,260 H29 M71,249 H78 M71,260 H78" fill="none" stroke-width="1.5"/>
+    <!-- Patas plegadas -->
+    <path d="M29,560 L21,672 L29,680 Z M71,560 L79,672 L71,680 Z M43,556 L50,540 L57,556 L58,676 H42 Z" fill="#2f3542"/>
+    <!-- Sombra, para que se vea redondo -->
+    <path d="M62,294 H70 V538 H62 Z M62,140 H70 V231 H62 Z M66,50 Q68,84 66,120 H77 V60 Q76,40 66,24 Z" fill="#dfe3ea" stroke="none"/>
+  </g>
+</svg>

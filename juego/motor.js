@@ -4,13 +4,13 @@
 // Nada avanza solo: cada cambio de pantalla lo pide un toque.
 
 import { borrarAvance, completadas, completar } from "./avance.js";
+import { armarDespegue, SEGUNDOS_DESPEGUE } from "./despegue.js";
+import { prepararSonido } from "./sonido.js";
 import { DIBUJOS } from "./dibujos.js";
 import { cargarIndice, cargarPaquete, TIPOS } from "./paquete.js";
-import { sonarDespegue } from "./sonido.js";
 import { alCambiarVoces, callar, decir, ponerNombre, vozElegida } from "./voz.js";
 
 const INDICE = "../misiones/indice.json";
-const SEGUNDOS_DESPEGUE = 4;
 
 const raiz = document.getElementById("pantalla");
 const ajustes = { nombre: "", sonido: true, cuenta: false };
@@ -207,7 +207,7 @@ function armarEscena({ mision, asset }) {
       if (!url || url === vistaActual) return;
       const vieja = vista.querySelector("img:not(.sale)");
       vistaActual = url;
-      vista.querySelectorAll(".dibujo-grande, .cielo, .sale").forEach((n) => n.remove());
+      vista.querySelectorAll(".dibujo-grande, .despegue, .sale").forEach((n) => n.remove());
       vista.append(crear("img", { src: url, alt: "", clase: `${clase} ${vieja ? "entra" : ""}` }));
       if (vieja) {
         vieja.className = "sale";
@@ -254,7 +254,10 @@ function inicioObjetivo() {
 }
 
 function mostrarNave() {
-  escena.verDibujo(crear("div", { clase: "dibujo-grande" }, dibujo("cohete"), crear("span", { texto: actual.mision.nave })));
+  const imagen = actual.asset(actual.mision.nave_imagen);
+  escena.verDibujo(crear("div", { clase: "dibujo-grande" },
+    imagen ? crear("img", { src: imagen, alt: "" }) : dibujo("cohete"),
+    crear("span", { texto: actual.mision.nave })));
 }
 
 function inicioNave() {
@@ -264,11 +267,15 @@ function inicioNave() {
 }
 
 function inicioAviso() {
+  // El cohete ya está en la plataforma: despegar mueve esta misma escena.
+  actual.despegue = armarDespegue(actual.asset(actual.mision.nave_imagen));
+  escena.verDibujo(actual.despegue.nodo);
   escena.contar("bip", "En un ratito vamos a despegar. Tocá el botón DESPEGAR cuando quieras.");
   escena.seguir(cuentaRegresiva, "Despegar", "cohete");
 }
 
 function cuentaRegresiva() {
+  if (ajustes.sonido) prepararSonido();
   if (!ajustes.cuenta) return despegar();
   escena.seguir(null);
   const globo = escena.contar("bip", "3");
@@ -280,9 +287,8 @@ function cuentaRegresiva() {
 
 function despegar() {
   escena.seguir(null);
-  escena.verDibujo(crear("div", { clase: "cielo" }, dibujo("cohete", "despega")));
   escena.contar("bip", "Despegamos.");
-  if (ajustes.sonido) sonarDespegue(SEGUNDOS_DESPEGUE);
+  actual.despegue.encender(ajustes.sonido);
   setTimeout(() => escena.seguir(() => paso(0)), SEGUNDOS_DESPEGUE * 1000);
 }
 

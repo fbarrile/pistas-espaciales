@@ -54,7 +54,10 @@ def _assets_de(mision: dict) -> list[tuple[str, object, bool]]:
     figurita = _objeto(llegada.get("figurita"))
     pasos = _objeto(mision.get("pistas")).get("pasos")
 
-    assets = [("inicio: 'vista'", inicio.get("vista"), False)]
+    assets = [
+        ("misión: 'nave_imagen'", mision.get("nave_imagen"), False),
+        ("inicio: 'vista'", inicio.get("vista"), False),
+    ]
     for n, paso in enumerate(pasos if isinstance(pasos, list) else [], start=1):
         assets.append((f"paso {n}: 'vista'", _objeto(paso).get("vista"), False))
     assets.append(("llegada: 'vista'", llegada.get("vista"), False))
