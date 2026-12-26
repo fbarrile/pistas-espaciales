@@ -83,7 +83,21 @@ set -a; source .env; set +a
 
 > No subas `.env` a ningún repositorio.
 
-## Uso
+## Jugar
+
+El juego está en `juego/` y es una web estática. Desde la carpeta del repo:
+
+```bash
+python3 -m http.server 8123 --bind 127.0.0.1
+```
+
+Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). No saques `--bind 127.0.0.1`: sin eso, cualquiera en tu red podría leer los archivos del repo, incluido `.env`.
+
+- El orden de las misiones está en `misiones/indice.json`. Una misión con `"id": null` todavía no tiene paquete y se ve en gris.
+- Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
+- La voz es la del navegador. Se elige primero una del dispositivo.
+
+## Uso del pipeline editorial
 
 Generar y validar el guion de una misión (el guionista genera el guion, se recorre por consola para revisarlo y el divulgador valida los hechos). Es una herramienta de producción de contenido, no el juego final:
 
@@ -138,14 +152,15 @@ validador/
   guion.py         Validador de forma del guion (función pura, sin red)
   paquete.py       Validador del paquete de misión
   __main__.py      Entrada python -m validador
-misiones/          Un paquete por misión
+juego/             El motor: la web que reproduce las misiones
+misiones/          Un paquete por misión, y el índice con el orden
 evals/             Evals con red (guionista, divulgador, juez de estilo); no corren solos
 tests/             Tests unitarios (sin red)
 .github/workflows/ CI: pytest + validador en cada PR
 Doc/               Documentos de diseño y fuentes
 ```
 
-El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete por misión. `juego/` va a tener el **Motor**, una web estática que reproduce cualquier paquete válido; todavía no existe. El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
+El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete por misión y `juego/` tiene el **Motor**, una web estática que reproduce cualquier paquete válido. El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
 
 ## Fuentes de datos
 

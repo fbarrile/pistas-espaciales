@@ -4,7 +4,7 @@ Dos fotos: cómo funciona hoy (según `main.py`) y adónde vamos (ver [ADR 0002]
 
 ## Actual
 
-Todavía no hay motor. La Misión 1 ya tiene su paquete en `misiones/foto-satelite/`, y `python -m validador` lo revisa. Aparte, `main.py` genera un guion en el momento, lo valida, lo recorre por consola y lo pasa al divulgador. El juez de estilo y los evals corren aparte, a mano.
+El motor, en `juego/`, lee `misiones/indice.json` y reproduce los paquetes. Todavía se sirve solo en la computadora local. La Misión 1 tiene su paquete en `misiones/foto-satelite/`, y `python -m validador` lo revisa. Aparte, en el pipeline editorial, `main.py` genera un guion en el momento, lo valida, lo recorre por consola y lo pasa al divulgador. El juez de estilo y los evals corren aparte, a mano.
 
 ```mermaid
 flowchart LR
