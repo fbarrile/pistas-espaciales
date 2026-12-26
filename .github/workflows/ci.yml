@@ -25,8 +25,7 @@ jobs:
       - name: Tests (sin red)
         run: python -m pytest tests/ -q
 
-      # Hasta el #3, cualquier carpeta en misiones/ hace fallar este paso a
-      # propósito: un paquete sin validar no entra.
+      # Un paquete con errores hace fallar este paso: no entra a main.
       - name: Validar paquetes de misiones
         run: |
           shopt -s nullglob

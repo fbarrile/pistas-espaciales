@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <title>Sudamérica vista desde el espacio</title>
+  <rect width="800" height="600" fill="#5b9bd5"/>
+  <path d="M273,68 L284,51 L308,42 L312,51 L337,49 L379,51 L407,80 L449,95 L463,125 L478,140 L506,152 L541,157 L569,175 L569,201 L544,232 L541,266 L527,300 L499,311 L474,330 L470,353 L439,391 L421,398 L404,391 L414,410 L407,425 L379,429 L358,444 L367,456 L354,475 L340,485 L352,496 L330,517 L334,530 L315,539 L294,528 L284,488 L301,452 L298,429 L312,384 L320,338 L321,273 L280,239 L256,194 L243,171 L251,154 L252,133 L270,106 L270,83 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M319,535 L332,533 L356,549 L332,554 L312,547 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M386,523 L395,523 L393,529 L386,529 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M397,523 L408,525 L401,530 L396,528 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

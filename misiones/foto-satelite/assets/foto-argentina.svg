@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <title>Foto de Argentina sacada por el satélite</title>
+  <defs><clipPath id="foto"><rect x="90" y="60" width="620" height="480"/></clipPath></defs>
+  <rect width="800" height="600" fill="#1b2440"/>
+  <rect x="60" y="30" width="680" height="540" rx="10" fill="#ffffff"/>
+  <g clip-path="url(#foto)">
+  <rect width="800" height="600" fill="#5b9bd5"/>
+  <path d="M268,-288 L283,-315 L317,-331 L322,-316 L356,-319 L415,-315 L454,-269 L512,-244 L532,-194 L552,-169 L591,-150 L640,-141 L679,-112 L679,-69 L645,-19 L640,38 L620,94 L581,112 L547,144 L542,181 L498,244 L473,255 L450,244 L464,275 L454,300 L415,306 L385,331 L398,350 L380,381 L361,398 L378,416 L346,450 L352,472 L327,488 L297,469 L283,402 L307,344 L302,306 L322,231 L333,156 L334,50 L278,-6 L243,-81 L226,-119 L237,-146 L239,-181 L263,-225 L264,-262 Z" fill="#a9cdb5" stroke="#7fae90" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M332,480 L350,478 L383,502 L350,511 L322,500 Z" fill="#a9cdb5" stroke="#7fae90" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M374,91 L390,96 L408,94 L434,119 L457,135 L448,160 L473,161 L487,139 L496,154 L475,172 L458,196 L452,225 L450,244 L464,275 L454,300 L415,306 L385,331 L398,350 L380,381 L361,398 L378,416 L346,450 L352,472 L317,469 L304,444 L317,406 L322,369 L319,319 L332,269 L338,231 L336,194 L353,156 L352,125 L366,104 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M350,478 L383,502 L350,505 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M424,461 L437,460 L434,470 L424,470 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M440,461 L456,464 L445,472 L438,469 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

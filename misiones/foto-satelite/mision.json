@@ -1,0 +1,76 @@
+{
+  "formato": 1,
+  "id": "foto-satelite",
+  "estado": "borrador",
+  "titulo": "La primera foto del satélite",
+  "tipo": "foto",
+  "destino": "La órbita de la Tierra, sobre Argentina",
+  "nave": "Falcon 9",
+  "inicio": {
+    "vista": "assets/vista-planeta.svg",
+    "objetivo": "Hola, [nombre]. Hoy vamos a llevar un satélite al espacio. Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. Su primera foto tiene que ser de nuestro país. Vamos a responder preguntas para encontrarlo.",
+    "nave": "Vamos en el cohete Falcon 9. Un cohete sirve para subir cosas al espacio."
+  },
+  "pistas": {
+    "pasos": [
+      {
+        "vista": "assets/vista-planeta.svg",
+        "pista_narrada": "Nuestro país está en la parte de abajo de la Tierra. Cerca hay mucho hielo y muchos pingüinos. ¿En qué continente está nuestro país?",
+        "opciones": [
+          {
+            "texto": "Europa",
+            "devolucion": "Europa está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo."
+          },
+          {
+            "texto": "Sudamérica",
+            "devolucion": "¡Muy bien! Sudamérica está en la parte de abajo de la Tierra y muy cerca del hielo y los pingüinos. Encontraste el continente."
+          },
+          {
+            "texto": "Asia",
+            "devolucion": "Asia está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo."
+          }
+        ],
+        "indice_correcto": 1
+      },
+      {
+        "vista": "assets/vista-sudamerica.svg",
+        "pista_narrada": "Ya estamos en Sudamérica. Ahora vamos a buscar nuestro país. La bandera de nuestro país es celeste y blanca, con un sol en el medio. ¿Cuál es nuestro país?",
+        "opciones": [
+          {
+            "texto": "Brasil",
+            "devolucion": "La bandera de Brasil es verde y amarilla, con un círculo azul. La bandera de nuestro país tiene otros colores."
+          },
+          {
+            "texto": "Colombia",
+            "devolucion": "La bandera de Colombia es amarilla, azul y roja. La bandera de nuestro país tiene otros colores."
+          },
+          {
+            "texto": "Argentina",
+            "devolucion": "¡Muy bien! La bandera de Argentina es celeste y blanca, con un sol en el medio. Encontraste nuestro país."
+          }
+        ],
+        "indice_correcto": 2
+      }
+    ]
+  },
+  "llegada": {
+    "vista": "assets/vista-argentina.svg",
+    "accion": "Tocá la cámara para sacar la foto.",
+    "imagen": "assets/foto-argentina.svg",
+    "cierre": "El satélite ya da vueltas alrededor de la Tierra. ¡Mirá su primera foto! Es Argentina. Este satélite ayuda a las personas que cultivan alimentos a saber si el suelo tiene agua.",
+    "porque_nave": "¿Sabés por qué vinimos en este cohete? Porque el Falcon 9 llevó al espacio a los satélites argentinos SAOCOM.",
+    "figurita": {
+      "nombre": "Satélite SAOCOM",
+      "palabra": "SATÉLITE",
+      "dato": "Los satélites SAOCOM son argentinos. Miden el agua que hay en el suelo.",
+      "imagen": "assets/figurita-satelite.svg"
+    }
+  },
+  "palabras_nuevas": [
+    "SATÉLITE",
+    "FOTO",
+    "ARGENTINA",
+    "HIELO",
+    "SOL"
+  ]
+}

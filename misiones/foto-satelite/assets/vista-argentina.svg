@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <title>Argentina vista desde el espacio</title>
+  <rect width="800" height="600" fill="#5b9bd5"/>
+  <path d="M242,-405 L259,-438 L300,-458 L306,-440 L347,-442 L418,-438 L465,-382 L535,-352 L558,-292 L582,-262 L629,-240 L688,-230 L735,-195 L735,-142 L693,-82 L688,-15 L664,52 L617,75 L576,112 L570,158 L517,232 L488,246 L460,232 L476,270 L465,300 L418,308 L382,338 L398,360 L377,398 L353,417 L373,439 L335,480 L342,507 L312,525 L277,502 L259,423 L288,352 L283,308 L306,218 L320,128 L321,0 L253,-68 L212,-158 L191,-202 L204,-236 L206,-278 L236,-330 L237,-375 Z" fill="#a9cdb5" stroke="#7fae90" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M318,516 L340,513 L380,543 L340,554 L306,540 Z" fill="#a9cdb5" stroke="#7fae90" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M368,50 L388,56 L409,52 L441,82 L468,102 L458,132 L488,133 L504,107 L515,124 L490,147 L469,176 L462,210 L460,232 L476,270 L465,300 L418,308 L382,338 L398,360 L377,398 L353,417 L373,439 L335,480 L342,507 L300,502 L285,472 L300,428 L306,382 L303,322 L318,262 L326,218 L324,172 L344,128 L342,90 L359,64 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M340,513 L380,543 L340,546 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M429,494 L445,492 L441,504 L429,504 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M448,494 L467,496 L454,507 L446,502 Z" fill="#6fbf8b" stroke="#2f7a4f" stroke-width="3" stroke-linejoin="round"/>
+</svg>

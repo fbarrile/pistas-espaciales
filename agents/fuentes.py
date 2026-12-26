@@ -75,6 +75,12 @@ def _cargar_datos_validados() -> list:
     return _tabla_tras_heading(texto.splitlines(), HEADING_DATOS_VALIDADOS)
 
 
+def ids_del_catalogo() -> set:
+    """Ids de los hechos validados. Los usa el validador de paquete para
+    comprobar que un hecho verificado exista en el catálogo."""
+    return {d["Id"] for d in _cargar_datos_validados() if d.get("Id")}
+
+
 def construir_catalogo() -> str:
     """Arma el texto de catalogo que se interpola en el prompt del
     divulgador, combinando la lista de fuentes y los hechos validados

@@ -1,0 +1,192 @@
+"""Validador del paquete de misión: una carpeta misiones/<id>/ (ADR 0002).
+
+Sin red: lee la carpeta y devuelve una lista de errores (vacía = paquete
+válido). No modifica nada. Las reglas de los pasos son las mismas del
+guion y viven en validador/guion.py.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from validador.guion import _es_texto, validar_pasos
+
+FORMATOS_CONOCIDOS = (1,)
+ESTADOS = ("borrador", "publicada")
+TIPOS = ("foto", "entrega", "rescate", "reparacion")
+ESTADOS_HECHO = ("pendiente", "verificado")
+EXTENSIONES = (".svg", ".png", ".webp", ".mp3", ".ogg")
+
+_ID_VALIDO = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+# Una ruta de asset es relativa y simple. Estos caracteres solo aparecen
+# en una URL, en una ruta de Windows o en una ruta codificada.
+_CARACTERES_PROHIBIDOS = (":", "\\", "?", "#", "%")
+
+
+def _objeto(valor) -> dict:
+    return valor if isinstance(valor, dict) else {}
+
+
+def _leer_json(ruta: Path):
+    """Devuelve (contenido, errores)."""
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8")), []
+    except FileNotFoundError:
+        return None, [f"falta {ruta.name}"]
+    except (json.JSONDecodeError, UnicodeDecodeError) as e:
+        return None, [f"{ruta.name} no es un JSON válido ({e})"]
+
+
+def _faltan_textos(objeto: dict, campos, donde: str) -> list[str]:
+    return [
+        f"{donde}: '{campo}' falta o está vacío"
+        for campo in campos
+        if not _es_texto(objeto.get(campo))
+    ]
+
+
+def _assets_de(mision: dict) -> list[tuple[str, object, bool]]:
+    """Todas las referencias a assets: (dónde, ruta, si es obligatoria)."""
+    inicio = _objeto(mision.get("inicio"))
+    llegada = _objeto(mision.get("llegada"))
+    figurita = _objeto(llegada.get("figurita"))
+    pasos = _objeto(mision.get("pistas")).get("pasos")
+
+    assets = [("inicio: 'vista'", inicio.get("vista"), False)]
+    for n, paso in enumerate(pasos if isinstance(pasos, list) else [], start=1):
+        assets.append((f"paso {n}: 'vista'", _objeto(paso).get("vista"), False))
+    assets.append(("llegada: 'vista'", llegada.get("vista"), False))
+    assets.append(("llegada: 'imagen'", llegada.get("imagen"), True))
+    assets.append(("figurita: 'imagen'", figurita.get("imagen"), True))
+    return assets
+
+
+def _validar_asset(carpeta: Path, donde: str, ruta) -> list[str]:
+    if not _es_texto(ruta):
+        return [f"{donde} falta o está vacío"]
+    if (
+        ruta.startswith("/")
+        or ".." in ruta.split("/")
+        or any(c in ruta for c in _CARACTERES_PROHIBIDOS)
+    ):
+        return [f"{donde}: '{ruta}' tiene que ser una ruta relativa dentro del paquete"]
+    if not ruta.endswith(EXTENSIONES):
+        return [f"{donde}: '{ruta}' no es de un tipo permitido ({', '.join(EXTENSIONES)})"]
+
+    archivo = (carpeta / ruta).resolve()
+    if not archivo.is_file():
+        return [f"{donde}: no existe el archivo '{ruta}'"]
+    # Un enlace simbólico puede apuntar afuera aunque la ruta sea relativa.
+    if carpeta.resolve() not in archivo.parents:
+        return [f"{donde}: '{ruta}' apunta afuera del paquete"]
+    return []
+
+
+def _validar_mision(mision, carpeta: Path) -> list[str]:
+    if not isinstance(mision, dict):
+        return ["mision.json no es un objeto JSON"]
+
+    errores = []
+    formato = mision.get("formato")
+    # bool es subclase de int: True no es un formato válido.
+    if isinstance(formato, bool) or not isinstance(formato, int) or formato not in FORMATOS_CONOCIDOS:
+        errores.append(f"formato desconocido: {formato!r}")
+
+    id_mision = mision.get("id")
+    if not isinstance(id_mision, str) or not _ID_VALIDO.fullmatch(id_mision):
+        errores.append(f"'id' tiene que usar solo minúsculas sin tilde, números y guiones (vale {id_mision!r})")
+    elif id_mision != carpeta.resolve().name:
+        errores.append(f"el id '{id_mision}' no coincide con la carpeta '{carpeta.resolve().name}'")
+
+    if mision.get("estado") not in ESTADOS:
+        errores.append(f"'estado' tiene que ser uno de {ESTADOS} (vale {mision.get('estado')!r})")
+    if mision.get("tipo") not in TIPOS:
+        errores.append(f"'tipo' tiene que ser uno de {TIPOS} (vale {mision.get('tipo')!r})")
+    errores.extend(_faltan_textos(mision, ("titulo", "destino", "nave"), "misión"))
+
+    for etapa in ("inicio", "pistas", "llegada"):
+        if not isinstance(mision.get(etapa), dict):
+            errores.append(f"falta la etapa '{etapa}'")
+
+    if isinstance(mision.get("inicio"), dict):
+        errores.extend(_faltan_textos(mision["inicio"], ("objetivo", "nave"), "inicio"))
+    if isinstance(mision.get("pistas"), dict):
+        errores.extend(validar_pasos(mision["pistas"].get("pasos")))
+    if isinstance(mision.get("llegada"), dict):
+        llegada = mision["llegada"]
+        errores.extend(_faltan_textos(llegada, ("accion", "cierre", "porque_nave"), "llegada"))
+        if not isinstance(llegada.get("figurita"), dict):
+            errores.append("llegada: falta la figurita")
+        else:
+            errores.extend(_faltan_textos(llegada["figurita"], ("nombre", "palabra", "dato"), "figurita"))
+
+    palabras = mision.get("palabras_nuevas")
+    if not isinstance(palabras, list) or not palabras or not all(_es_texto(p) for p in palabras):
+        errores.append("'palabras_nuevas' tiene que ser una lista de textos con al menos uno")
+
+    for donde, ruta, obligatoria in _assets_de(mision):
+        # Si falta la etapa o la figurita, ese error ya está en la lista.
+        contenedor_falta = (
+            not isinstance(mision.get("llegada"), dict)
+            or donde.startswith("figurita") and not isinstance(mision["llegada"].get("figurita"), dict)
+        )
+        if ruta is None and (not obligatoria or contenedor_falta):
+            continue
+        errores.extend(_validar_asset(carpeta, donde, ruta))
+    return errores
+
+
+def _validar_hechos(hechos, publicada: bool, ids_catalogo) -> list[str]:
+    if not isinstance(hechos, list):
+        return ["hechos.json no es una lista"]
+
+    errores = []
+    for n, hecho in enumerate(hechos, start=1):
+        if not isinstance(hecho, dict):
+            errores.append(f"hecho {n}: no es un objeto")
+            continue
+        errores.extend(_faltan_textos(hecho, ("texto",), f"hecho {n}"))
+        estado = hecho.get("estado")
+        if estado not in ESTADOS_HECHO:
+            errores.append(f"hecho {n}: 'estado' tiene que ser uno de {ESTADOS_HECHO} (vale {estado!r})")
+        if "catalogo" not in hecho:
+            errores.append(f"hecho {n}: falta 'catalogo' (null si está pendiente)")
+        elif estado == "verificado":
+            id_hecho = hecho["catalogo"]
+            if not isinstance(id_hecho, str) or id_hecho not in ids_catalogo:
+                errores.append(f"hecho {n}: está verificado, pero el Id {id_hecho!r} no está en el catálogo")
+        if publicada and estado == "pendiente":
+            errores.append(f"hecho {n}: está pendiente, y un paquete publicado no puede tener hechos pendientes")
+    return errores
+
+
+def validar_paquete(carpeta: Path, ids_catalogo) -> list[str]:
+    """Errores del paquete. `ids_catalogo` son los Ids que existen en
+    Doc/catalogo-de-hechos.md (ver agents/fuentes.py::ids_del_catalogo)."""
+    mision, errores = _leer_json(carpeta / "mision.json")
+    if not errores:
+        errores.extend(_validar_mision(mision, carpeta))
+
+    hechos, errores_hechos = _leer_json(carpeta / "hechos.json")
+    errores.extend(errores_hechos)
+    if not errores_hechos:
+        publicada = _objeto(mision).get("estado") == "publicada"
+        errores.extend(_validar_hechos(hechos, publicada, ids_catalogo))
+    return errores
+
+
+def advertencias_paquete(carpeta: Path) -> list[str]:
+    """Archivos de assets/ que mision.json no usa. No invalidan el paquete."""
+    mision, _ = _leer_json(carpeta / "mision.json")
+    usados = {
+        (carpeta / ruta).resolve()
+        for _, ruta, _ in _assets_de(_objeto(mision))
+        if _es_texto(ruta)
+    }
+    return [
+        f"{archivo.relative_to(carpeta).as_posix()}: ningún campo de mision.json lo usa"
+        for archivo in sorted((carpeta / "assets").rglob("*"))
+        if archivo.is_file() and not archivo.name.startswith(".") and archivo.resolve() not in usados
+    ]

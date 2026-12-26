@@ -104,7 +104,13 @@ Validar la forma de un guion guardado (sin red, no consume cuota):
 python -m validador evals/resultados/la_Luna.json
 ```
 
-Muestra los errores de forma y sale con código distinto de 0 si hay alguno. Cuando exista el validador de paquete, la misma entrada va a recibir una carpeta `misiones/<id>/`.
+Muestra los errores de forma y sale con código distinto de 0 si hay alguno. La misma entrada valida un paquete de misión:
+
+```bash
+python -m validador misiones/foto-satelite
+```
+
+El formato del paquete está en el [ADR 0002](docs/adr/0002-paquetes-de-mision-y-dos-repos.md).
 
 Tests (no llaman a Gemini):
 
@@ -130,14 +136,16 @@ agents/
   fuentes.py       Arma el catálogo leyendo los .md de Doc/
 validador/
   guion.py         Validador de forma del guion (función pura, sin red)
+  paquete.py       Validador del paquete de misión
   __main__.py      Entrada python -m validador
+misiones/          Un paquete por misión
 evals/             Evals con red (guionista, divulgador, juez de estilo); no corren solos
 tests/             Tests unitarios (sin red)
 .github/workflows/ CI: pytest + validador en cada PR
 Doc/               Documentos de diseño y fuentes
 ```
 
-El juego y las misiones van a vivir en este mismo repo, en dos carpetas que todavía no existen: `juego/` (el **Motor**, una web estática que reproduce cualquier paquete válido) y `misiones/` (un paquete por misión). El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
+El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete por misión. `juego/` va a tener el **Motor**, una web estática que reproduce cualquier paquete válido; todavía no existe. El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
 
 ## Fuentes de datos
 

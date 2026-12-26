@@ -2,76 +2,13 @@
 
 Las cinco misiones del MVP van de lo más cercano a lo más lejano: la Tierra, la Estación Espacial, la Luna, Marte y una luna de Júpiter. Todas siguen las tres etapas del PRD: Inicio, Pistas y Llegada (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)). En la etapa Pistas hay una cadena de 2 o 3 pasos: cada paso tiene una pista y 3 opciones, y una sola es correcta. Cada opción trae su devolución.
 
-La Misión 1 ya está escrita en el formato nuevo. Las Misiones 2 a 5 siguen en el formato anterior (seis pasos, pista extra, 2 opciones) y están pendientes de pasar a tres etapas.
+La Misión 1 ya tiene su paquete de misión. Las Misiones 2 a 5 siguen en el formato anterior (seis pasos, pista extra, 2 opciones) y están pendientes de pasar a tres etapas.
 
 Los textos entre comillas son los que narra el juego; están escritos para nivel 1. En ellos, \[nombre\] es el nombre de la persona o del equipo, y las frases con "vos" se graban también con "ustedes" para el modo grupal.
 
 ## Misión 1: La primera foto del satélite
 
-El o la astronauta lleva al espacio un satélite que saca fotos, y la primera foto tiene que ser de nuestro país. Las dos ideas se combinan: el satélite es el motivo y la foto de Argentina es el lugar a encontrar.
-
-**Tipo:** Foto · **Destino:** la órbita de la Tierra, sobre Argentina · **Nave:** cohete Falcon 9 · **Pasos:** 2 · **Duración:** 5 a 7 minutos
-
-**Ruta:** despegue → paso 1 → paso 2 → pictograma de la cámara (el encargo, no el destino).
-
-**Inicio**
-
-Objetivo (narra Lumi):
-
-> "Hola, \[nombre\]. Hoy vamos a llevar un satélite al espacio. Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. Su primera foto tiene que ser de nuestro país. Vamos a responder preguntas para encontrarlo."
-
-Nave (narra Bip):
-
-> "Vamos en el cohete Falcon 9. Un cohete sirve para subir cosas al espacio. En un ratito vamos a despegar."
-
-El chico toca DESPEGAR. El porqué de esta nave se cuenta en la Llegada (ver notas).
-
-**Pistas** (narra Bip) · *borrador: lo reescribe el guionista; Facundo lo revisa antes de mostrarlo a chicos*
-
-En cada acierto la nave avanza un tramo en la ruta y la vista de la Tierra se acerca despacio: planeta → Sudamérica → Argentina.
-
-*Paso 1: el continente*
-
-> Pista: "Nuestro país está en la parte de abajo de la Tierra. Cerca hay mucho hielo y pingüinos. ¿Dónde está nuestro país?"
-
-| Opción | Devolución |
-| --- | --- |
-| SUDAMÉRICA ✓ | "¡Sí! Nuestro país está en Sudamérica. Sudamérica está en la parte de abajo de la Tierra." |
-| EUROPA | "Europa está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo." |
-| ASIA | "Casi toda Asia está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo." |
-
-*Paso 2: el país*
-
-> Pista: "La bandera de nuestro país es celeste y blanca. En el medio tiene un sol. ¿Cuál es nuestro país?"
-
-| Opción | Devolución |
-| --- | --- |
-| ARGENTINA ✓ | "¡Sí! Es Argentina. La bandera de Argentina es celeste y blanca, con un sol." |
-| BRASIL | "La bandera de Brasil es verde, amarilla y azul. No tiene un sol." |
-| COLOMBIA | "La bandera de Colombia es amarilla, azul y roja. No tiene un sol." |
-
-**Llegada**
-
-El satélite se separa del cohete y el chico toca el botón de la cámara.
-
-> "El satélite ya da vueltas alrededor de la Tierra. ¡Mirá su primera foto! Es Argentina. Este satélite ayuda a las personas que cultivan alimentos a saber si el suelo tiene agua."
->
-> "¿Sabés por qué vinimos en este cohete? Porque el Falcon 9 llevó al espacio a los satélites argentinos SAOCOM."
-
-**Figuritas:** el satélite SAOCOM y el cohete Falcon 9. Dato para el álbum: *"Los satélites SAOCOM son argentinos. Miden el agua que hay en el suelo."*
-
-**Palabras nuevas:** SATÉLITE, FOTO, ARGENTINA, HIELO, SOL (pendiente de validar).
-
-**Notas:**
-
-- Hay un aviso antes del despegue. El sonido del cohete es suave y se puede silenciar; la cuenta regresiva es opcional.
-- El porqué del Falcon 9 ("satélites argentinos") adelanta la respuesta del paso 2. Por eso se cuenta en la Llegada y no en el Inicio.
-- Ninguna opción incorrecta cumple la pista de su paso. Por eso salieron estas pistas del formato anterior: "montañas muy altas" (África, Europa y Colombia también tienen), "río muy ancho" (Egipto tiene el Nilo) y "hielo y pingüinos" como pista de país (Chile también). Uruguay no puede ser opción del paso 2: su bandera también es celeste y blanca, con un sol.
-- "Arriba" y "abajo" de la Tierra se refieren a cómo se ve en la pantalla, con el norte arriba. Hay que revisarlo con el divulgador.
-- "La tierra" se cambió por "el suelo", para no confundirla con la Tierra, el planeta.
-- El dato del Falcon 9 y los SAOCOM está pendiente de verificar. Se puede jugar en el prototipo, pero no mostrar a chicos hasta verificarlo.
-- El país debería ser configurable si el juego se usa fuera de Argentina.
-- El eclipse, el equinoccio y la salida del sol son difíciles de convertir en un lugar a encontrar y son abstractos a los 4 años. Quedan como figuritas o para misiones de niveles superiores.
+Tiene su propio paquete, que es la fuente de verdad: [misiones/foto-satelite](../misiones/foto-satelite/). El porqué de cada decisión está en sus [notas](../misiones/foto-satelite/NOTAS.md).
 
 ## Misión 2: Fruta para la Estación Espacial
 

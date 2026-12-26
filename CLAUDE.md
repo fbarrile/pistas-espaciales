@@ -9,8 +9,8 @@ Misiones del MVP.md.
 - `juego/`: el **Motor**, una web estática que reproduce cualquier
   paquete de misión válido. No contiene misiones ni usa código del
   pipeline editorial. Todavía no existe: se crea en el #6.
-- `misiones/`: un paquete por misión (ADR 0002). Todavía no existe: se
-  crea en el #3.
+- `misiones/`: un paquete por misión (ADR 0002). La Misión 1 está en
+  `misiones/foto-satelite/`.
 - `agents/`, `validador/`, `evals/` y `Doc/`: el pipeline editorial.
 - A la web se publica solo `juego/` y los paquetes `publicada`, sin
   `hechos.json` ni `NOTAS.md` (#11).
@@ -65,8 +65,8 @@ Misiones del MVP.md.
   `llama-3.3-70b-versatile`) está en evaluación. La constante del
   modelo vive en agents/client.py, no repetida en cada script.
 - agents/ — cliente y lógica de cada agente.
-- validador/ — validador de forma, función pura sin red: guion.py y la
-  entrada `python -m validador <ruta>`. No vive en evals/.
+- validador/ — validadores de forma, sin red: guion.py, paquete.py y la
+  entrada `python -m validador <ruta>` (un guion o una carpeta de misión). No vive en evals/.
 - evals/ — evals con llamado real al modelo (run_guionista.py,
   run_divulgador.py, estilo.py). Consumen cuota — no corren solos.
 - tests/ — tests unitarios sin red (validación de forma del JSON).
