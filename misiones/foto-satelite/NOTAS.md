@@ -15,7 +15,10 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 
 - **Figurita:** "Misiones del MVP" proponía dos, el satélite SAOCOM y el cohete Falcon 9. El formato admite una, y quedó la del satélite, sin nombre propio.
 - **Banderas:** las opciones del paso 2 muestran la bandera de cada país, porque la pista habla de la bandera. Son dibujos simplificados: las estrellas de Brasil y el sol de Argentina no tienen todos los detalles oficiales.
-- **Imágenes:** son provisorias. Las formas de los países son aproximadas. El Falcon 9 es un dibujo simplificado, un poco más ancho que el real para que se vea bien.
+- **Fotos reales:** las dos son de dominio público, y están recortadas y achicadas.
+  - `foto-despegue-saocom-1b.jpg`: el Falcon 9 que llevó el SAOCOM 1B, el 30 de agosto de 2020. Foto de Joshua Conti, U.S. Space Force. [Original](https://commons.wikimedia.org/wiki/File:45th_Space_Wing_Supports_Successful_Falcon_9_SAOCOM_1B_Launch_02.jpg).
+  - `foto-satelite-hubble.jpg`: el telescopio espacial Hubble, un satélite que saca fotos del espacio. Foto de la NASA, 2009. [Original](https://commons.wikimedia.org/wiki/File:Hubble_Space_Telescope_in_Earth_Orbit_(2024-025).jpg). No es el satélite de la misión, que no tiene nombre.
+- **Imágenes:** las demás son provisorias. Las formas de los países son aproximadas. El Falcon 9 es un dibujo simplificado, un poco más ancho que el real para que se vea bien.
 
 ## Decisiones
 

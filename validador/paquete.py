@@ -17,7 +17,7 @@ FORMATOS_CONOCIDOS = (1,)
 ESTADOS = ("borrador", "publicada")
 TIPOS = ("foto", "entrega", "rescate", "reparacion")
 ESTADOS_HECHO = ("pendiente", "verificado")
-EXTENSIONES = (".svg", ".png", ".webp", ".mp3", ".ogg")
+EXTENSIONES = (".svg", ".png", ".jpg", ".webp", ".mp3", ".ogg")
 
 _ID_VALIDO = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 # Una ruta de asset es relativa y simple. Estos caracteres solo aparecen

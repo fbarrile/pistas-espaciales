@@ -208,6 +208,14 @@ def test_si_una_opcion_tiene_imagen_la_tienen_todas(armar):
     assert len(errores) == 2 and all("'imagen'" in e for e in errores)
 
 
+def test_una_foto_jpg_es_valida(armar):
+    mision = _mision()
+    mision["llegada"]["foto_nave"] = "assets/foto.jpg"
+    ruta = armar(mision)
+    (ruta / "assets" / "foto.jpg").write_text("x")
+    assert _errores(ruta) == []
+
+
 def test_la_foto_de_la_nave_es_opcional_pero_se_revisa(armar):
     mision = _mision()
     mision["llegada"]["foto_nave"] = "assets/no-existe.webp"
