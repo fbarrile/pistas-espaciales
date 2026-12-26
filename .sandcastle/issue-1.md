@@ -181,3 +181,4 @@ La Misión 1, "La primera foto del satélite", se puede jugar de punta a punta e
 - Hay que revisar con el divulgador si "arriba" y "abajo" de la Tierra (paso 1) son literales para un chico de 4 años.
 - Según CLAUDE.md, este cambio necesita un plan aprobado por Facundo antes de implementarse: toca varios archivos de agentes y evals, cambia el contrato del guionista y toca lo que describen las specs. En una sesión interactiva, el plan es plan mode. Si la spec se parte con /to-tickets, cada ticket es el plan aprobado.
 
+- El motor y las misiones viven en este mismo repo, en `juego/` y `misiones/` (ADR 0003). El servidor local es para desarrollar; publicar el juego en internet es el #11.

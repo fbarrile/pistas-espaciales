@@ -12,10 +12,10 @@ Este documento cubre únicamente el **pipeline editorial**: la producción y val
 
 ## Pipeline editorial, motor y publicación
 
-El proyecto se separa en dos partes, cada una en su repo (ver [ADR 0002](../docs/adr/0002-paquetes-de-mision-y-dos-repos.md) y [arquitectura](../docs/arquitectura.md)):
+El proyecto se separa en dos partes, en carpetas distintas del mismo repo (ver [ADR 0003](../docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y [arquitectura](../docs/arquitectura.md)):
 
-1. **Pipeline editorial** (repo Misiones): lleva una idea a un paquete de misión revisado: guion, archivo de misión, hechos y visuales.
-2. **Motor** (repo Motor): reproduce cualquier paquete de misión válido.
+1. **Pipeline editorial** (`agents/`, `validador/`, `evals/`, `Doc/`): lleva una idea a un paquete de misión revisado: guion, archivo de misión, hechos y visuales.
+2. **Motor** (`juego/`): reproduce cualquier paquete de misión válido.
 
 El control de calidad no está entre las dos partes: el motor puede reproducir un borrador para probarlo. Está en la **publicación**: un paquete pasa a `publicada` solo después de pasar por la cadena de evaluadores (ver siguiente sección), con todos sus hechos verificados. Este documento cubre en detalle solo el pipeline editorial.
 

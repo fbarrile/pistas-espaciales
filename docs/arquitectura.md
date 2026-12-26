@@ -1,10 +1,10 @@
 # Arquitectura
 
-Dos fotos: cómo funciona hoy (según `main.py`) y adónde vamos (ver [ADR 0002](adr/0002-paquetes-de-mision-y-dos-repos.md)).
+Dos fotos: cómo funciona hoy (según `main.py`) y adónde vamos (ver [ADR 0002](adr/0002-paquetes-de-mision-y-dos-repos.md) y [ADR 0003](adr/0003-un-solo-repo-y-juego-en-la-web.md)).
 
 ## Actual
 
-Un solo repo. No hay motor ni archivo de misión: `main.py` genera un guion en el momento, lo valida, lo recorre por consola y lo pasa al divulgador. El juez de estilo y los evals corren aparte, a mano.
+No hay motor ni archivo de misión: `main.py` genera un guion en el momento, lo valida, lo recorre por consola y lo pasa al divulgador. El juez de estilo y los evals corren aparte, a mano.
 
 ```mermaid
 flowchart LR
@@ -45,11 +45,11 @@ flowchart LR
 
 ## Objetivo
 
-Dos repos. El de Misiones produce, revisa y publica paquetes; el motor reproduce cualquier paquete válido que reciba por URL. En el prototipo, los dos repos se clonan lado a lado y se sirven juntos.
+Un solo repo, dividido por carpetas. El pipeline editorial produce y revisa los paquetes de `misiones/`; el motor, en `juego/`, reproduce cualquier paquete válido que reciba por URL. El juego y las misiones publicadas salen juntos a la web.
 
 ```mermaid
 flowchart LR
-    subgraph misiones["Repo Misiones · pistas-espaciales"]
+    subgraph misiones["Misiones y pipeline editorial"]
         direction TB
 
         subgraph editorial["Pipeline editorial"]
@@ -78,12 +78,13 @@ flowchart LR
         main[("main<br/>merge a 'publicada' = publicación")]
     end
 
-    subgraph motorrepo["Repo Motor · pistas-espaciales-motor"]
+    subgraph juego["juego/ · Motor"]
         direction TB
         motor["Motor (HTML/CSS/JS estático)<br/>chequea formato y campos<br/>pictogramas de tipo · ruta · nave"]
         adulto["Pantalla del adulto<br/>nombre + aviso de BORRADOR"]
     end
 
+    sitio{{"Sitio web<br/>juego/ + paquetes publicados"}}
     tablet(["Tablet del chico"])
 
     guion -- "materia prima" --> humano
@@ -101,8 +102,10 @@ flowchart LR
     catalogo -. "ids válidos" .-> validador
     ci -- "verde" --> main
 
-    main -- "?paquete=../pistas-espaciales/misiones/{id}/<br/>(clones lado a lado, servidor estático)" --> motor
-    motor --> adulto --> tablet
+    paquete -- "?paquete=../misiones/{id}/" --> motor
+    motor --> adulto
+    main -- "publica" --> sitio
+    juego --> sitio --> tablet
 ```
 
-Fuera de alcance por ahora (la puerta queda abierta): descargar paquetes desde una URL remota, paquetes escritos por otras personas y la protección real de `main`, que necesita un repo público o GitHub Pro.
+Fuera de alcance por ahora (la puerta queda abierta): descargar paquetes desde otro sitio, paquetes escritos por otras personas y la protección real de `main`, que necesita un repo público o GitHub Pro.

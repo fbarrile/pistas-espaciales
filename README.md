@@ -137,7 +137,7 @@ tests/             Tests unitarios (sin red)
 Doc/               Documentos de diseño y fuentes
 ```
 
-Este es el repo de **Misiones** (`pistas-espaciales`): el pipeline editorial, el validador, el catálogo y los paquetes de misión. El **Motor** (`pistas-espaciales-motor`), que reproduce cualquier paquete válido, vive en un repo aparte. El detalle está en [ADR 0002](docs/adr/0002-paquetes-de-mision-y-dos-repos.md) y en la [arquitectura](docs/arquitectura.md).
+El juego y las misiones van a vivir en este mismo repo, en dos carpetas que todavía no existen: `juego/` (el **Motor**, una web estática que reproduce cualquier paquete válido) y `misiones/` (un paquete por misión). El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
 
 ## Fuentes de datos
 
@@ -146,7 +146,8 @@ Este es el repo de **Misiones** (`pistas-espaciales`): el pipeline editorial, el
 ## Documentación de diseño
 
 - [Arquitectura](docs/arquitectura.md)
-- [ADR 0002 — Paquetes de misión y dos repos](docs/adr/0002-paquetes-de-mision-y-dos-repos.md)
+- [ADR 0002 — Paquetes de misión](docs/adr/0002-paquetes-de-mision-y-dos-repos.md)
+- [ADR 0003 — Un solo repo y el juego en la web](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md)
 - [PRD](Doc/PRD.md)
 - [Misiones del MVP](Doc/Misiones%20del%20MVP.md)
 - [Sistema multi-agente (pipeline editorial)](Doc/sistema-multi-agente.md)

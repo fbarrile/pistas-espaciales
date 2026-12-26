@@ -1,4 +1,4 @@
-# CI de Misiones: corre en cada PR a main. Sin red al modelo ni secretos
+# CI: corre en cada PR a main. Sin red al modelo ni secretos
 # (los evals que llaman a Gemini/Groq NO corren acá). Ver ADR 0002 y el
 # ticket #9.
 name: CI
