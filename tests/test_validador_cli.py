@@ -69,9 +69,16 @@ def test_json_roto_sale_con_error(tmp_path):
     assert "no es un JSON válido" in resultado.stdout
 
 
-def test_carpeta_sale_con_error_y_apunta_al_3(tmp_path):
-    carpeta = tmp_path / "misiones" / "mision-1"
+def test_paquete_valido_sale_con_0():
+    resultado = _correr("misiones/foto-satelite")
+    assert resultado.returncode == 0
+    assert "paquete válido" in resultado.stdout
+
+
+def test_paquete_invalido_sale_con_error(tmp_path):
+    carpeta = tmp_path / "misiones" / "mision-vacia"
     carpeta.mkdir(parents=True)
     resultado = _correr(carpeta)
     assert resultado.returncode != 0
-    assert "#3" in resultado.stdout
+    assert "falta mision.json" in resultado.stdout
+    assert "falta hechos.json" in resultado.stdout

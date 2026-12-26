@@ -3,9 +3,9 @@
 Uso:
   python -m validador <ruta>
 
-Hoy <ruta> es un guion guardado (.json): muestra los errores de forma y
-sale con código distinto de 0 si hay alguno. Cuando exista el validador
-de paquete (#3), <ruta> va a poder ser una carpeta misiones/<id>/.
+<ruta> es un guion guardado (.json) o un paquete de misión (una carpeta
+misiones/<id>/). Muestra los errores de forma y sale con código distinto
+de 0 si hay alguno. Las advertencias se muestran, pero no son un error.
 
 Función pura, sin red: no llama a ningún modelo ni consume cuota.
 """
@@ -15,7 +15,9 @@ import json
 import sys
 from pathlib import Path
 
+from agents.fuentes import ids_del_catalogo
 from validador.guion import validar_guion
+from validador.paquete import advertencias_paquete, validar_paquete
 
 
 def validar_json(ruta: Path) -> int:
@@ -41,22 +43,29 @@ def validar_json(ruta: Path) -> int:
     return 0
 
 
+def validar_carpeta(carpeta: Path) -> int:
+    """Valida un paquete de misión. Devuelve el código de salida."""
+    errores = validar_paquete(carpeta, ids_del_catalogo())
+    for advertencia in advertencias_paquete(carpeta):
+        print(f"{carpeta}: advertencia: {advertencia}")
+    if errores:
+        print(f"{carpeta}: el paquete tiene errores:")
+        for error in errores:
+            print(f"  - {error}")
+        return 1
+
+    print(f"{carpeta}: paquete válido.")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("ruta", type=Path, help="guion guardado (.json)")
+    parser.add_argument("ruta", type=Path, help="guion guardado (.json) o carpeta misiones/<id>/")
     args = parser.parse_args()
     ruta = args.ruta
 
-    # El validador de paquete llega con el #3; por ahora una carpeta no se
-    # puede validar todavía. Sale con error a propósito: un paquete sin
-    # validar no tiene que pasar el CI.
     if ruta.is_dir():
-        print(
-            f"{ruta}: el validador de paquete todavía no existe (#3). "
-            "Por ahora el validador solo toma un guion guardado (.json)."
-        )
-        sys.exit(1)
-
+        sys.exit(validar_carpeta(ruta))
     sys.exit(validar_json(ruta))
 
 

@@ -66,6 +66,19 @@ def _validar_paso(paso, n: int) -> list[str]:
     return errores
 
 
+def validar_pasos(pasos) -> list[str]:
+    """Reglas de los pasos. Las comparten el guion y el paquete de misión."""
+    if not isinstance(pasos, list):
+        return ["'pasos' falta o no es una lista"]
+
+    errores = []
+    if not MIN_PASOS <= len(pasos) <= MAX_PASOS:
+        errores.append(f"'pasos' debe tener entre {MIN_PASOS} y {MAX_PASOS} elementos (tiene {len(pasos)})")
+    for n, paso in enumerate(pasos, start=1):
+        errores.extend(_validar_paso(paso, n))
+    return errores
+
+
 def validar_guion(guion) -> list[str]:
     if not isinstance(guion, dict):
         return ["el guion no es un objeto JSON"]
@@ -79,13 +92,5 @@ def validar_guion(guion) -> list[str]:
     if not isinstance(hechos, list) or not all(isinstance(h, str) for h in hechos):
         errores.append("'hechos_categoricos' debe ser una lista de textos")
 
-    pasos = guion.get("pasos")
-    if not isinstance(pasos, list):
-        errores.append("'pasos' falta o no es una lista")
-        return errores
-    if not MIN_PASOS <= len(pasos) <= MAX_PASOS:
-        errores.append(f"'pasos' debe tener entre {MIN_PASOS} y {MAX_PASOS} elementos (tiene {len(pasos)})")
-
-    for n, paso in enumerate(pasos, start=1):
-        errores.extend(_validar_paso(paso, n))
+    errores.extend(validar_pasos(guion.get("pasos")))
     return errores
