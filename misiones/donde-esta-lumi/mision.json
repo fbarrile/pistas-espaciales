@@ -1,0 +1,104 @@
+{
+  "formato": 1,
+  "id": "donde-esta-lumi",
+  "estado": "borrador",
+  "titulo": "¿Dónde está Lumi?",
+  "tipo": "rescate",
+  "destino": "Europa, una luna de Júpiter",
+  "nave": "Europa Clipper",
+  "nave_imagen": "assets/nave-europa-clipper.svg",
+  "inicio": {
+    "vista": "assets/vista-lumi.svg",
+    "objetivo": "[nombre], hoy quiero jugar a las escondidas. Me voy a esconder en un lugar del espacio. Le voy a mandar pistas a Bip. ¡Vengan a buscarme!",
+    "nave": "¡Esta es nuestra nave! Se llama Europa Clipper. Un cohete muy grande la va a llevar al espacio."
+  },
+  "pistas": {
+    "pasos": [
+      {
+        "vista": "assets/vista-espacio.svg",
+        "pista_narrada": "Llegó un mensaje de Lumi. Está cerca de un planeta con rayas y una mancha roja. ¿Qué planeta es?",
+        "opciones": [
+          {
+            "texto": "Saturno",
+            "imagen": "assets/opcion-saturno.svg",
+            "devolucion": "Saturno tiene anillos grandes. Buscamos un planeta con una mancha roja."
+          },
+          {
+            "texto": "Neptuno",
+            "imagen": "assets/opcion-neptuno.svg",
+            "devolucion": "Neptuno es azul. Buscamos un planeta con una mancha roja."
+          },
+          {
+            "texto": "Júpiter",
+            "imagen": "assets/opcion-jupiter.svg",
+            "devolucion": "¡Muy bien! Es Júpiter. La mancha roja es una tormenta muy grande."
+          }
+        ],
+        "indice_correcto": 2
+      },
+      {
+        "vista": "assets/vista-jupiter.svg",
+        "pista_narrada": "¡Llegamos a Júpiter! Lumi está en una de sus lunas. Es una luna clara, con muchas rayas marrones. ¿Qué luna es?",
+        "opciones": [
+          {
+            "texto": "Europa",
+            "imagen": "assets/opcion-europa.svg",
+            "devolucion": "¡Muy bien! Europa es una luna de Júpiter. ¡Vamos a buscar a Lumi ahí!"
+          },
+          {
+            "texto": "Ío",
+            "imagen": "assets/opcion-io.svg",
+            "devolucion": "Ío tiene cientos de volcanes. Buscamos una luna con rayas marrones."
+          },
+          {
+            "texto": "Ganimedes",
+            "imagen": "assets/opcion-ganimedes.svg",
+            "devolucion": "Ganimedes tiene partes claras y partes oscuras. Buscamos una luna clara con rayas marrones."
+          }
+        ],
+        "indice_correcto": 0
+      },
+      {
+        "vista": "assets/vista-europa.svg",
+        "pista_narrada": "Llegó otro mensaje. Lumi está atrás de algo frío y duro. Está hecho de agua. ¿Qué es?",
+        "opciones": [
+          {
+            "texto": "Una nube",
+            "imagen": "assets/opcion-nube.svg",
+            "devolucion": "Las nubes están hechas de gotitas de agua, pero no son duras."
+          },
+          {
+            "texto": "Hielo",
+            "imagen": "assets/opcion-hielo.svg",
+            "devolucion": "¡Muy bien! El hielo es agua congelada. Europa está cubierta de hielo."
+          },
+          {
+            "texto": "Una roca",
+            "imagen": "assets/opcion-roca.svg",
+            "devolucion": "Las rocas son duras, pero no están hechas de agua."
+          }
+        ],
+        "indice_correcto": 1
+      }
+    ]
+  },
+  "llegada": {
+    "vista": "assets/vista-llegada.svg",
+    "accion": "¡Ahí está Lumi! Está atrás del hielo. Tocá el botón RESCATAR para ir con Lumi.",
+    "imagen": "assets/llegada-lumi.svg",
+    "cierre": "¡Encontraste a Lumi, [nombre]! Lumi está muy contenta. Le gustó jugar a las escondidas con vos.",
+    "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Europa Clipper está viajando hacia Júpiter. En la vida real viaja sin personas.",
+    "figurita": {
+      "nombre": "Europa",
+      "palabra": "EUROPA",
+      "dato": "Europa es una luna de Júpiter. Está cubierta de hielo.",
+      "imagen": "assets/opcion-europa.svg"
+    }
+  },
+  "palabras_nuevas": [
+    "JÚPITER",
+    "EUROPA",
+    "TORMENTA",
+    "HIELO"
+  ]
+}

@@ -70,17 +70,17 @@
     "catalogo": null
   },
   {
-    "texto": "De los volcanes sale lava.",
-    "estado": "pendiente",
-    "catalogo": null
-  },
-  {
-    "texto": "Los dinosaurios se estudian con sus huesos.",
-    "estado": "pendiente",
-    "catalogo": null
-  },
-  {
     "texto": "En la Estación Espacial las cosas y los astronautas flotan.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "En la Estación Espacial se estudia el fuego.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "En la Estación Espacial se estudia el cuerpo de los astronautas.",
     "estado": "pendiente",
     "catalogo": null
   }

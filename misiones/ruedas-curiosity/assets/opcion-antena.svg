@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>La antena de Curiosity</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><path d="M186 200 H214 V310 H186 Z" fill="#8a909c"/><path d="M130 310 H270 V336 H130 Z" fill="#59616f"/><path d="M200 66 L294 120 V200 L200 236 L106 200 V120 Z" fill="#e0a63c"/><path d="M200 66 V236 M106 120 L294 200 M294 120 L106 200" fill="none" stroke-width="3"/><path d="M322 70 Q352 100 348 144 M346 44 Q392 90 384 156" fill="none" stroke="#3f6fae" stroke-width="7"/>
+  </g>
+</svg>

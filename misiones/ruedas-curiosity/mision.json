@@ -1,0 +1,105 @@
+{
+  "formato": 1,
+  "id": "ruedas-curiosity",
+  "estado": "borrador",
+  "titulo": "Las ruedas de Curiosity",
+  "tipo": "reparacion",
+  "destino": "El cráter Gale, en Marte",
+  "nave": "Mars 2020",
+  "nave_imagen": "assets/nave-mars-2020.svg",
+  "inicio": {
+    "vista": "assets/vista-curiosity.svg",
+    "objetivo": "[nombre], te presento a Curiosity. Es un robot con ruedas y explora otro planeta. Hoy no puede avanzar. ¡Vamos a ayudarlo!",
+    "nave": "¡Esta es nuestra nave! Se llama Mars 2020. Un cohete muy alto la va a llevar al espacio."
+  },
+  "pistas": {
+    "pasos": [
+      {
+        "vista": "assets/vista-espacio.svg",
+        "pista_narrada": "Curiosity está en un planeta de roca, cerca de la Tierra. Es de color rojo. ¿Qué planeta es?",
+        "opciones": [
+          {
+            "texto": "Venus",
+            "imagen": "assets/opcion-venus.svg",
+            "devolucion": "Venus también es de roca, pero está cubierto de nubes claras. Buscamos un planeta rojo."
+          },
+          {
+            "texto": "Marte",
+            "imagen": "assets/opcion-marte.svg",
+            "devolucion": "¡Muy bien! Marte es de color rojo porque su suelo tiene óxido, como un hierro viejo."
+          },
+          {
+            "texto": "Júpiter",
+            "imagen": "assets/opcion-jupiter.svg",
+            "devolucion": "Júpiter es un planeta gigante y tiene rayas. Buscamos un planeta rojo."
+          }
+        ],
+        "indice_correcto": 1
+      },
+      {
+        "vista": "assets/vista-marte.svg",
+        "pista_narrada": "¡Llegamos a Marte! Curiosity está en un pozo muy grande y redondo. Se formó cuando una roca del espacio chocó contra Marte. ¿Dónde está?",
+        "opciones": [
+          {
+            "texto": "Monte Olimpo",
+            "imagen": "assets/opcion-olimpo.svg",
+            "devolucion": "El Monte Olimpo es un volcán de Marte. Es una montaña, no un pozo."
+          },
+          {
+            "texto": "Polo norte de Marte",
+            "imagen": "assets/opcion-polo.svg",
+            "devolucion": "En los polos de Marte hay hielo. Buscamos un pozo grande y redondo."
+          },
+          {
+            "texto": "Cráter Gale",
+            "imagen": "assets/opcion-crater.svg",
+            "devolucion": "¡Muy bien! Es un cráter. En la Luna también hay cráteres."
+          }
+        ],
+        "indice_correcto": 2
+      },
+      {
+        "vista": "assets/vista-piedras.svg",
+        "pista_narrada": "¡Encontramos a Curiosity! Anduvo sobre muchas piedras con punta. ¿Qué parte tenemos que arreglar?",
+        "opciones": [
+          {
+            "texto": "Las ruedas",
+            "imagen": "assets/opcion-ruedas.svg",
+            "devolucion": "¡Muy bien! Las piedras con punta gastaron las ruedas."
+          },
+          {
+            "texto": "La cámara",
+            "imagen": "assets/opcion-camara.svg",
+            "devolucion": "La cámara sirve para sacar fotos de Marte. Las piedras no la tocaron."
+          },
+          {
+            "texto": "La antena",
+            "imagen": "assets/opcion-antena.svg",
+            "devolucion": "La antena sirve para mandar mensajes a la Tierra. Las piedras no la tocaron."
+          }
+        ],
+        "indice_correcto": 0
+      }
+    ]
+  },
+  "llegada": {
+    "vista": "assets/vista-llegada.svg",
+    "accion": "Trajimos ruedas nuevas para Curiosity. Tocá el botón REPARAR para ponerlas.",
+    "imagen": "assets/llegada-ruedas.svg",
+    "cierre": "¡Gracias, [nombre]! Curiosity tiene ruedas nuevas. Ya puede seguir explorando Marte.",
+    "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Mars 2020 llevó a Marte a otro robot, que se llama Perseverance. En la vida real viaja sin personas.",
+    "figurita": {
+      "nombre": "Curiosity",
+      "palabra": "ROVER",
+      "dato": "Un rover es un robot con ruedas. Curiosity es un rover de verdad y explora Marte.",
+      "imagen": "assets/vista-curiosity.svg"
+    }
+  },
+  "palabras_nuevas": [
+    "ROVER",
+    "MARTE",
+    "CRÁTER",
+    "RUEDA",
+    "ANTENA"
+  ]
+}

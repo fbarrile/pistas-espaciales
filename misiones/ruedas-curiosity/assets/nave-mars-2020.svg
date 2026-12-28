@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 700" role="img">
+  <title>Nave Mars 2020 adentro de la punta de un cohete Atlas V</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width="2.500">
+    <path d="M40,668 L36,690 H49 L47,668 Z M53,668 L51,690 H64 L60,668 Z" fill="#59616f"/>
+    <rect x="33" y="300" width="34" height="370" fill="#c98a4b"/>
+    <path d="M33,392 H67 M33,560 H67" fill="none" stroke-width="1.500"/>
+    <rect x="33" y="246" width="34" height="54" fill="#f4f6fa"/>
+    <path d="M33,246 L27,222 V106 Q32,54 50,28 Q68,54 73,106 V222 L67,246 Z" fill="#ffffff"/>
+    <path d="M50,28 V222 M27,222 H73" fill="none" stroke-width="1.500"/>
+    <circle cx="61" cy="150" r="7" fill="#d1603d" stroke-width="2"/>
+    <path d="M20,520 L26.500,496 L33,520 V672 H20 Z M67,520 L73.500,496 L80,520 V672 H67 Z" fill="#fbfbf9"/>
+    <path d="M22,672 L19,684 H34 L31,672 Z M69,672 L66,684 H81 L78,672 Z" fill="#59616f"/>
+  </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # Propuesta: recorrido de las misiones 3 a 5
 
-Borrador para que lo revise Facundo. Los datos no están verificados. La respuesta correcta está en **negrita**.
+Las tres misiones ya tienen su paquete en `misiones/`, que es la fuente de verdad. Este documento queda como registro de la propuesta. La respuesta correcta está en **negrita**.
 
 **Criterio de las opciones:** las incorrectas son cosas o lugares reales, y su devolución enseña algo sobre ellos.
 
@@ -127,11 +127,14 @@ Segunda versión, con las ideas de Facundo. Reemplaza a "El rover sin batería".
 
 **Datos:** las pistas de los tres pasos tienen fuente de la NASA. Que las nubes son gotitas y que las rocas no son de agua queda aceptado por Facundo como conocimiento general.
 
+## Decidido
+
+1. **Misión 5:** corta, con tres pasos como las demás.
+2. **Inicio de la Misión 5:** lo cuenta Lumi, que avisa que se va a esconder. Los mensajes los lee Bip.
+
 ## Para decidir
 
-1. **Misión 5, ¿corta o en tres partes?** El diseño original dura de 12 a 15 minutos. Propongo que sea igual a las demás.
-2. **Naves de las misiones 4 y 5:** en la vida real viajan sin personas. Bip lo aclara al final de la 4. ¿Hacemos lo mismo en la 5?
-3. **Misión 3:** la frase de Armstrong no es literal ("un gran salto para la humanidad"). ¿Queda en la figurita, como una cita, o la sacamos?
+1. **Misión 3:** la frase de Armstrong no es literal ("un gran salto para la humanidad"). ¿Queda en la figurita, como una cita, o la sacamos?
 
 ## Comentarios de Facundo
 

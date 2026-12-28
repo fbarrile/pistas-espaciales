@@ -1,0 +1,77 @@
+[
+  {
+    "texto": "Curiosity es un robot con ruedas que explora Marte.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Marte es un planeta de roca.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Marte se ve rojo porque su suelo tiene hierro oxidado.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Venus es un planeta de roca cubierto de nubes claras.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Júpiter es un planeta gigante y tiene rayas.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Curiosity está en el cráter Gale.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "El cráter Gale se formó cuando una roca del espacio chocó contra Marte.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "El Monte Olimpo es un volcán de Marte.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "En los polos de Marte hay hielo.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "En la Luna hay cráteres.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Las piedras con punta gastaron las ruedas de Curiosity.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Curiosity tiene una cámara que saca fotos de Marte.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Curiosity tiene una antena que manda mensajes a la Tierra.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "La nave Mars 2020 llevó a Marte al robot Perseverance.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "La nave Mars 2020 viajó sin personas.",
+    "estado": "pendiente",
+    "catalogo": null
+  }
+]

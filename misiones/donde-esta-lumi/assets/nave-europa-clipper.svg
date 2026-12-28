@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 700" role="img">
+  <title>Nave Europa Clipper adentro de la punta de un cohete Falcon Heavy</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g stroke-width="2.500">
+    <path d="M17,676 L15,692 H35 L33,676 Z M41,676 L39,692 H61 L59,676 Z M67,676 L65,692 H85 L83,676 Z" fill="#59616f"/>
+    <path d="M14,330 L24,290 L34,330 V676 H14 Z M66,330 L76,290 L86,330 V676 H66 Z" fill="#fbfbf9"/>
+    <rect x="38" y="178" width="24" height="498" fill="#fbfbf9"/>
+    <rect x="38" y="262" width="24" height="40" fill="#2f3542"/>
+    <path d="M38,178 L33,162 V84 Q38,44 50,24 Q62,44 67,84 V162 L62,178 Z" fill="#ffffff"/>
+    <path d="M50,24 V162 M33,162 H67" fill="none" stroke-width="1.500"/>
+    <path d="M14,470 H34 M66,470 H86 M38,470 H62" fill="none" stroke-width="1.500"/>
+  </g>
+  </g>
+</svg>

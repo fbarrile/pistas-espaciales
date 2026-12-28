@@ -172,7 +172,7 @@ def test_un_svg_con_codigo_frena_todo(repo):
 def test_una_mision_despues_de_una_no_lista_frena_todo(repo):
     ruta = repo / "misiones" / "indice.json"
     indice = json.loads(ruta.read_text(encoding="utf-8"))
-    indice["misiones"].reverse()
+    indice["misiones"][0]["id"] = None
     ruta.write_text(json.dumps(indice), encoding="utf-8")
     with pytest.raises(SitioInvalido, match="destrabar"):
         _armar(repo, con_borradores=True)

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
-  <title>Un volcán</title>
-  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<rect width="400" height="360" fill="#e7edf4" stroke="none"/><path d="M40 320 L156 110 Q200 130 244 110 L360 320 Z" fill="#8a6a55"/><path d="M156 110 Q200 130 244 110 L258 136 Q250 190 236 160 Q226 230 206 180 Q190 250 176 176 Q160 196 146 130 Z" fill="#f07b35"/><path d="M172 104 Q176 60 200 40 Q226 62 228 104 Q200 118 172 104 Z" fill="#ffb347"/>
-  </g>
-</svg>

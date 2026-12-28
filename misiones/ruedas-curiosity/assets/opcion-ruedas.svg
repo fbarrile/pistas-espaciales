@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Una rueda</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><circle cx="200" cy="180" r="130" fill="#c9d1de"/><path d="M293.6 180.0 L330.0 180.0 M281.1 226.8 L312.6 245.0 M246.8 261.1 L265.0 292.6 M200.0 273.6 L200.0 310.0 M153.2 261.1 L135.0 292.6 M118.9 226.8 L87.4 245.0 M106.4 180.0 L70.0 180.0 M118.9 133.2 L87.4 115.0 M153.2 98.9 L135.0 67.4 M200.0 86.4 L200.0 50.0 M246.8 98.9 L265.0 67.4 M281.1 133.2 L312.6 115.0 " fill="none" stroke-width="3"/><circle cx="200" cy="180" r="44" fill="#8a909c"/>
+  </g>
+</svg>

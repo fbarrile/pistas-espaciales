@@ -30,13 +30,14 @@ Están para la revisión de Facundo. Los hechos siguen pendientes hasta que entr
 - La Estación tiene paneles solares que dan energía: [NASA, Estación Espacial](https://www.nasa.gov/reference/international-space-station/).
 - Está ocupada en forma continua desde noviembre de 2000: [NASA, datos de la Estación](https://www.nasa.gov/international-space-station/space-station-facts-and-figures/).
 - Ahí se estudia cómo crecen las plantas: [NASA, Veggie](https://science.nasa.gov/mission/veggie/) y [plantas en el espacio](https://www.nasa.gov/exploration-research-and-technology/growing-plants-in-space/).
+- También se estudia el fuego y el cuerpo de los astronautas: [NASA, el fuego](https://www.nasa.gov/missions/station/iss-research/studying-combustion-and-fire-safety/) y [el cuerpo](https://www.nasa.gov/missions/station/human-research-studying-astronaut-physiology/). Se leyeron en el resumen del buscador.
 - Marte se ve rojizo: [NASA, Marte](https://science.nasa.gov/mars/facts/).
 - Júpiter tiene franjas naranjas oscuras y otras más claras: [NASA, Júpiter](https://science.nasa.gov/jupiter/jupiter-facts/).
 
 ## Para revisar
 
 - Falta una fuente para estos datos: la Tierra se ve azul con nubes blancas, algunos astronautas son científicos, la Estación tiene ventanas y los astronautas duermen adentro.
-- También faltan fuentes para los volcanes, los huesos de los dinosaurios y las semillas. No son temas del espacio, así que la lista de fuentes oficiales quizás no alcance.
+- Falta una fuente para las semillas. No es un tema del espacio, así que la lista de fuentes oficiales quizás no alcance.
 - "Energía" es una palabra abstracta para un chico de 4 años. La pista la explica con las lámparas.
 - La nave se engancha a la Estación. El juego lo muestra en el dibujo, pero no lo cuenta.
 - Las palabras nuevas están pendientes de validar.

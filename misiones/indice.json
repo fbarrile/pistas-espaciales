@@ -4,7 +4,7 @@
     { "id": "foto-satelite", "titulo": "La primera foto del satélite", "tipo": "foto" },
     { "id": "viaje-estacion", "titulo": "Viaje a la Estación Espacial", "tipo": "entrega" },
     { "id": "camara-apolo-11", "titulo": "La cámara del Apolo 11", "tipo": "rescate" },
-    { "id": null, "titulo": "Las ruedas de Curiosity", "tipo": "reparacion" },
-    { "id": null, "titulo": "¿Dónde está Lumi?", "tipo": "rescate" }
+    { "id": "ruedas-curiosity", "titulo": "Las ruedas de Curiosity", "tipo": "reparacion" },
+    { "id": "donde-esta-lumi", "titulo": "¿Dónde está Lumi?", "tipo": "rescate" }
   ]
 }

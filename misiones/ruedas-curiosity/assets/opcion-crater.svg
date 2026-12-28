@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Cráter Gale</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#d98a5f" stroke="none"/><ellipse cx="200" cy="184" rx="166" ry="126" fill="#eab08a"/><ellipse cx="200" cy="194" rx="136" ry="98" fill="#a8583a"/><path d="M130 236 Q160 160 200 150 Q246 162 274 236 Q200 262 130 236 Z" fill="#d98a5f"/>
+  </g>
+</svg>

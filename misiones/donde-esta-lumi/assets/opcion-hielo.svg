@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Hielo</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><g transform="translate(200 200) scale(1.35)"><path d="M-110 90 L-86 -30 L-40 -74 L-6 -40 L36 -96 L82 -20 L112 90 Z" fill="#bfe4f7"/><path d="M-40 -74 L-26 90 M36 -96 L22 20 L44 90 M-86 -30 L-60 20" fill="none" stroke="#7fb9dc"/><path d="M-66 -20 L-46 -44" fill="none" stroke="#ffffff" stroke-width="8"/></g>
+  </g>
+</svg>

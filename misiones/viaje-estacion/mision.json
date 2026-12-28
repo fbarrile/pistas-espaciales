@@ -60,7 +60,7 @@
       },
       {
         "vista": "assets/vista-semillas.svg",
-        "pista_narrada": "Ana y Tomás trajeron una caja. ¡Mirá! Está llena de semillas. ¿Qué van a estudiar en el espacio?",
+        "pista_narrada": "Ana y Tomás trajeron una caja. ¡Mirá! Está llena de semillas. ¿Qué van a estudiar con las semillas?",
         "opciones": [
           {
             "texto": "Las plantas",
@@ -68,14 +68,14 @@
             "devolucion": "¡Muy bien! De las semillas crecen plantas. En la Estación Espacial todo flota. Ana y Tomás quieren saber cómo crecen las plantas ahí."
           },
           {
-            "texto": "Los volcanes",
-            "imagen": "assets/opcion-volcanes.svg",
-            "devolucion": "De los volcanes sale lava. En la caja hay semillas."
+            "texto": "El fuego",
+            "imagen": "assets/opcion-fuego.svg",
+            "devolucion": "En la Estación Espacial también se estudia el fuego. Pero en la caja hay semillas."
           },
           {
-            "texto": "Los dinosaurios",
-            "imagen": "assets/opcion-dinosaurios.svg",
-            "devolucion": "Los dinosaurios se estudian con sus huesos. En la caja hay semillas."
+            "texto": "El cuerpo",
+            "imagen": "assets/opcion-cuerpo.svg",
+            "devolucion": "En la Estación Espacial también se estudia el cuerpo de los astronautas. Pero en la caja hay semillas."
           }
         ],
         "indice_correcto": 0
@@ -95,5 +95,11 @@
       "imagen": "assets/vista-estacion.svg"
     }
   },
-  "palabras_nuevas": ["ESTACIÓN", "PLANETA", "PANEL", "ENERGÍA", "SEMILLA"]
+  "palabras_nuevas": [
+    "ESTACIÓN",
+    "PLANETA",
+    "PANEL",
+    "ENERGÍA",
+    "SEMILLA"
+  ]
 }

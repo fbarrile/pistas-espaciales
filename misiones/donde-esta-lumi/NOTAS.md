@@ -1,0 +1,33 @@
+# Notas: ¿Dónde está Lumi?
+
+Lumi juega a las escondidas en el espacio. El o la astronauta y Bip la encuentran en Europa, una luna de Júpiter.
+
+**Estado:** borrador. No se muestra a chicos hasta que Facundo lo revise.
+
+## De dónde sale cada texto
+
+- **La idea** viene del diseño original, que tenía tres partes. Facundo aprobó hacerla de tres pasos, como las demás.
+- **El guion** lo escribió Claude. No pasó por el guionista ni por el juez de estilo.
+- **Los dibujos** son provisorios y propios.
+
+## Decisiones
+
+- Lumi misma cuenta al inicio que se va a esconder. Así se sabe desde el principio que es un juego y que Lumi está bien.
+- Bip lee los mensajes de Lumi. En el juego, las pistas y el cierre los dice siempre Bip.
+- Las opciones incorrectas son lugares y cosas reales, y su devolución enseña algo.
+- La respuesta del paso 2 no nombra el hielo, para no adelantar la del paso 3.
+- Europa Clipper no va a bajar en Europa: va a pasar cerca. El juego no dice que baje.
+
+## Fuentes encontradas
+
+Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
+
+- [NASA, Júpiter](https://science.nasa.gov/jupiter/jupiter-facts/), [Europa](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/), [Ío](https://science.nasa.gov/jupiter/jupiter-moons/io/) y [Ganimedes](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).
+- [NASA, Saturno](https://science.nasa.gov/saturn/facts/) y [Neptuno](https://science.nasa.gov/neptune/neptune-facts/).
+- [NASA, Europa Clipper](https://science.nasa.gov/mission/europa-clipper/).
+
+## Para revisar
+
+- Facundo aceptó sin fuente que las nubes son gotitas y que las rocas no son de agua.
+- El botón final dice "Rescatar" porque es el tipo de la misión, pero Lumi no necesita un rescate: está jugando.
+- "Está viajando hacia Júpiter" vale hasta que la nave llegue, en 2030.

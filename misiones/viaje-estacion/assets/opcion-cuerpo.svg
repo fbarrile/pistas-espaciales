@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>El cuerpo de un astronauta</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><circle cx="180" cy="86" r="48" fill="#e8b48c"/><path d="M132 82 Q130 34 180 34 Q230 34 228 82 Q206 62 180 62 Q154 62 132 82 Z" fill="#4a2f22"/><circle cx="164" cy="90" r="5" fill="#22304f" stroke="none"/><circle cx="196" cy="90" r="5" fill="#22304f" stroke="none"/><path d="M164 108 Q180 120 196 108" fill="none"/><path d="M100 330 V196 Q104 144 150 140 H210 Q256 144 260 196 V330 Z" fill="#5b9bd5"/><path d="M190 214 C190 194 216 192 220 210 C224 192 250 194 250 214 C250 236 226 246 220 256 C214 246 190 236 190 214 Z" fill="#e0564a"/><path d="M130 200 V330" fill="none"/><path d="M290 180 H318 L330 150 L346 214 L358 180 H384" fill="none" stroke="#e0564a" stroke-width="6"/>
+  </g>
+</svg>
