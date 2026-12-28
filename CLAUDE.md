@@ -67,6 +67,8 @@ Misiones del MVP.md.
 - agents/ — cliente y lógica de cada agente.
 - validador/ — validadores de forma, sin red: guion.py, paquete.py y la
   entrada `python -m validador <ruta>` (un guion o una carpeta de misión). No vive en evals/.
+- publicar/ — arma la carpeta del sitio web, sin red:
+  `python -m publicar <salida>`. Copia solo lo permitido (ADR 0003).
 - evals/ — evals con llamado real al modelo (run_guionista.py,
   run_divulgador.py, estilo.py). Consumen cuota — no corren solos.
 - tests/ — tests unitarios sin red (validación de forma del JSON).
