@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Cráter Tycho</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#cdd2da" stroke="none"/><path d="M200 180 L20 20 M200 180 L380 30 M200 180 L390 250 M200 180 L30 320 M200 180 L210 356 M200 180 L190 4" fill="none" stroke="#eef0f3" stroke-width="12"/><ellipse cx="200" cy="184" rx="140" ry="112" fill="#e3e6eb"/><ellipse cx="200" cy="192" rx="112" ry="86" fill="#8f97a3"/><path d="M160 214 L190 158 L206 176 L220 162 L246 214 Z" fill="#cdd2da"/>
+  </g>
+</svg>

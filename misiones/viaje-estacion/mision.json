@@ -84,7 +84,7 @@
   },
   "llegada": {
     "vista": "assets/vista-llegada.svg",
-    "accion": "¡Llegamos a la Estación Espacial! Ana y Tomás necesitan sus semillas. Tocá la caja para entregarlas.",
+    "accion": "¡Llegamos a la Estación Espacial! Ana y Tomás necesitan sus semillas. Tocá el botón ENTREGAR para darles la caja.",
     "imagen": "assets/llegada-plantas.svg",
     "cierre": "¡Gracias, [nombre]! Ana y Tomás ya tienen sus semillas. Van a mirar cómo crecen las plantas en el espacio. Así van a aprender cosas nuevas. Están muy contentos.",
     "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Crew Dragon lleva astronautas a la Estación Espacial.",
