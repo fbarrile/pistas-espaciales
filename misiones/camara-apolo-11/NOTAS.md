@@ -38,3 +38,8 @@ Facundo aprobó los hechos y ya están en el catálogo.
 
 - "Un gran salto para la humanidad" no es literal. Queda en la figurita como una cita de Armstrong.
 - Claude leyó las páginas del lugar, de las marcas y de la cámara solo en el resumen del buscador. Facundo revisó los datos con sus enlaces y los aprobó.
+
+## Voces
+
+- Los audios de `assets/voz/` son de ElevenLabs: Lumi es Jessica y Bip es Eric. Los eligió Facundo el 28 de diciembre de 2026.
+- Se generaron con el plan gratis, que pide mencionar al servicio y no permite uso comercial. La mención está en la primera pantalla.

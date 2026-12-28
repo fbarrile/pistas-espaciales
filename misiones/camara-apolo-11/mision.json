@@ -101,5 +101,142 @@
     "CRÁTER",
     "CÁMARA",
     "MUSEO"
+  ],
+  "audios": [
+    {
+      "personaje": "lumi",
+      "texto": "astronauta, tengo una misión especial. Hace muchos años, los astronautas del Apolo 11 hicieron un viaje muy largo. Allá dejaron una cámara de fotos. ¡Vamos a encontrarla!",
+      "archivo": "assets/voz/lumi-4c53c6a2b284.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Esta es nuestra nave! Se llama Orion. Va arriba de un cohete muy grande. El cohete se llama SLS. Nos va a llevar al espacio. Tocá el botón DESPEGAR cuando quieras.",
+      "archivo": "assets/voz/bip-15e44f8ea388.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La cámara está en un satélite de la Tierra. Este satélite no lo construyeron las personas. Algunas noches lo vemos entero. Otras noches vemos solo una parte. ¿Cuál es?",
+      "archivo": "assets/voz/bip-09e31f3af7da.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La Estación Espacial",
+      "archivo": "assets/voz/bip-ec437570f2b3.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Fobos",
+      "archivo": "assets/voz/bip-f0b1db0a18ed.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La Luna",
+      "archivo": "assets/voz/bip-e0b90a455877.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La Estación Espacial también da vueltas alrededor de la Tierra. Pero la construyeron las personas.",
+      "archivo": "assets/voz/bip-bcfe4173f2bd.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Fobos es una luna de Marte. Da vueltas alrededor de Marte, no de la Tierra.",
+      "archivo": "assets/voz/bip-db0c8db5ce95.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! La Luna es el satélite natural de la Tierra. Natural quiere decir que no lo construyeron las personas.",
+      "archivo": "assets/voz/bip-79bb823b6d73.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Llegamos a la Luna! El Apolo 11 bajó en una zona oscura y bastante plana. ¿Dónde bajó?",
+      "archivo": "assets/voz/bip-8493c947129a.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Mar de la Tranquilidad",
+      "archivo": "assets/voz/bip-8eed65d1ba7e.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Cráter Tycho",
+      "archivo": "assets/voz/bip-625fd763ab4b.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Montes Apeninos",
+      "archivo": "assets/voz/bip-242eac6614a7.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! Es el Mar de la Tranquilidad. Se llama mar, pero no tiene olas ni peces.",
+      "archivo": "assets/voz/bip-c54b42ab9a2e.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Tycho es un cráter. Un cráter es un pozo que hace una roca del espacio cuando choca. Buscamos una zona plana.",
+      "archivo": "assets/voz/bip-fd15ce43a9b9.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Los Apeninos son montañas de la Luna. Cerca de ahí bajó otro viaje, el Apolo 15. Buscamos una zona plana.",
+      "archivo": "assets/voz/bip-2b3abb6dd323.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Neil Armstrong fue la primera persona que caminó en la Luna. ¿Qué quedó en el suelo cuando caminó?",
+      "archivo": "assets/voz/bip-e88c1631c27d.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "El auto lunar",
+      "archivo": "assets/voz/bip-d32b9bc30959.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Las marcas de sus botas",
+      "archivo": "assets/voz/bip-4fb324acfc27.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La nave Águila",
+      "archivo": "assets/voz/bip-8f3437b484fe.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Es un auto para andar por la Luna. Lo llevaron otros astronautas, en un viaje posterior.",
+      "archivo": "assets/voz/bip-8dbd3b63f998.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! Son las marcas de sus botas. ¡Vamos a seguirlas!",
+      "archivo": "assets/voz/bip-a5c2e4dab276.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "En esta nave bajaron los astronautas del Apolo 11. Una parte de la nave quedó en la Luna.",
+      "archivo": "assets/voz/bip-7e17280da2ad.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Seguimos las marcas de las botas. ¡Ahí está la cámara! Tocá el botón RESCATAR para guardarla.",
+      "archivo": "assets/voz/bip-49f9f319a4da.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Gracias, astronauta! Encontramos la cámara del Apolo 11. Ahora la van a poder ver muchas personas en un museo.",
+      "archivo": "assets/voz/bip-f44bbda3c2ab.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! Cuatro astronautas viajaron en la Orion alrededor de la Luna.",
+      "archivo": "assets/voz/bip-437745eb7853.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "LUNA. Cuando Neil Armstrong pisó la Luna, dijo: Es un pequeño paso para un hombre y un gran salto para la humanidad.",
+      "archivo": "assets/voz/bip-27287879ddc8.mp3"
+    }
   ]
 }
