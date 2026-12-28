@@ -99,6 +99,16 @@ No sirvas la carpeta del repo: una misión con código malicioso podría leer `.
 - Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
 - La voz es la del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en la primera pantalla.
 
+## Sumar una foto
+
+Las fotos se publican tal cual, y pueden traer datos como el lugar donde se sacaron o un correo. El validador rechaza las que tienen metadatos. Para quitarlos, sin perder calidad:
+
+```bash
+python -m validador.foto misiones/<id>/assets/<foto>.jpg
+```
+
+Reemplaza el archivo. Antes, anotá en `NOTAS.md` de dónde salió la foto y quién la sacó.
+
 ## Armar el sitio web
 
 ```bash
@@ -162,6 +172,7 @@ validador/
   guion.py         Validador de forma del guion (función pura, sin red)
   paquete.py       Validador del paquete de misión
   svg.py           Revisa que un SVG sea solo un dibujo, sin código
+  foto.py          Detecta y quita los metadatos de las fotos
   __main__.py      Entrada python -m validador
 juego/             El motor: la web que reproduce las misiones
 misiones/          Un paquete por misión, y el índice con el orden

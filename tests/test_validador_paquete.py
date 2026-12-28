@@ -1,6 +1,7 @@
 """Tests del validador de paquete. Sin red: arma paquetes en carpetas
 temporales y valida también el paquete real de la Misión 1."""
 
+import base64
 import json
 import shutil
 from pathlib import Path
@@ -9,6 +10,14 @@ import pytest
 
 from agents.fuentes import _cargar_datos_validados, ids_del_catalogo
 from validador.paquete import advertencias_paquete, validar_paquete
+
+# Las fotos más chicas que el validador acepta: solo la estructura.
+JPG = b"\xff\xd8\xff\xd9"
+FOTOS = {
+    ".jpg": JPG,
+    ".png": b"\x89PNG\r\n\x1a\n\0\0\0\0IEND\xaeB`\x82",
+    ".webp": b"RIFF\x04\0\0\0WEBP",
+}
 
 RAIZ = Path(__file__).resolve().parent.parent
 MISION_1 = RAIZ / "misiones" / "foto-satelite"
@@ -57,7 +66,8 @@ def armar(tmp_path):
         ruta = tmp_path / carpeta
         (ruta / "assets").mkdir(parents=True)
         for nombre in ("vista.svg", "foto.png", "figurita.webp"):
-            (ruta / "assets" / nombre).write_text(SVG.format("") if nombre.endswith(".svg") else "x")
+            contenido = SVG.format("").encode() if nombre.endswith(".svg") else FOTOS[Path(nombre).suffix]
+            (ruta / "assets" / nombre).write_bytes(contenido)
         (ruta / "mision.json").write_text(json.dumps(mision or _mision()), encoding="utf-8")
         (ruta / "hechos.json").write_text(
             json.dumps([_hecho()] if hechos is None else hechos), encoding="utf-8"
@@ -174,7 +184,7 @@ def test_asset_invalido(armar, ruta_asset, esperado):
 def test_enlace_simbolico_que_sale_del_paquete(armar, tmp_path):
     ruta = armar()
     afuera = tmp_path / "afuera.png"
-    afuera.write_text("x")
+    afuera.write_bytes(FOTOS[".png"])
     (ruta / "assets" / "foto.png").unlink()
     (ruta / "assets" / "foto.png").symlink_to(afuera)
     errores = _errores(ruta)
@@ -194,7 +204,7 @@ def test_los_json_no_pueden_ser_enlaces_simbolicos(armar, tmp_path, nombre):
     "contenido",
     [
         SVG.format('<defs><linearGradient id="a"/></defs><rect fill="url(#a)"/><use href="#a"/>'),
-        SVG.format('<image xlink:href="data:image/jpeg;base64,AAAA"/>'),
+        SVG.format('<image xlink:href="data:image/jpeg;base64,/9j/2Q=="/>'),
         '<?xml version="1.0" encoding="UTF-8"?>' + SVG.format("<!-- nota --><path/>"),
     ],
 )
@@ -248,6 +258,22 @@ def test_tambien_se_revisa_un_svg_que_la_mision_no_usa(armar):
     assert len(errores) == 1 and "assets/suelto.svg" in errores[0]
 
 
+def test_una_foto_con_metadatos_no_es_valida(armar):
+    # Aunque mision.json no la use: assets/ se publica entera.
+    ruta = armar()
+    (ruta / "assets" / "suelta.jpg").write_bytes(b"\xff\xd8\xff\xfe\x00\x06nota\xff\xd9")
+    errores = _errores(ruta)
+    assert len(errores) == 1 and errores[0].startswith("assets/suelta.jpg: tiene metadatos")
+
+
+def test_una_foto_incrustada_en_un_svg_tambien_se_revisa(armar):
+    ruta = armar()
+    foto = base64.b64encode(b"\xff\xd8\xff\xfe\x00\x06nota\xff\xd9").decode()
+    (ruta / "assets" / "vista.svg").write_text(SVG.format(f'<image href="data:image/jpeg;base64,{foto}"/>'))
+    errores = _errores(ruta)
+    assert len(errores) == 1 and "la foto incrustada: tiene metadatos" in errores[0]
+
+
 def test_vista_de_un_paso_tambien_se_revisa(armar):
     mision = _mision()
     mision["pistas"]["pasos"][0]["vista"] = "assets/no-existe.svg"
@@ -280,7 +306,7 @@ def test_una_foto_jpg_es_valida(armar):
     mision = _mision()
     mision["llegada"]["foto_nave"] = "assets/foto.jpg"
     ruta = armar(mision)
-    (ruta / "assets" / "foto.jpg").write_text("x")
+    (ruta / "assets" / "foto.jpg").write_bytes(JPG)
     assert _errores(ruta) == []
 
 
@@ -293,7 +319,7 @@ def test_la_foto_de_la_nave_es_opcional_pero_se_revisa(armar):
 
 def test_asset_sin_usar_es_advertencia_y_no_error(armar):
     ruta = armar()
-    (ruta / "assets" / "suelto.png").write_text("x")
+    (ruta / "assets" / "suelto.png").write_bytes(FOTOS[".png"])
     (ruta / "assets" / ".DS_Store").write_text("x")
     assert _errores(ruta) == []
     assert advertencias_paquete(ruta) == ["assets/suelto.png: ningún campo de mision.json lo usa"]

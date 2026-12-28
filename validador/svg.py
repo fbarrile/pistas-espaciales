@@ -9,9 +9,13 @@ Función pura, sin red.
 
 from __future__ import annotations
 
+import base64
+import binascii
 import re
 from pathlib import Path
 from xml.etree import ElementTree
+
+from validador.foto import errores_foto
 
 _ESPACIO_SVG = "http://www.w3.org/2000/svg"
 # Si un dibujo necesita otra etiqueta, se agrega acá. Nunca las que
@@ -34,6 +38,16 @@ _URL_EXTERNA = re.compile(r"""url\(\s*["']?(?!["'#\s])""", re.IGNORECASE)
 def _sin_espacio(nombre: str) -> str:
     """'{http://...}href' -> 'href'"""
     return nombre.split("}")[-1]
+
+
+def _errores_foto_incrustada(valor: str) -> list[str]:
+    tipo = _IMAGEN_INCRUSTADA.match(valor).group(1)
+    try:
+        datos = base64.b64decode(valor.split(",", 1)[1])
+    except binascii.Error:
+        return ["tiene una foto incrustada que no se puede leer"]
+    extension = ".jpg" if tipo == "jpeg" else f".{tipo}"
+    return [f"la foto incrustada: {error}" for error in errores_foto(datos, extension)]
 
 
 def errores_svg(archivo: Path) -> list[str]:
@@ -63,7 +77,9 @@ def errores_svg(archivo: Path) -> list[str]:
             nombre = _sin_espacio(nombre).lower()
             if nombre.startswith("on"):
                 errores.append(f"el atributo '{nombre}' no se permite")
-            elif nombre == "href" and not (valor.startswith("#") or _IMAGEN_INCRUSTADA.match(valor)):
+            elif nombre == "href" and _IMAGEN_INCRUSTADA.match(valor):
+                errores.extend(_errores_foto_incrustada(valor))
+            elif nombre == "href" and not valor.startswith("#"):
                 errores.append("tiene un enlace que sale del archivo")
             elif _URL_EXTERNA.search(valor):
                 errores.append(f"el atributo '{nombre}' usa algo de afuera del archivo")
