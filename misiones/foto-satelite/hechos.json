@@ -10,7 +10,7 @@
     "catalogo": null
   },
   {
-    "texto": "Sudamérica está en la parte de abajo de la Tierra (hemisferio sur).",
+    "texto": "La punta de Sudamérica está en la parte de abajo de la Tierra (hemisferio sur).",
     "estado": "pendiente",
     "catalogo": null
   },
@@ -25,7 +25,7 @@
     "catalogo": null
   },
   {
-    "texto": "Asia está en la parte de arriba de la Tierra (hemisferio norte).",
+    "texto": "Casi toda Asia está en la parte de arriba de la Tierra (hemisferio norte).",
     "estado": "pendiente",
     "catalogo": null
   },
@@ -50,7 +50,7 @@
     "catalogo": null
   },
   {
-    "texto": "El Falcon 9 llevó al espacio a los satélites argentinos SAOCOM.",
+    "texto": "Un cohete Falcon 9 llevó al espacio el satélite argentino SAOCOM 1B.",
     "estado": "pendiente",
     "catalogo": null
   },
@@ -71,6 +71,31 @@
   },
   {
     "texto": "Algunos satélites sacan fotos de la Tierra.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "En Europa no viven pingüinos en la naturaleza.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "Los osos panda viven en Asia.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "El círculo azul de la bandera de Brasil representa el cielo, con sus estrellas.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "En la bandera de Colombia, el amarillo representa la riqueza del suelo, el azul el mar y el rojo el amor y la fuerza.",
+    "estado": "pendiente",
+    "catalogo": null
+  },
+  {
+    "texto": "El sol de la bandera argentina representa el nacimiento del país.",
     "estado": "pendiente",
     "catalogo": null
   }
