@@ -25,9 +25,9 @@
     "catalogo": null
   },
   {
-    "texto": "Europa es clara y tiene muchas rayas marrones.",
-    "estado": "pendiente",
-    "catalogo": null
+    "texto": "Europa es más brillante que nuestra Luna y tiene muchas rayas marrones.",
+    "estado": "verificado",
+    "catalogo": "europa-aspecto"
   },
   {
     "texto": "Europa está cubierta de hielo.",
@@ -60,8 +60,13 @@
     "catalogo": null
   },
   {
-    "texto": "La nave Europa Clipper viaja sin personas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "texto": "La Europa Clipper es una sonda espacial, una nave que viaja sin personas.",
+    "estado": "verificado",
+    "catalogo": "europa-clipper-sonda"
+  },
+  {
+    "texto": "Un cohete Falcon Heavy llevó al espacio a la Europa Clipper.",
+    "estado": "verificado",
+    "catalogo": "europa-clipper-cohete"
   }
 ]

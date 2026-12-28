@@ -1,9 +1,10 @@
 # Datos para revisar
 
-Los 81 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para que Facundo apruebe o corrija. Ninguno está marcado como verificado.
+Los 82 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para que Facundo apruebe o corrija. 
 
-- **Confirmado** (62): la página se abrió y respalda el dato.
-- **Confirmado (resumen)** (14): lo respalda el resumen del buscador. Conviene abrir la página antes de aprobar.
+- **Verificado** (10): Facundo lo aprobó y ya está en el catálogo.
+- **Confirmado** (55): la página se abrió y respalda el dato.
+- **Confirmado (resumen)** (12): lo respalda el resumen del buscador. Conviene abrir la página antes de aprobar.
 - **Decidir** (5): son conocimientos generales, o textos que ya se corrigieron.
 
 **Cómo responder:** alcanza con los números. Por ejemplo: "aprobados todos menos 1.9 y 4.5". Los aprobados se agregan al catálogo y recién ahí la misión se puede publicar.
@@ -13,7 +14,7 @@ Los 81 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para
 | # | Dato | Estado | Fuente | Nota |
 | --- | --- | --- | --- | --- |
 | 1.1 | Un satélite es una máquina que da vueltas alrededor de la Tierra. | Confirmado | [ver](https://spaceplace.nasa.gov/satellite/en/) |  |
-| 1.2 | Un cohete sirve para subir cosas al espacio. | Aceptado por Facundo | — | Conocimiento general, sin fuente abierta |
+| 1.2 | Un cohete sirve para enviar cosas al espacio. | Aceptado por Facundo | — | Conocimiento general, sin fuente abierta |
 | 1.3 | La punta de Sudamérica está en la parte de abajo de la Tierra (hemisferio sur). | Aceptado por Facundo | — | Corregido: antes decía toda Sudamérica |
 | 1.4 | El sur de Argentina está cerca de la Antártida, donde hay mucho hielo y pingüinos. | Confirmado (resumen) | [ver](https://www.argentina.gob.ar/viaja-por-argentina/que-hacer/navegar-por-los-canales-antarticos) |  |
 | 1.5 | Europa está en la parte de arriba de la Tierra (hemisferio norte). | Aceptado por Facundo | — | Geografía general, sin fuente abierta |
@@ -30,8 +31,8 @@ Los 81 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para
 | 1.16 | En Europa no viven pingüinos en la naturaleza. | Confirmado (resumen) | [ver](https://ocean.si.edu/ocean-life/seabirds/penguins) | Viven solo en el hemisferio sur |
 | 1.17 | Los osos panda viven en Asia. | Confirmado | [ver](https://nationalzoo.si.edu/animals/giant-panda) | La página dice China |
 | 1.18 | El círculo azul de la bandera de Brasil representa el cielo, con sus estrellas. | Confirmado (resumen) | [ver](https://www.gov.br/planalto/pt-br/conheca-a-presidencia/biblioteca-da-pr/simbolos-nacionais/bandeira/bandeira-nacional) | Sobre el verde y el amarillo no hay acuerdo: por eso no se cuentan |
-| 1.19 | En la bandera de Colombia, el amarillo representa la riqueza del suelo, el azul el mar y el rojo el amor y la fuerza. | Confirmado (resumen) | [ver](https://www.cancilleria.gov.co/politica-exterior/simbolos-patrios-y-otros-datos-de-interes) | Es el significado que da la Cancillería; hay otras versiones |
-| 1.20 | El sol de la bandera argentina representa el nacimiento del país. | Confirmado (resumen) | [ver](https://www.casarosada.gob.ar/informacion/actividad-oficial/9-noticias/51034-20-de-julio-la-bandera-nacional-es-adoptada-como-simbolo-patrio) | Sobre el celeste y el blanco no hay un significado oficial único |
+| 1.19 | En la bandera de Colombia, el amarillo representa la riqueza del suelo, el azul el mar y el rojo el amor y la fuerza. | **Verificado** | [ver](https://www.cancilleria.gov.co/politica-exterior/simbolos-patrios-y-otros-datos-de-interes) | Es el significado que da la Cancillería; hay otras versiones |
+| 1.20 | El sol de la bandera argentina representa el nacimiento del país. | **Verificado** | [ver](https://www.casarosada.gob.ar/informacion/actividad-oficial/9-noticias/51034-20-de-julio-la-bandera-nacional-es-adoptada-como-simbolo-patrio) | Sobre el celeste y el blanco no hay un significado oficial único |
 
 ## Misión 2: Viaje a la Estación Espacial
 
@@ -59,22 +60,22 @@ Los 81 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para
 
 | # | Dato | Estado | Fuente | Nota |
 | --- | --- | --- | --- | --- |
-| 3.1 | La Luna es el único satélite natural de la Tierra. | Confirmado | [ver](https://science.nasa.gov/moon/facts/) | Ya está en el catálogo: `luna-satelite-natural` |
+| 3.1 | La Luna es el único satélite natural de la Tierra. | **Verificado** | [ver](https://science.nasa.gov/moon/facts/) | Ya está en el catálogo: `luna-satelite-natural` |
 | 3.2 | Desde la Tierra, algunas noches se ve la Luna entera y otras noches se ve solo una parte. | Confirmado | [ver](https://science.nasa.gov/moon/moon-phases/) |  |
 | 3.3 | La Estación Espacial da vueltas alrededor de la Tierra y la construyeron las personas. | Confirmado | [ver](https://www.nasa.gov/reference/international-space-station/) | "La construyeron las personas" se deduce: el catálogo dice que la hicieron varios países |
 | 3.4 | Fobos es una luna de Marte. | Confirmado | [ver](https://science.nasa.gov/mars/moons/) | Ya está en el catálogo: `marte-lunas` |
-| 3.5 | El Apolo 11 bajó en el Mar de la Tranquilidad, una zona oscura y bastante plana de la Luna. | Confirmado | [ver](https://science.nasa.gov/svs/a-new-look-at-the-apollo-11-landing-site/) | Es una comparación: plana "para lo que es la Luna" |
+| 3.5 | El Apolo 11 bajó en el Mar de la Tranquilidad, una zona oscura y bastante plana de la Luna. | **Verificado** | [ver](https://science.nasa.gov/svs/a-new-look-at-the-apollo-11-landing-site/) | Es una comparación: plana "para lo que es la Luna" |
 | 3.6 | Los mares de la Luna no tienen agua líquida. | Confirmado | [ver](https://science.nasa.gov/moon/facts/) |  |
 | 3.7 | Tycho es un cráter de la Luna. | Confirmado | [ver](https://science.nasa.gov/moon/lunar-craters/) |  |
 | 3.8 | Los cráteres se forman cuando una roca del espacio choca contra el suelo. | Confirmado | [ver](https://science.nasa.gov/moon/lunar-craters/) |  |
 | 3.9 | Los Apeninos son montañas de la Luna y el Apolo 15 bajó cerca de ahí. | Confirmado | [ver](https://www.nasa.gov/mission/apollo-15/) |  |
-| 3.10 | Neil Armstrong fue la primera persona que caminó en la Luna. | Confirmado | [ver](https://www.nasa.gov/mission/apollo-11/) | Es un "primero": necesita tu revisión |
+| 3.10 | Neil Armstrong fue la primera persona que caminó en la Luna. | **Verificado** | [ver](https://www.nasa.gov/mission/apollo-11/) | Es un "primero": necesita tu revisión |
 | 3.11 | Las marcas de las botas de los astronautas del Apolo 11 quedaron en la Luna. | Confirmado | [ver](https://science.nasa.gov/svs/a-new-look-at-the-apollo-11-landing-site/) |  |
 | 3.12 | Los astronautas del Apolo 15 manejaron un auto en la Luna, después del viaje del Apolo 11. | Confirmado | [ver](https://www.nasa.gov/mission/apollo-15/) |  |
 | 3.13 | Los astronautas del Apolo 11 bajaron en la nave Águila y una parte de esa nave quedó en la Luna. | Confirmado | [ver](https://science.nasa.gov/resource/apollo-11-landing-site/) | El nombre Águila está en otra página de la NASA, el resumen de la misión |
 | 3.14 | Los astronautas del Apolo 11 dejaron una cámara de fotos en la Luna. | Confirmado | [ver](https://www.nasa.gov/history/astronaut-still-photography-during-apollo/) |  |
 | 3.15 | Cuatro astronautas viajaron en la nave Orion alrededor de la Luna. | Confirmado | [ver](https://www.nasa.gov/humans-in-space/orion-spacecraft/) |  |
-| 3.16 | Neil Armstrong dijo que era un pequeño paso para un hombre y un gran salto para la humanidad. | Confirmado | [ver](https://www.nasa.gov/history/apollo-11-mission-overview/) | Es una cita, no un dato literal |
+| 3.16 | Neil Armstrong dijo que era un pequeño paso para un hombre y un gran salto para la humanidad. | **Verificado** | [ver](https://www.nasa.gov/history/apollo-11-mission-overview/) | Es una cita, no un dato literal |
 
 ## Misión 4: Las ruedas de Curiosity
 
@@ -93,8 +94,8 @@ Los 81 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para
 | 4.11 | Las piedras con punta gastaron las ruedas de Curiosity. | Confirmado | [ver](https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/) | La NASA habla de desgaste |
 | 4.12 | Curiosity tiene una cámara que saca fotos de Marte. | Confirmado | [ver](https://science.nasa.gov/mission/msl-curiosity/science-instruments/) |  |
 | 4.13 | Curiosity tiene una antena que manda mensajes a la Tierra. | Confirmado (resumen) | [ver](https://mars.nasa.gov/multimedia/interactives/learncuriosity/index-2.html) | También usa otras naves que giran alrededor de Marte |
-| 4.14 | La nave Mars 2020 llevó a Marte al robot Perseverance. | Confirmado | [ver](https://science.nasa.gov/mission/mars-2020-perseverance/) |  |
-| 4.15 | La nave Mars 2020 viajó sin personas. | Confirmado | [ver](https://science.nasa.gov/mission/mars-2020-perseverance/) | La NASA dice "robótica"; "sin personas" se deduce |
+| 4.14 | Un cohete Atlas V llevó a Curiosity al espacio. | Confirmado | [ver](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/) |  |
+| 4.15 | Curiosity viajó a Marte sin personas. | **Verificado** | [ver](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/) | La NASA dice que llevaba un robot; "sin personas" se deduce |
 
 ## Misión 5: ¿Dónde está Lumi?
 
@@ -105,11 +106,12 @@ Los 81 datos que usan las cinco misiones, con su fuente. Lo preparó Claude para
 | 5.3 | Saturno tiene anillos grandes. | Confirmado | [ver](https://science.nasa.gov/saturn/facts/) |  |
 | 5.4 | Neptuno es azul. | Confirmado | [ver](https://science.nasa.gov/neptune/neptune-facts/) |  |
 | 5.5 | Europa es una luna de Júpiter. | Confirmado | [ver](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/) |  |
-| 5.6 | Europa es clara y tiene muchas rayas marrones. | Confirmado | [ver](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/) | La NASA dice que es más brillante que nuestra Luna; "clara" es nuestra palabra |
+| 5.6 | Europa es más brillante que nuestra Luna y tiene muchas rayas marrones. | **Verificado** | [ver](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/) | Corregido por Facundo: antes decía "clara" |
 | 5.7 | Europa está cubierta de hielo. | Confirmado | [ver](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/) | Ya está en el catálogo: `europa-hielo` |
 | 5.8 | Ío es una luna de Júpiter y tiene cientos de volcanes. | Confirmado | [ver](https://science.nasa.gov/jupiter/jupiter-moons/io/) |  |
 | 5.9 | Ganimedes es una luna de Júpiter y tiene partes claras y partes oscuras. | Confirmado | [ver](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/) |  |
 | 5.10 | Las nubes están hechas de gotitas de agua. | Confirmado (resumen) | [ver](https://science.nasa.gov/eclips/videos/what-are-clouds-are-made-of/) | También pueden ser cristales de hielo |
 | 5.11 | El hielo es agua congelada. | Aceptado por Facundo | — | Conocimiento general, sin fuente abierta |
 | 5.12 | La nave Europa Clipper está viajando hacia Júpiter. | Confirmado | [ver](https://science.nasa.gov/mission/europa-clipper/) | Vale hasta que llegue, en 2030 |
-| 5.13 | La nave Europa Clipper viaja sin personas. | Confirmado | [ver](https://science.nasa.gov/mission/europa-clipper/) | La NASA dice "robótica"; "sin personas" se deduce |
+| 5.13 | La Europa Clipper es una sonda espacial, una nave que viaja sin personas. | **Verificado** | [ver](https://ciencia.nasa.gov/mission/europaclipper/) | Fuente aportada por Facundo |
+| 5.14 | Un cohete Falcon Heavy llevó al espacio a la Europa Clipper. | **Verificado** | [ver](https://science.nasa.gov/mission/europa-clipper/) |  |

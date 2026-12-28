@@ -10,7 +10,7 @@
   "inicio": {
     "vista": "assets/vista-planeta.svg",
     "objetivo": "[nombre], ¡tenemos un satélite nuevo! Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. ¡Su primera foto va a ser de nuestro país! ¿Nos ayudás a encontrarlo?",
-    "nave": "¡Este es nuestro cohete! Se llama Falcon 9. Va a subir el satélite al espacio."
+    "nave": "¡Este es nuestro cohete! Se llama Falcon 9. Los cohetes sirven para enviar cosas al espacio. Este va a llevar nuestro satélite."
   },
   "pistas": {
     "pasos": [

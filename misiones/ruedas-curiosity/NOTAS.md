@@ -16,7 +16,9 @@ El o la astronauta viaja a Marte para arreglar las ruedas de Curiosity, un rover
 - Las opciones incorrectas son cosas y lugares reales, y su devolución enseña algo.
 - La vista del inicio no muestra el suelo rojo de Marte, para no adelantar la respuesta del paso 1.
 - Que alguien le ponga ruedas nuevas es ficción. En la vida real nadie viajó a arreglarlo.
-- Bip aclara que la Mars 2020 viaja sin personas.
+- Se viaja en un cohete Atlas V, el que llevó a Curiosity al espacio. Antes decía "la nave Mars 2020", pero Mars 2020 es una misión: lo corrigió Facundo.
+- Bip dice "Atlas cinco" y no "Atlas V", para que la voz no lea la letra.
+- Bip aclara que Curiosity viajó sin personas.
 
 ## Fuentes encontradas
 
@@ -26,7 +28,7 @@ Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
 - Ruedas gastadas por las piedras: [NASA, partes de Perseverance](https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/).
 - Color de Marte, Monte Olimpo y hielo: [NASA, Marte](https://science.nasa.gov/mars/facts/).
 - Venus: [NASA, Venus](https://science.nasa.gov/venus/venus-facts/).
-- Mars 2020: [NASA, Perseverance](https://science.nasa.gov/mission/mars-2020-perseverance/).
+- El cohete Atlas V: [NASA/JPL, lanzamiento de Curiosity](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/).
 
 ## Para revisar
 

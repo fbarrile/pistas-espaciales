@@ -67,11 +67,11 @@ Segunda versión, con las ideas de Facundo.
 
 Segunda versión, con las ideas de Facundo. Reemplaza a "El rover sin batería".
 
-**Nave:** Mars 2020 · **Tipo:** Reparación.
+**Nave:** Atlas V · **Tipo:** Reparación.
 
 **Inicio (Lumi):** "[nombre], te presento a Curiosity. Es un robot con ruedas y explora otro planeta. Hoy no puede avanzar. ¡Vamos a ayudarlo!"
 
-**Nave (Bip):** "¡Esta es nuestra nave! Se llama Mars 2020. Un cohete muy alto la va a llevar al espacio."
+**Nave (Bip):** "¡Este es nuestro cohete! Se llama Atlas cinco. Nos va a llevar al espacio."
 
 | Paso | Pista (Bip) | Opciones |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ Segunda versión, con las ideas de Facundo. Reemplaza a "El rover sin batería".
 
 **Final (Bip):** "Tocá la herramienta para arreglar las ruedas." → "¡Curiosity tiene ruedas nuevas! Ya puede seguir explorando Marte."
 
-**Por qué esta nave:** "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Mars 2020 llevó a Marte a otro robot, que se llama Perseverance. En la vida real viaja sin personas."
+**Por qué esta nave:** "¿Sabés por qué vinimos en este cohete? ¡Porque existe de verdad! Un cohete Atlas cinco llevó a Curiosity al espacio. Curiosity viajó a Marte sin personas."
 
 **Figurita:** ROVER. "Un rover es un robot con ruedas. Curiosity es un rover de verdad y explora Marte."
 

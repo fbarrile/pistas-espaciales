@@ -5,7 +5,7 @@
     "catalogo": null
   },
   {
-    "texto": "Un cohete sirve para subir cosas al espacio.",
+    "texto": "Un cohete sirve para enviar cosas al espacio.",
     "estado": "pendiente",
     "catalogo": null
   },
@@ -91,12 +91,12 @@
   },
   {
     "texto": "En la bandera de Colombia, el amarillo representa la riqueza del suelo, el azul el mar y el rojo el amor y la fuerza.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "bandera-colombia-colores"
   },
   {
     "texto": "El sol de la bandera argentina representa el nacimiento del país.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "bandera-argentina-sol"
   }
 ]

@@ -42,6 +42,15 @@ El **Id** identifica el hecho. Lo usan los `hechos.json` de las misiones, así q
 | iss-orbita | ISS | Escala aproximada | Orbita la Tierra a unos pocos cientos de kilómetros de altura, dando la vuelta al planeta varias veces por día | NASA |
 | luna-satelite-natural | Luna | Dato categórico | Es el único satélite natural de la Tierra | NASA NSSDCA |
 | luna-apolo-11 | Luna | Nombre a validar | Apolo 11 fue la misión que llevó a los primeros astronautas a caminar sobre la Luna | NASA History Office |
+| bandera-colombia-colores | Colombia | Significado de los colores de la bandera | Amarillo, la riqueza del suelo; azul, el mar; rojo, el amor y la fuerza (versión de la Cancillería) | [Cancillería de Colombia](https://www.cancilleria.gov.co/politica-exterior/simbolos-patrios-y-otros-datos-de-interes) |
+| bandera-argentina-sol | Argentina | Significado del sol de la bandera | Representa el nacimiento del país | [Casa Rosada](https://www.casarosada.gob.ar/informacion/actividad-oficial/9-noticias/51034-20-de-julio-la-bandera-nacional-es-adoptada-como-simbolo-patrio) |
+| apolo-11-lugar | Luna — Apolo 11 | Lugar donde bajó | El Mar de la Tranquilidad, una zona oscura y bastante plana para lo que es la Luna | [NASA](https://science.nasa.gov/svs/a-new-look-at-the-apollo-11-landing-site/) |
+| armstrong-primera-persona | Luna — Apolo 11 | Primera persona en caminar en la Luna | Neil Armstrong | [NASA](https://www.nasa.gov/mission/apollo-11/) |
+| armstrong-frase | Luna — Apolo 11 | Frase de Neil Armstrong al pisar la Luna | Un pequeño paso para un hombre y un gran salto para la humanidad | [NASA](https://www.nasa.gov/history/apollo-11-mission-overview/) |
+| curiosity-sin-personas | Marte — Curiosity | Tripulación del viaje a Marte | Viajó sin personas | [NASA/JPL](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/) |
+| europa-aspecto | Europa (luna de Júpiter) | Aspecto | Más brillante que nuestra Luna, con muchas rayas marrones | [NASA](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/) |
+| europa-clipper-sonda | Europa Clipper | Tipo de nave | Sonda espacial: una nave que viaja sin personas | [NASA](https://ciencia.nasa.gov/mission/europaclipper/) |
+| europa-clipper-cohete | Europa Clipper | Cohete que la llevó al espacio | Falcon Heavy | [NASA](https://science.nasa.gov/mission/europa-clipper/) |
 
 **Actualizado:** se sumaron datos básicos para Tierra, ISS y Luna.
 

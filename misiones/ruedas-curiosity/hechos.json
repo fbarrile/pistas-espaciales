@@ -65,13 +65,13 @@
     "catalogo": null
   },
   {
-    "texto": "La nave Mars 2020 llevó a Marte al robot Perseverance.",
+    "texto": "Un cohete Atlas V llevó a Curiosity al espacio.",
     "estado": "pendiente",
     "catalogo": null
   },
   {
-    "texto": "La nave Mars 2020 viajó sin personas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "texto": "Curiosity viajó a Marte sin personas.",
+    "estado": "verificado",
+    "catalogo": "curiosity-sin-personas"
   }
 ]

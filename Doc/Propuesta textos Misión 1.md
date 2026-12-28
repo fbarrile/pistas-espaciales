@@ -5,7 +5,7 @@ Los textos propuestos ya están en `misiones/foto-satelite/mision.json`, que es 
 | Parte | Hoy | Propuesta |
 | --- | --- | --- |
 | Inicio (Lumi) | "[nombre], hoy vamos a llevar un satélite al espacio. Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. Su primera foto tiene que ser de nuestro país. Vamos a responder preguntas para encontrarlo." | "[nombre], ¡tenemos un satélite nuevo! Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. ¡Su primera foto va a ser de nuestro país! ¿Nos ayudás a encontrarlo?" |
-| Nave (Bip) | "Vamos en el cohete Falcon 9. Un cohete sirve para subir cosas al espacio." | "¡Este es nuestro cohete! Se llama Falcon 9. Va a subir el satélite al espacio." |
+| Nave (Bip) | "Vamos en el cohete Falcon 9. Un cohete sirve para subir cosas al espacio." | "¡Este es nuestro cohete! Se llama Falcon 9. Los cohetes sirven para enviar cosas al espacio. Este va a llevar nuestro satélite." |
 | Paso 1, pista | "Nuestro país está en la parte de abajo de la Tierra. Cerca hay mucho hielo y muchos pingüinos. ¿En qué continente está nuestro país?" | "¡Ya estamos en el espacio! Mirá la Tierra. Nuestro país está en la parte de abajo. Cerca hay mucho hielo y muchos pingüinos. ¿En qué continente está?" |
 | Europa | "Europa está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo." | "Europa está en la parte de arriba de la Tierra. Ahí no viven pingüinos en la naturaleza. Buscamos la parte de abajo." |
 | Asia | "Asia está en la parte de arriba de la Tierra. Nuestro país está en la parte de abajo." | "En Asia viven los osos panda. Casi toda Asia está en la parte de arriba. Buscamos la parte de abajo." |

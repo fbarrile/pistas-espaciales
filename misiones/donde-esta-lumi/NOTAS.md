@@ -24,7 +24,7 @@ Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
 
 - [NASA, Júpiter](https://science.nasa.gov/jupiter/jupiter-facts/), [Europa](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/), [Ío](https://science.nasa.gov/jupiter/jupiter-moons/io/) y [Ganimedes](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).
 - [NASA, Saturno](https://science.nasa.gov/saturn/facts/) y [Neptuno](https://science.nasa.gov/neptune/neptune-facts/).
-- [NASA, Europa Clipper](https://science.nasa.gov/mission/europa-clipper/).
+- [NASA, Europa Clipper](https://science.nasa.gov/mission/europa-clipper/) y [la página en español](https://ciencia.nasa.gov/mission/europaclipper/), que la llama sonda espacial. La aportó Facundo.
 
 ## Para revisar
 

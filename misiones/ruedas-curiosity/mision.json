@@ -5,12 +5,12 @@
   "titulo": "Las ruedas de Curiosity",
   "tipo": "reparacion",
   "destino": "El cráter Gale, en Marte",
-  "nave": "Mars 2020",
-  "nave_imagen": "assets/nave-mars-2020.svg",
+  "nave": "Atlas V",
+  "nave_imagen": "assets/nave-atlas-v.svg",
   "inicio": {
     "vista": "assets/vista-curiosity.svg",
     "objetivo": "[nombre], te presento a Curiosity. Es un robot con ruedas y explora otro planeta. Hoy no puede avanzar. ¡Vamos a ayudarlo!",
-    "nave": "¡Esta es nuestra nave! Se llama Mars 2020. Un cohete muy alto la va a llevar al espacio."
+    "nave": "¡Este es nuestro cohete! Se llama Atlas cinco. Nos va a llevar al espacio."
   },
   "pistas": {
     "pasos": [
@@ -87,7 +87,7 @@
     "accion": "Trajimos ruedas nuevas para Curiosity. Tocá el botón REPARAR para ponerlas.",
     "imagen": "assets/llegada-ruedas.svg",
     "cierre": "¡Gracias, [nombre]! Curiosity tiene ruedas nuevas. Ya puede seguir explorando Marte.",
-    "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Mars 2020 llevó a Marte a otro robot, que se llama Perseverance. En la vida real viaja sin personas.",
+    "porque_nave": "¿Sabés por qué vinimos en este cohete? ¡Porque existe de verdad! Un cohete Atlas cinco llevó a Curiosity al espacio. Curiosity viajó a Marte sin personas.",
     "figurita": {
       "nombre": "Curiosity",
       "palabra": "ROVER",
