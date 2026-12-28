@@ -14,12 +14,21 @@ RAIZ = Path(__file__).resolve().parent.parent
 MISION = "foto-satelite"
 
 
+def _cambiar_estado(ruta, estado):
+    mision = json.loads(ruta.read_text(encoding="utf-8"))
+    mision["estado"] = estado
+    ruta.write_text(json.dumps(mision), encoding="utf-8")
+
+
 @pytest.fixture
 def repo(tmp_path):
     """Copia de lo que se publica, rodeada de archivos que no deben salir."""
     raiz = tmp_path / "repo"
     shutil.copytree(RAIZ / "juego", raiz / "juego")
     shutil.copytree(RAIZ / "misiones", raiz / "misiones")
+    # Todas arrancan en borrador, para no depender de cuáles ya se publicaron.
+    for ruta in (raiz / "misiones").glob("*/mision.json"):
+        _cambiar_estado(ruta, "borrador")
     (raiz / ".env").write_text("CLAVE=secreta")
     (raiz / "juego" / ".env").write_text("CLAVE=secreta")
     (raiz / "misiones" / MISION / "assets" / ".DS_Store").write_text("x")
@@ -31,15 +40,18 @@ def repo(tmp_path):
 
 def _publicar_mision(raiz):
     ruta = raiz / "misiones" / MISION
-    mision = json.loads((ruta / "mision.json").read_text(encoding="utf-8"))
-    mision["estado"] = "publicada"
-    (ruta / "mision.json").write_text(json.dumps(mision), encoding="utf-8")
+    _cambiar_estado(ruta / "mision.json", "publicada")
     (ruta / "hechos.json").write_text("[]")
 
 
 def _armar(raiz, **opciones):
     salida = raiz.parent / "sitio"
     return salida, armar_sitio(raiz, salida, ids_del_catalogo(), **opciones)
+
+
+def _misiones_con_paquete():
+    indice = json.loads((RAIZ / "misiones" / "indice.json").read_text(encoding="utf-8"))
+    return [m for m in indice["misiones"] if m["id"] is not None]
 
 
 def _archivos(salida):
@@ -60,15 +72,16 @@ def test_solo_sale_lo_permitido(repo, con_borradores):
     if not con_borradores:
         _publicar_mision(repo)
     salida, incluidas = _armar(repo, con_borradores=con_borradores)
-    assert incluidas == [MISION]
+    # Los borradores salen todos; publicada hay una sola.
+    esperadas = [m["id"] for m in _misiones_con_paquete()] if con_borradores else [MISION]
+    assert incluidas == esperadas
     motor = {f"juego/{a.name}" for a in (RAIZ / "juego").iterdir() if not a.name.startswith(".")}
-    assets = {
-        f"misiones/{MISION}/assets/{a.name}"
-        for a in (RAIZ / "misiones" / MISION / "assets").iterdir() if not a.name.startswith(".")
+    paquetes = {f"misiones/{id_mision}/mision.json" for id_mision in esperadas} | {
+        f"misiones/{id_mision}/assets/{a.name}"
+        for id_mision in esperadas
+        for a in (RAIZ / "misiones" / id_mision / "assets").iterdir() if not a.name.startswith(".")
     }
-    assert _archivos(salida) == motor | assets | {
-        "_headers", "index.html", "misiones/indice.json", f"misiones/{MISION}/mision.json",
-    }
+    assert _archivos(salida) == motor | paquetes | {"_headers", "index.html", "misiones/indice.json"}
 
 
 def _cabeceras(salida):
@@ -166,7 +179,7 @@ def test_un_svg_con_codigo_frena_todo(repo):
 def test_una_mision_despues_de_una_no_lista_frena_todo(repo):
     ruta = repo / "misiones" / "indice.json"
     indice = json.loads(ruta.read_text(encoding="utf-8"))
-    indice["misiones"].reverse()
+    indice["misiones"][0]["id"] = None
     ruta.write_text(json.dumps(indice), encoding="utf-8")
     with pytest.raises(SitioInvalido, match="destrabar"):
         _armar(repo, con_borradores=True)

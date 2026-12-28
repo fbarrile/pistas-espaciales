@@ -1,0 +1,105 @@
+{
+  "formato": 1,
+  "id": "camara-apolo-11",
+  "estado": "borrador",
+  "titulo": "La cámara del Apolo 11",
+  "tipo": "rescate",
+  "destino": "El Mar de la Tranquilidad, en la Luna",
+  "nave": "Orion",
+  "nave_imagen": "assets/nave-orion.svg",
+  "inicio": {
+    "vista": "assets/vista-camara.svg",
+    "objetivo": "[nombre], tengo una misión especial. Hace muchos años, los astronautas del Apolo 11 hicieron un viaje muy largo. Allá dejaron una cámara de fotos. ¡Vamos a encontrarla!",
+    "nave": "¡Esta es nuestra nave! Se llama Orion. Un cohete muy grande nos va a llevar al espacio."
+  },
+  "pistas": {
+    "pasos": [
+      {
+        "vista": "assets/vista-espacio.svg",
+        "pista_narrada": "La cámara está en un satélite de la Tierra. Este satélite no lo construyeron las personas. Algunas noches lo vemos entero. Otras noches vemos solo una parte. ¿Cuál es?",
+        "opciones": [
+          {
+            "texto": "La Estación Espacial",
+            "imagen": "assets/opcion-estacion.svg",
+            "devolucion": "La Estación Espacial también da vueltas alrededor de la Tierra. Pero la construyeron las personas."
+          },
+          {
+            "texto": "Fobos",
+            "imagen": "assets/opcion-fobos.svg",
+            "devolucion": "Fobos es una luna de Marte. Da vueltas alrededor de Marte, no de la Tierra."
+          },
+          {
+            "texto": "La Luna",
+            "imagen": "assets/opcion-luna.svg",
+            "devolucion": "¡Muy bien! La Luna es el satélite natural de la Tierra. Natural quiere decir que no lo construyeron las personas."
+          }
+        ],
+        "indice_correcto": 2
+      },
+      {
+        "vista": "assets/vista-luna.svg",
+        "pista_narrada": "¡Llegamos a la Luna! El Apolo 11 bajó en una zona oscura y bastante plana. ¿Dónde bajó?",
+        "opciones": [
+          {
+            "texto": "Mar de la Tranquilidad",
+            "imagen": "assets/opcion-mar.svg",
+            "devolucion": "¡Muy bien! Es el Mar de la Tranquilidad. Se llama mar, pero no tiene olas ni peces."
+          },
+          {
+            "texto": "Cráter Tycho",
+            "imagen": "assets/opcion-crater.svg",
+            "devolucion": "Tycho es un cráter. Un cráter es un pozo que hace una roca del espacio cuando choca. Buscamos una zona plana."
+          },
+          {
+            "texto": "Montes Apeninos",
+            "imagen": "assets/opcion-montes.svg",
+            "devolucion": "Los Apeninos son montañas de la Luna. Cerca de ahí bajó otro viaje, el Apolo 15. Buscamos una zona plana."
+          }
+        ],
+        "indice_correcto": 0
+      },
+      {
+        "vista": "assets/vista-astronauta.svg",
+        "pista_narrada": "Neil Armstrong fue la primera persona que caminó en la Luna. ¿Qué quedó en el suelo cuando caminó?",
+        "opciones": [
+          {
+            "texto": "El auto lunar",
+            "imagen": "assets/opcion-auto.svg",
+            "devolucion": "Es un auto para andar por la Luna. Lo llevaron otros astronautas, en un viaje posterior."
+          },
+          {
+            "texto": "Las marcas de sus botas",
+            "imagen": "assets/opcion-botas.svg",
+            "devolucion": "¡Muy bien! Son las marcas de sus botas. ¡Vamos a seguirlas!"
+          },
+          {
+            "texto": "La nave Águila",
+            "imagen": "assets/opcion-aguila.svg",
+            "devolucion": "En esta nave bajaron los astronautas del Apolo 11. Una parte de la nave quedó en la Luna."
+          }
+        ],
+        "indice_correcto": 1
+      }
+    ]
+  },
+  "llegada": {
+    "vista": "assets/vista-llegada.svg",
+    "accion": "Seguimos las marcas de las botas. ¡Ahí está la cámara! Tocá el botón RESCATAR para guardarla.",
+    "imagen": "assets/llegada-museo.svg",
+    "cierre": "¡Gracias, [nombre]! Encontramos la cámara del Apolo 11. Ahora la van a poder ver muchas personas en un museo.",
+    "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! Cuatro astronautas viajaron en la Orion alrededor de la Luna.",
+    "figurita": {
+      "nombre": "La Luna",
+      "palabra": "LUNA",
+      "dato": "Cuando Neil Armstrong pisó la Luna, dijo: Es un pequeño paso para un hombre y un gran salto para la humanidad.",
+      "imagen": "assets/opcion-luna.svg"
+    }
+  },
+  "palabras_nuevas": [
+    "LUNA",
+    "SATÉLITE",
+    "CRÁTER",
+    "CÁMARA",
+    "MUSEO"
+  ]
+}

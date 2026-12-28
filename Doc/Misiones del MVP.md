@@ -2,7 +2,7 @@
 
 Las cinco misiones del MVP van de lo más cercano a lo más lejano: la Tierra, la Estación Espacial, la Luna, Marte y una luna de Júpiter. Todas siguen las tres etapas del PRD: Inicio, Pistas y Llegada (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)). En la etapa Pistas hay una cadena de 2 o 3 pasos: cada paso tiene una pista y 3 opciones, y una sola es correcta. Cada opción trae su devolución.
 
-La Misión 1 ya tiene su paquete de misión. Las Misiones 2 a 5 siguen en el formato anterior (seis pasos, pista extra, 2 opciones) y están pendientes de pasar a tres etapas.
+Las Misiones 1 y 2 ya tienen su paquete de misión. Las Misiones 3 a 5 siguen en el formato anterior (seis pasos, pista extra, 2 opciones) y están pendientes de pasar a tres etapas.
 
 Los textos entre comillas son los que narra el juego; están escritos para nivel 1. En ellos, \[nombre\] es el nombre de la persona o del equipo, y las frases con "vos" se graban también con "ustedes" para el modo grupal.
 
@@ -10,48 +10,9 @@ Los textos entre comillas son los que narra el juego; están escritos para nivel
 
 Tiene su propio paquete, que es la fuente de verdad: [misiones/foto-satelite](../misiones/foto-satelite/). El porqué de cada decisión está en sus [notas](../misiones/foto-satelite/NOTAS.md).
 
-## Misión 2: Fruta para la Estación Espacial
+## Misión 2: Viaje a la Estación Espacial
 
-> Formato anterior, pendiente de pasar a tres etapas (ver [ADR 0001](../docs/adr/0001-tres-etapas.md)).
-
-El o la astronauta lleva fruta fresca y dibujos de los chicos a Ana y Tomás, dos astronautas que viven en la Estación Espacial. Para eso tiene que encontrar la Estación Espacial entre las otras cosas que dan vueltas alrededor de la Tierra.
-
-**Tipo:** Entrega · **Destino:** la Estación Espacial Internacional · **Nave:** Dragon de carga · **Duración:** 6 a 8 minutos
-
-**1. Tarjeta de misión** (narra Lumi)
-
-> "Ana y Tomás viven en la Estación Espacial. Son astronautas, como vos. Tienen ganas de comer fruta fresca. También les vamos a llevar dibujos de los chicos del jardín. La Estación Espacial da vueltas alrededor de la Tierra. Hay otras cosas que también dan vueltas. Busquemos pistas para encontrarla."
-
-**2. Explorar** (Centro de Control)
-
-| Objeto que toca | Pista narrada | Palabra |
-| --- | --- | --- |
-| Pelota de fútbol | "La Estación Espacial es muy grande. Es tan larga como una cancha de fútbol." | GRANDE |
-| Maqueta de panel solar | "Tiene muchos paneles solares. Los paneles solares toman la luz del Sol para dar energía." | PANEL |
-| Casco de astronauta | "Adentro de la Estación Espacial viven astronautas." | ASTRONAUTA |
-| Pista extra, si hace falta | "De noche, desde la Tierra, se ve como una luz que se mueve en el cielo." | LUZ |
-
-**3. Elegir destino:** en la pantalla del radar hay dos cosas que dan vueltas a la Tierra. Una es un satélite chico, con dos paneles. La otra es una estructura grande con muchos paneles y ventanas. Respuesta: ESTACIÓN.
-
-**4. Conocer la nave**
-
-> "Vamos en la nave Dragon. Esta nave lleva comida, agua y herramientas a la Estación Espacial. Se engancha a la Estación para que los astronautas puedan sacar las cosas."
-
-**5. Programar la ruta:** 3 flechas para subir a la órbita y acercarse a la Estación.
-
-**6. Cumplir la misión:** la Dragon se engancha a la Estación despacio. El chico toca la caja y Ana y Tomás sacan la fruta y pegan los dibujos en la pared.
-
-> "Ana y Tomás recibieron la fruta y los dibujos. Ana y Tomás están contentos."
-
-**Figuritas:** la Estación Espacial Internacional y la nave Dragon. Dato para el álbum: *"En la Estación Espacial las cosas flotan. Los astronautas duermen en bolsas de dormir atadas a la pared."*
-
-**Palabras nuevas:** ESTACIÓN, FRUTA, ASTRONAUTA, PANEL, LUZ.
-
-**Notas:**
-
-- El enganche es lento y silencioso, sin alarmas ni luces que titilan.
-- La cara de Ana y Tomás muestra alegría y la voz la nombra, como en todo el juego.
-- Cambio respecto del PRD: la nave pasa de Crew Dragon a Dragon de carga, que es la versión que lleva provisiones.
+Tiene su propio paquete, que es la fuente de verdad: [misiones/viaje-estacion](../misiones/viaje-estacion/). El porqué de cada decisión está en sus [notas](../misiones/viaje-estacion/NOTAS.md).
 
 ## Misión 3: La cámara del Apolo 11
 
@@ -195,7 +156,7 @@ Después, Lumi y \[nombre\] vuelven juntos al Centro de Control.
 | # | Misión | Tipo | Destino | Nave | Palabras nuevas |
 | --- | --- | --- | --- | --- | --- |
 | 1 | La primera foto del satélite | Foto | Órbita de la Tierra, sobre Argentina | Falcon 9 | SATÉLITE, FOTO, ARGENTINA, HIELO, SOL |
-| 2 | Fruta para la Estación Espacial | Entrega | Estación Espacial Internacional | Dragon de carga | ESTACIÓN, FRUTA, ASTRONAUTA, PANEL, LUZ |
+| 2 | Viaje a la Estación Espacial | Entrega | Estación Espacial Internacional | Crew Dragon | ESTACIÓN, PLANETA, PANEL, ENERGÍA, SEMILLA |
 | 3 | La cámara del Apolo 11 | Rescate | Mar de la Tranquilidad, Luna | Orion | LUNA, MAR, HUELLA, CÁMARA, BANDERA |
 | 4 | El rover sin batería | Reparación | Monte Olimpo, Marte | Mars 2020 | MARTE, ROVER, VOLCÁN, POLVO, BATERÍA |
 | 5 | ¿Dónde está Lumi? | Rescate | Europa, luna de Júpiter | Europa Clipper | ROCA, JÚPITER, EUROPA |
@@ -206,7 +167,7 @@ En total son unas 26 palabras y unos 40 minutos de juego repartidos en 5 misione
 
 - [ ] El Falcon 9 llevó al espacio a los satélites SAOCOM 1A y 1B, y SAOCOM mide la humedad del suelo (CONAE).
 - [ ] Misión 1: Sudamérica está en el hemisferio sur y Europa y casi toda Asia en el norte; las banderas de Brasil y Colombia no tienen sol.
-- [ ] La Estación Espacial mide lo mismo que una cancha de fútbol y se ve de noche desde la Tierra (NASA).
+- [ ] Misión 2: los datos pendientes están en las [notas](../misiones/viaje-estacion/NOTAS.md) del paquete.
 - [ ] El Apolo 11 dejó cámaras en la Luna y trajo los rollos de fotos (NASA).
 - [ ] Qué dice hoy la NASA sobre la nave Orion y las misiones Artemis con astronautas.
 - [ ] Los eventos de limpieza de paneles de Spirit y Opportunity, y la llegada de Mars 2020 en 2021 (NASA/JPL).

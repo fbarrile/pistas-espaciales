@@ -38,7 +38,8 @@ def test_cargar_fuentes_oficiales_row_count_and_fields():
 
 def test_cargar_datos_validados_toma_la_segunda_tabla():
     filas = fuentes._cargar_datos_validados()
-    assert len(filas) == 13
+    assert filas[0]["Id"] == "marte-radio"
+    assert all(fila["Id"] and fila["Fuente"] for fila in filas)
     marte_lunas = next(
         d for d in filas if d["Tema"] == "Marte" and d["Dato"] == "Lunas"
     )

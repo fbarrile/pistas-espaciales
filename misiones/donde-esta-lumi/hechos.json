@@ -1,0 +1,72 @@
+[
+  {
+    "texto": "Júpiter tiene rayas y una mancha roja.",
+    "estado": "verificado",
+    "catalogo": "jupiter-mancha"
+  },
+  {
+    "texto": "La mancha roja de Júpiter es una tormenta muy grande.",
+    "estado": "verificado",
+    "catalogo": "jupiter-tormenta"
+  },
+  {
+    "texto": "Saturno tiene anillos grandes.",
+    "estado": "verificado",
+    "catalogo": "saturno-anillos"
+  },
+  {
+    "texto": "Neptuno es azul.",
+    "estado": "verificado",
+    "catalogo": "neptuno-azul"
+  },
+  {
+    "texto": "Europa es una luna de Júpiter.",
+    "estado": "verificado",
+    "catalogo": "europa-luna-jupiter"
+  },
+  {
+    "texto": "Europa es más brillante que nuestra Luna y tiene muchas rayas marrones.",
+    "estado": "verificado",
+    "catalogo": "europa-aspecto"
+  },
+  {
+    "texto": "Europa está cubierta de hielo.",
+    "estado": "verificado",
+    "catalogo": "europa-hielo"
+  },
+  {
+    "texto": "Ío es una luna de Júpiter y tiene cientos de volcanes.",
+    "estado": "verificado",
+    "catalogo": "io-volcanes"
+  },
+  {
+    "texto": "Ganimedes es una luna de Júpiter y tiene partes claras y partes oscuras.",
+    "estado": "verificado",
+    "catalogo": "ganimedes-aspecto"
+  },
+  {
+    "texto": "Las nubes están hechas de gotitas de agua.",
+    "estado": "verificado",
+    "catalogo": "nubes-agua"
+  },
+  {
+    "texto": "El hielo es agua congelada.",
+    "estado": "verificado",
+    "catalogo": "hielo-agua"
+  },
+  {
+    "texto": "La nave Europa Clipper está viajando hacia Júpiter.",
+    "estado": "verificado",
+    "catalogo": "europa-clipper-viaje"
+  },
+  {
+    "texto": "La Europa Clipper es una sonda espacial, una nave que viaja sin personas.",
+    "estado": "verificado",
+    "catalogo": "europa-clipper-sonda"
+  },
+  {
+    "texto": "Un cohete Falcon Heavy llevó al espacio a la Europa Clipper.",
+    "estado": "verificado",
+    "catalogo": "europa-clipper-cohete"
+  }
+]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <title>Una cámara de fotos</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="800" height="600" fill="#dcebf7" stroke="none"/><rect y="450" width="800" height="150" fill="#b8c9da" stroke="none"/><g transform="translate(400 300) scale(2.1)"><path d="M-28 62 V96 H12 V62" fill="#8a909c"/><rect x="-70" y="-62" width="140" height="124" rx="10" fill="#c9d1de"/><rect x="-46" y="-86" width="92" height="24" rx="6" fill="#8a909c"/><rect x="70" y="-46" width="26" height="92" rx="6" fill="#59616f"/><circle cx="-8" cy="4" r="50" fill="#59616f"/><circle cx="-8" cy="4" r="34" fill="#2f3542"/><circle cx="-8" cy="4" r="20" fill="#8cc8f5"/><circle cx="-15" cy="-4" r="6" fill="#ffffff" stroke="none"/></g>
+  </g>
+</svg>

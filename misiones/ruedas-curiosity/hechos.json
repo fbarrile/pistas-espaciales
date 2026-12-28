@@ -1,0 +1,77 @@
+[
+  {
+    "texto": "Curiosity es un robot con ruedas que explora Marte.",
+    "estado": "verificado",
+    "catalogo": "curiosity-robot"
+  },
+  {
+    "texto": "Marte es un planeta de roca.",
+    "estado": "verificado",
+    "catalogo": "marte-rocoso"
+  },
+  {
+    "texto": "Marte se ve rojo porque su suelo tiene hierro oxidado.",
+    "estado": "verificado",
+    "catalogo": "marte-hierro"
+  },
+  {
+    "texto": "Venus es un planeta de roca cubierto de nubes claras.",
+    "estado": "verificado",
+    "catalogo": "venus-nubes"
+  },
+  {
+    "texto": "Júpiter es un planeta gigante y tiene rayas.",
+    "estado": "verificado",
+    "catalogo": "jupiter-gigante"
+  },
+  {
+    "texto": "Curiosity está en el cráter Gale.",
+    "estado": "verificado",
+    "catalogo": "curiosity-gale"
+  },
+  {
+    "texto": "El cráter Gale se formó cuando una roca del espacio chocó contra Marte.",
+    "estado": "verificado",
+    "catalogo": "gale-formacion"
+  },
+  {
+    "texto": "El Monte Olimpo es un volcán de Marte.",
+    "estado": "verificado",
+    "catalogo": "monte-olimpo-volcan"
+  },
+  {
+    "texto": "En los polos de Marte hay hielo.",
+    "estado": "verificado",
+    "catalogo": "marte-hielo-polos"
+  },
+  {
+    "texto": "En la Luna hay cráteres.",
+    "estado": "verificado",
+    "catalogo": "luna-crateres"
+  },
+  {
+    "texto": "Las piedras con punta gastaron las ruedas de Curiosity.",
+    "estado": "verificado",
+    "catalogo": "curiosity-ruedas"
+  },
+  {
+    "texto": "Curiosity tiene una cámara que saca fotos de Marte.",
+    "estado": "verificado",
+    "catalogo": "curiosity-camara"
+  },
+  {
+    "texto": "Curiosity tiene una antena que manda mensajes a la Tierra.",
+    "estado": "verificado",
+    "catalogo": "curiosity-antena"
+  },
+  {
+    "texto": "Un cohete Atlas V llevó a Curiosity al espacio.",
+    "estado": "verificado",
+    "catalogo": "curiosity-cohete"
+  },
+  {
+    "texto": "Curiosity viajó a Marte sin personas.",
+    "estado": "verificado",
+    "catalogo": "curiosity-sin-personas"
+  }
+]

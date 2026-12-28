@@ -41,6 +41,7 @@ export const DIBUJOS = {
   // Viaje
   cohete: svg('<path d="M34 66 L20 84 L36 80 M66 66 L80 84 L64 80" fill="#f7a072"/><path d="M50 6 Q72 28 66 78 H34 Q28 28 50 6 Z" fill="#ffffff"/><circle cx="50" cy="40" r="9" fill="#bcd7f2"/>'),
   // Botones
+  mano: svg('<path d="M94 50 Q94 42 86 42 H54 V38 Q54 30 46 30 H26 Q8 30 8 48 V60 Q8 78 26 78 H50 Q58 78 58 71 Q64 70 63 64 Q68 62 66 58 H86 Q94 58 94 50 Z" fill="#ffffff"/><path d="M42 58 H66 M46 71 H58 M46 64 H63" stroke-width="4"/>'),
   seguir: svg('<path d="M14 50 H82 M56 22 L84 50 L56 78" stroke-width="10"/>'),
   repetir: svg('<path d="M12 38 H30 L52 18 V82 L30 62 H12 Z" fill="#22304f"/><path d="M66 36 Q76 50 66 64 M78 24 Q96 50 78 76" stroke-width="7"/>'),
   candado: svg('<path d="M32 46 V32 A18 18 0 0 1 68 32 V46" stroke-width="7"/><rect x="20" y="46" width="60" height="42" rx="7" fill="#d5d9e0"/>'),

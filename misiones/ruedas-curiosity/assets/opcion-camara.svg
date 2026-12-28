@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>La cámara de Curiosity</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><path d="M180 220 H220 V340 H180 Z" fill="#dfe3ea"/><rect x="70" y="80" width="260" height="150" rx="22" fill="#ffffff"/><circle cx="146" cy="155" r="44" fill="#59616f"/><circle cx="146" cy="155" r="24" fill="#8cc8f5"/><circle cx="256" cy="155" r="44" fill="#59616f"/><circle cx="256" cy="155" r="24" fill="#8cc8f5"/><circle cx="138" cy="146" r="7" fill="#ffffff" stroke="none"/><circle cx="248" cy="146" r="7" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

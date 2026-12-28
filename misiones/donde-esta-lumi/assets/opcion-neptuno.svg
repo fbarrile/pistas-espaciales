@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Neptuno</title>
+  <defs><clipPath id="c"><circle cx="200" cy="180" r="140"/></clipPath></defs>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#1b2440" stroke="none"/><g fill="#ffffff" stroke="none"><circle cx="31" cy="17" r="1.4"/><circle cx="228" cy="148" r="2.2"/><circle cx="25" cy="279" r="3.0"/><circle cx="222" cy="50" r="1.4"/><circle cx="19" cy="181" r="2.2"/><circle cx="216" cy="312" r="3.0"/><circle cx="13" cy="83" r="1.4"/><circle cx="210" cy="214" r="2.2"/><circle cx="7" cy="345" r="3.0"/><circle cx="204" cy="116" r="1.4"/><circle cx="1" cy="247" r="2.2"/><circle cx="198" cy="18" r="3.0"/><circle cx="395" cy="149" r="1.4"/><circle cx="192" cy="280" r="2.2"/><circle cx="389" cy="51" r="3.0"/><circle cx="186" cy="182" r="1.4"/><circle cx="383" cy="313" r="2.2"/><circle cx="180" cy="84" r="3.0"/><circle cx="377" cy="215" r="1.4"/><circle cx="174" cy="346" r="2.2"/><circle cx="371" cy="117" r="3.0"/><circle cx="168" cy="248" r="1.4"/><circle cx="365" cy="19" r="2.2"/><circle cx="162" cy="150" r="3.0"/></g><circle cx="200" cy="180" r="140" fill="#3f6fd0"/><g clip-path="url(#c)" fill="none" stroke="#6f9be8" stroke-width="12"><path d="M50 120 Q200 140 350 116 M50 214 Q200 236 350 210"/></g><path d="M130 160 H176 M226 250 H262" fill="none" stroke="#ffffff" stroke-width="7"/><circle cx="200" cy="180" r="140" fill="none"/>
+  </g>
+</svg>

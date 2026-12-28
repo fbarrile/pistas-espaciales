@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Fuego</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><path d="M200 40 Q214 100 262 142 Q306 184 290 244 Q270 316 200 318 Q130 316 110 244 Q98 190 140 150 Q150 184 170 186 Q160 104 200 40 Z" fill="#f07b35"/><path d="M204 160 Q212 196 236 218 Q254 244 240 274 Q226 300 200 300 Q172 298 162 270 Q156 240 180 218 Q200 196 204 160 Z" fill="#ffd34d"/>
+  </g>
+</svg>

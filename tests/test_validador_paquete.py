@@ -387,6 +387,10 @@ def test_la_mision_1_no_se_puede_publicar_con_hechos_pendientes(tmp_path):
     mision = json.loads((copia / "mision.json").read_text(encoding="utf-8"))
     mision["estado"] = "publicada"
     (copia / "mision.json").write_text(json.dumps(mision), encoding="utf-8")
-    assert any("SAOCOM" in h["texto"] and h["estado"] == "pendiente"
-               for h in json.loads((copia / "hechos.json").read_text(encoding="utf-8")))
+    # Con todos los hechos aprobados se puede publicar.
+    assert validar_paquete(copia, ids_del_catalogo()) == []
+    # Alcanza con que uno vuelva a quedar pendiente para que no se pueda.
+    hechos = json.loads((copia / "hechos.json").read_text(encoding="utf-8"))
+    hechos[0].update(estado="pendiente", catalogo=None)
+    (copia / "hechos.json").write_text(json.dumps(hechos), encoding="utf-8")
     assert any("pendiente" in e for e in validar_paquete(copia, ids_del_catalogo()))

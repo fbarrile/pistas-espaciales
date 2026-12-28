@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Una ventana de la Estación Espacial</title>
+  <defs><clipPath id="v"><circle cx="200" cy="180" r="112"/></clipPath></defs>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><circle cx="200" cy="180" r="140" fill="#aab6c8"/><circle cx="200" cy="180" r="112" fill="#1b2440"/><g clip-path="url(#v)" stroke="none"><circle cx="200" cy="350" r="160" fill="#3f86cf"/><circle cx="150" cy="120" r="4" fill="#ffffff"/><circle cx="230" cy="100" r="5" fill="#ffffff"/><circle cx="262" cy="150" r="4" fill="#ffffff"/><circle cx="186" cy="158" r="3" fill="#ffffff"/></g><circle cx="200" cy="180" r="112" fill="none"/>
+  </g>
+</svg>

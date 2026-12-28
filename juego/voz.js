@@ -17,9 +17,14 @@ const CLAVE_VOZ = "pistas-espaciales:voz-";
 // distinguen aunque el dispositivo tenga una sola voz en español.
 const TONOS = { lumi: 1.3, bip: 0.8 };
 const REINTENTOS = 2;
+// Safari no avisa que empezó una frase si se pide justo después de cortar
+// otra (webkit.org/b/238189). Se espera un momento entre las dos cosas.
+const PAUSA_TRAS_CORTAR = 250;
+const CONTROL = 250; // cada cuánto se mira si está hablando
 
 let turno = 0;
 let reloj;
+let cortada = 0; // cuándo se cortó la última voz
 // Chrome puede descartar una frase a mitad de camino si nadie la referencia.
 let enCurso = null;
 let avisarHabla = () => {};
@@ -78,9 +83,14 @@ export function callar() {
   clearTimeout(reloj);
   // cancel() también corta la voz de las otras pestañas del navegador: se
   // usa solo si esta está diciendo algo.
-  if (enCurso) sintesis.cancel();
+  if (enCurso) cortar();
   enCurso = null;
   avisarHabla(false);
+}
+
+function cortar() {
+  sintesis.cancel();
+  cortada = Date.now();
 }
 
 // partes: [{ personaje, texto, alEmpezar, alTerminar }]. Corta lo que se esté diciendo.
@@ -118,14 +128,15 @@ export function decir(partes, nombre) {
       if (cerrada || miTurno !== turno) return;
       cerrada = true;
       clearTimeout(reloj);
+      enCurso = null;
       seguir();
     };
     const terminar = () => cerrar(() => { alTerminar?.(); decirFrase(n + 1, 0); });
     const fallar = (trabada) => {
       if (intento >= REINTENTOS) return terminar();
       cerrar(() => {
-        if (trabada) sintesis.cancel();
-        reloj = setTimeout(() => decirFrase(n, intento + 1), 200);
+        if (trabada) cortar();
+        reloj = setTimeout(() => decirFrase(n, intento + 1), PAUSA_TRAS_CORTAR);
       });
     };
 
@@ -149,8 +160,22 @@ export function decir(partes, nombre) {
       fallar(false);
     };
     enCurso = dicho;
-    reloj = setTimeout(() => fallar(true), 4000);
+    // Si el navegador no avisa que empezó, se mira si está hablando: una
+    // frase que ya se escuchó no se repite.
+    let hablo = 0;
+    let espera = 0;
+    const controlar = () => {
+      espera += CONTROL;
+      if (sintesis.speaking) hablo += CONTROL;
+      else if (hablo >= texto.length * 25) return terminar();
+      if (espera >= (sintesis.speaking ? 5000 + texto.length * 160 : 4000)) return fallar(true);
+      reloj = setTimeout(controlar, CONTROL);
+    };
+    reloj = setTimeout(controlar, CONTROL);
     sintesis.speak(dicho);
   }
-  decirFrase(0, 0);
+  // La primera vez se habla enseguida: Safari lo pide dentro del toque.
+  const falta = cortada + PAUSA_TRAS_CORTAR - Date.now();
+  if (falta > 0) reloj = setTimeout(() => decirFrase(0, 0), falta);
+  else decirFrase(0, 0);
 }
