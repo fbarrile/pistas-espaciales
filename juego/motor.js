@@ -3,7 +3,7 @@
 // Recorrido: adulto → presentación → elegir misión → Inicio → Pistas → Llegada → cierre.
 // Nada avanza solo: cada cambio de pantalla lo pide un toque.
 
-import { borrarAvance, completadas, completar } from "./avance.js";
+import { borrarAvance, completadas, completar, guardarAjustes, leerAjustes } from "./avance.js";
 import { armarDespegue, SEGUNDOS_DESPEGUE } from "./despegue.js";
 import { prepararSonido } from "./sonido.js";
 import { DIBUJOS } from "./dibujos.js";
@@ -14,7 +14,7 @@ import { alCambiarVoces, alHablar, callar, decir, elegirVoz, ponerNombre, vocesD
 const INDICE = "../misiones/indice.json";
 
 const raiz = document.getElementById("pantalla");
-const ajustes = { nombre: "", sonido: true, cuenta: false };
+const ajustes = { nombre: "", sonido: true, cuenta: false, ...leerAjustes() };
 let misiones = []; // vacío cuando se abre una sola misión con ?paquete=
 let suelta = null;
 let actual = null; // { paquete, entrada }
@@ -110,14 +110,18 @@ function narrar(personaje, ...partes) {
 
 function pantallaAdulto() {
   const nombre = crear("input", {
-    type: "text", id: "nombre", maxLength: 30, autocomplete: "off", spellcheck: false, value: ajustes.nombre,
+    type: "text", id: "nombre", placeholder: "Nombre o equipo", maxLength: 30, autocomplete: "off", spellcheck: false, value: ajustes.nombre,
   });
   const casilla = (clave, texto) =>
     crear("label", { clase: "casilla" },
-      crear("input", { type: "checkbox", checked: ajustes[clave], onchange: (e) => (ajustes[clave] = e.target.checked) }),
-      crear("span", { texto }));
+      crear("span", { texto }),
+      crear("input", {
+        type: "checkbox", checked: ajustes[clave],
+        onchange: (e) => { ajustes[clave] = e.target.checked; guardarAjustes(ajustes); },
+      }));
 
   const avisoVoz = crear("p", { clase: "aviso" });
+  const NOMBRES = { lumi: "Lumi", bip: "Bip" };
   const SALUDOS = {
     lumi: { personaje: "lumi", texto: "Hola, [nombre]. Soy Lumi." },
     bip: { personaje: "bip", texto: "Hola, [nombre]. Soy Bip." },
@@ -134,7 +138,7 @@ function pantallaAdulto() {
     return { personaje, lista };
   });
   const campoVoces = crear("div", { clase: "voces" }, ...listas.map(({ personaje, lista }) =>
-    crear("label", { clase: "campo", htmlFor: lista.id }, crear("span", { texto: `Voz de ${personaje}` }), lista)));
+    crear("label", { clase: "campo", htmlFor: lista.id }, crear("span", { texto: `Voz de ${NOMBRES[personaje]}` }), lista)));
   const revisarVoz = () => {
     const elegidas = listas.map(({ personaje }) => vozElegida(personaje));
     listas.forEach(({ lista }, i) => lista.replaceChildren(...vocesDisponibles().map((v) =>
@@ -160,19 +164,27 @@ function pantallaAdulto() {
   // Con llaves: si la función devolviera false, el navegador anularía la tecla.
   nombre.onkeydown = (e) => { if (e.key === "Enter") empezar(); };
 
-  mostrar("adulto",
+  const datos = crear("div", { clase: "datos" },
     crear("h1", { texto: "Pistas Espaciales" }),
     crear("p", { clase: "subtitulo", texto: "Esta pantalla es para el adulto." }),
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
-    crear("label", { clase: "campo", htmlFor: "nombre" }, crear("span", { texto: "¿Quién juega?" }), nombre),
-    campoVoces,
-    casilla("sonido", "Sonido del despegue (suave)"),
-    casilla("cuenta", "Cuenta regresiva antes del despegue"),
+    crear("label", { clase: "quien-juega", htmlFor: "nombre" },
+      crear("span", { texto: "¿Quién juega?" }), nombre,
+      crear("span", { clase: "detalle", texto: "Si lo dejás vacío, le decimos “astronauta”." })),
+    boton("verde", "seguir", "Empezar", empezar),
     avisoVoz,
-    crear("div", { clase: "fila" },
-      boton("amarillo", "repetir", "Probar las voces", () => probarVoces("lumi", "bip")),
-      boton("verde", "seguir", "Empezar", empezar)),
-    !suelta && completadas().size > 0 && controlBorrar());
+    // Se tocan pocas veces: quedan guardados y arrancan cerrados.
+    crear("details", { clase: "ajustes" },
+      crear("summary", { texto: "Ajustes de voz y sonido" }),
+      campoVoces,
+      casilla("sonido", "Sonido suave en el despegue"),
+      casilla("cuenta", "Cuenta regresiva antes del despegue"),
+      crear("div", { clase: "fila" },
+        boton("amarillo", "repetir", "Probar las voces", () => probarVoces("lumi", "bip")),
+        !suelta && completadas().size > 0 && controlBorrar())));
+  mostrar("adulto portada",
+    crear("div", { clase: "cielo" }, dibujo("lumi", "personaje"), dibujo("bip", "personaje")),
+    datos);
 }
 
 // "Paulina · México". Las que usan internet lo dicen.
@@ -228,11 +240,14 @@ function estadoDe(i) {
   return i === 0 || hechas.has(misiones[i - 1].id) ? "disponible" : "bloqueada";
 }
 
+const POR_TRAMO = 5;
+const SOSTENER = 1200; // lo mismo que dura .sostenido en estilo.css
+
 function pantallaMisiones() {
   const pregunta = "¿Qué misión hacemos, [nombre]?";
   const globo = armarGlobo("lumi", pregunta);
 
-  const tarjetas = misiones.map((m, i) => {
+  const armarMision = (m, i) => {
     const estado = estadoDe(i);
     const gris = estado === "no-lista" || estado === "bloqueada";
     const tocar = () => {
@@ -245,22 +260,89 @@ function pantallaMisiones() {
       narrar("bip", texto);
     };
     const nota = { "no-lista": "Todavía no está lista", bloqueada: "Bloqueada", completada: "Completada", disponible: "" }[estado];
-    return crear("button", { type: "button", clase: `tarjeta ${estado}`, onclick: tocar },
+    // El dibujo del encargo, nunca el del destino: adelantaría una respuesta.
+    const imagen = m.paquete?.asset(m.paquete.mision.inicio.vista);
+    return crear("button", { type: "button", clase: `mision ${estado}`, onclick: tocar },
+      crear("span", { clase: "foto" },
+        imagen ? crear("img", { src: imagen, alt: "" }) : dibujo(m.tipo),
+        (gris || estado === "completada") && crear("span", { clase: "marca" }, dibujo(gris ? "candado" : "tilde"), crear("span", { clase: "oculto", texto: nota }))),
       crear("span", { clase: "numero", texto: `Misión ${i + 1}` }),
-      dibujo(m.tipo),
-      crear("span", { clase: "titulo", texto: m.titulo }),
-      (gris || estado === "completada") && crear("span", { clase: "marca" }, dibujo(gris ? "candado" : "tilde"), crear("span", { clase: "oculto", texto: nota })));
-  });
+      crear("span", { clase: "titulo", texto: m.titulo }));
+  };
+
+  // El camino muestra siempre hasta cinco misiones. Si hay más, se pasa de
+  // tramo con las flechas, sin deslizar.
+  const tramos = Math.ceil(misiones.length / POR_TRAMO);
+  const camino = crear("div", { clase: "camino" });
+  const navegacion = crear("div", { clase: "tramos" });
+  const verTramo = (n) => {
+    const desde = n * POR_TRAMO;
+    const botones = misiones.slice(desde, desde + POR_TRAMO).map((m, i) => armarMision(m, desde + i));
+    camino.innerHTML = dibujarCamino(botones.length, n > 0, n < tramos - 1); // solo números propios
+    camino.append(...botones);
+    if (tramos > 1) {
+      const flecha = (clase, nombre, a) => {
+        const b = boton(`flecha ${clase}`, "seguir", "", () => verTramo(a));
+        b.ariaLabel = nombre;
+        b.disabled = a < 0 || a >= tramos;
+        return b;
+      };
+      navegacion.replaceChildren(
+        flecha("atras", "Misiones anteriores", n - 1),
+        crear("span", { clase: "puntos" },
+          crear("span", { clase: "oculto", texto: `Parte ${n + 1} de ${tramos}` }),
+          ...Array.from({ length: tramos }, (_, k) => crear("span", { clase: k === n ? "punto aca" : "punto" }))),
+        flecha("adelante", "Misiones siguientes", n + 1));
+    }
+    const jugables = botones.filter((b) => b.matches(".disponible, .completada"));
+    if (jugables.length) guiar(() => jugables, "Tocá una misión.");
+    else sacarGuia();
+  };
 
   mostrar("misiones",
     globo.nodo,
-    crear("div", { clase: "tarjetas" }, ...tarjetas),
+    camino,
     crear("div", { clase: "pie" },
       boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); narrar("lumi", pregunta); }),
-      boton("discreto", null, "Para el adulto: volver al principio", pantallaAdulto)));
+      navegacion,
+      botonSostenido("Adulto: mantener apretado", pantallaAdulto)));
   terminoDeHablar = null;
-  guiar(() => tarjetas.filter((t) => t.matches(".disponible, .completada")), "Tocá una misión.");
+  // Se abre donde está la próxima misión o, si no queda ninguna, la última.
+  const proxima = misiones.findIndex((_, i) => estadoDe(i) === "disponible");
+  const ultima = misiones.filter((m) => m.paquete).length - 1; // se publican en orden
+  verTramo(Math.floor((proxima === -1 ? ultima : proxima) / POR_TRAMO));
   narrar("lumi", pregunta);
+}
+
+// La línea que une las misiones. Los puntos coinciden con el centro de cada
+// dibujo: ver .mision en estilo.css.
+function dibujarCamino(cantidad, vieneDeAntes, sigue) {
+  const centros = Array.from({ length: cantidad }, (_, i) => [10 + i * 20, i % 2 ? 6 : 36]);
+  if (vieneDeAntes) centros.unshift([-3, 21]);
+  if (sigue) centros.push([103, 21]);
+  const linea = centros.map(([x, y], i) => {
+    if (i === 0) return `M${x} ${y}`;
+    const [xa, ya] = centros[i - 1];
+    const medio = (xa + x) / 2;
+    return `C${medio} ${ya} ${medio} ${y} ${x} ${y}`;
+  }).join(" ");
+  return `<svg class="huella" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${linea}"/></svg>`;
+}
+
+// Se activa solo si se mantiene apretado, para que nadie salga sin querer.
+// Con teclado o lector de pantalla alcanza con activarlo.
+function botonSostenido(texto, funcion) {
+  let reloj;
+  const b = boton("discreto sostenido", null, texto, (e) => { if (e.detail === 0) funcion(); });
+  const soltar = () => { clearTimeout(reloj); b.classList.remove("apretado"); };
+  b.onpointerdown = () => {
+    soltar();
+    b.classList.add("apretado");
+    reloj = setTimeout(() => { soltar(); funcion(); }, SOSTENER);
+  };
+  b.onpointerup = b.onpointerleave = b.onpointercancel = soltar;
+  b.oncontextmenu = (e) => e.preventDefault();
+  return b;
 }
 
 // ---------- Escena de una misión ----------
