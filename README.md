@@ -97,6 +97,14 @@ Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). No 
 - Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
 - La voz es la del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en la primera pantalla.
 
+## Armar el sitio web
+
+```bash
+python -m publicar sitio
+```
+
+Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. Todavía no hay un sitio publicado (#11).
+
 ## Uso del pipeline editorial
 
 Generar y validar el guion de una misión (el guionista genera el guion, se recorre por consola para revisarlo y el divulgador valida los hechos). Es una herramienta de producción de contenido, no el juego final:

@@ -434,6 +434,13 @@ async function arrancar() {
     const direccion = new URLSearchParams(location.search).get("paquete");
     if (direccion) suelta = await cargarPaquete(direccion);
     else misiones = await cargarIndice(INDICE);
+    if (!suelta && !misiones.some((m) => m.paquete)) {
+      mostrar("adulto",
+        crear("h1", { texto: "Pistas Espaciales" }),
+        crear("p", { clase: "subtitulo", texto: "Este mensaje es para el adulto." }),
+        crear("p", { clase: "aviso", texto: "Todavía no hay misiones listas para jugar. Las estamos preparando." }));
+      return;
+    }
     pantallaAdulto();
   } catch (error) {
     console.error(error);
