@@ -9,7 +9,7 @@
   "nave_imagen": "assets/nave-crew-dragon.svg",
   "inicio": {
     "vista": "assets/vista-cientificos.svg",
-    "objetivo": "¡Hola, [nombre]! Te presento a Ana y Tomás. Son científicos. Hoy viajan a la Estación Espacial. Es un lugar en el espacio donde viven astronautas. Ana y Tomás necesitan tu ayuda para llegar.",
+    "objetivo": "[nombre], te presento a Ana y Tomás. Son científicos. Hoy viajan a la Estación Espacial. Es un lugar en el espacio donde viven astronautas. Ana y Tomás necesitan tu ayuda para llegar.",
     "nave": "¡Esta es nuestra nave! Se llama Crew Dragon. Un cohete muy alto nos va a llevar al espacio."
   },
   "pistas": {

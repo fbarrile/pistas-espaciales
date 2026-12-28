@@ -1,6 +1,6 @@
 // Motor de Pistas Espaciales: reproduce cualquier paquete de misión válido.
 //
-// Recorrido: adulto → elegir misión → Inicio → Pistas → Llegada → cierre.
+// Recorrido: adulto → presentación → elegir misión → Inicio → Pistas → Llegada → cierre.
 // Nada avanza solo: cada cambio de pantalla lo pide un toque.
 
 import { borrarAvance, completadas, completar } from "./avance.js";
@@ -155,8 +155,7 @@ function pantallaAdulto() {
 
   const empezar = () => {
     ajustes.nombre = nombre.value.trim();
-    if (suelta) jugar(suelta, null);
-    else pantallaMisiones();
+    presentar(0);
   };
   // Con llaves: si la función devolviera false, el navegador anularía la tecla.
   nombre.onkeydown = (e) => { if (e.key === "Enter") empezar(); };
@@ -196,6 +195,28 @@ function controlBorrar() {
     }));
   inicial();
   return caja;
+}
+
+// ---------- Presentación de los personajes ----------
+
+// Se muestra siempre: cada vez puede jugar otra persona.
+const PRESENTACION = [
+  ["lumi", "¡Hola, [nombre]! Soy Lumi. Soy una estrellita. Yo te cuento qué misión vamos a hacer."],
+  ["bip", "¡Hola! Soy Bip. Soy un robot. Yo te doy las pistas y viajo con vos por el espacio."],
+];
+
+function presentar(n) {
+  if (n === PRESENTACION.length) return suelta ? jugar(suelta, null) : pantallaMisiones();
+  const [personaje, texto] = PRESENTACION[n];
+  const lugarSeguir = crear("div", { clase: "lugar-seguir" },
+    dibujo("mano", "mano"), boton("verde", "seguir", "Seguir", () => presentar(n + 1)));
+  mostrar("presentacion",
+    armarGlobo(personaje, texto).nodo,
+    crear("div", { clase: "pie" },
+      boton("amarillo", "repetir", "Repetir", () => narrar(personaje, texto)), lugarSeguir));
+  terminoDeHablar = null;
+  guiar(() => [lugarSeguir], BOTON_VERDE);
+  narrar(personaje, texto);
 }
 
 // ---------- Elegir misión ----------

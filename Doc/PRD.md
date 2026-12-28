@@ -89,7 +89,7 @@ El jugador es astronauta, y el juego siempre lo llama por su nombre (o por el de
 | Personaje | Rol | Rasgos de diseño |
 | --- | --- | --- |
 | Astronauta (el jugador) | Protagonista | Avatar personalizable (color de traje, nave); su nombre, o el del equipo, aparece escrito y se escucha en la voz |
-| Lumi | Estrellita del Centro de Control que presenta cada misión; en las de rescate, es quien se perdió | Expresiones simples y siempre nombradas ("Lumi está contenta") |
+| Lumi | Estrellita del Centro de Control que presenta cada misión. Ella y Bip se presentan al empezar el juego; en las de rescate, es quien se perdió | Expresiones simples y siempre nombradas ("Lumi está contenta") |
 | Bip | Robot guía que acompaña todas las misiones | Da las consignas con voz calma y frases cortas; siempre ofrece ayuda y nunca se enoja |
 | Personajes de misión | Astronautas, el rover, el telescopio | Cada uno tiene nombre propio (por ejemplo, los astronautas Ana y Tomás) para no confundirse con el jugador, y dice qué necesita con frases literales |
 
