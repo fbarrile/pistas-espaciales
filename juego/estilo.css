@@ -193,6 +193,14 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 
 .pie { display: flex; justify-content: space-between; align-items: center; min-height: 66px; }
 
+/* Guía: marca lo que se puede tocar. Crece despacio y no parpadea. */
+.lugar-seguir { display: flex; align-items: center; gap: 14px; }
+.mano { visibility: hidden; width: 64px; height: 64px; }
+.mano svg { width: 100%; height: 100%; }
+.invita .mano { visibility: visible; animation: senala 2.4s ease-in-out infinite; }
+.invita .boton, .opcion.invita, .tarjeta.invita { box-shadow: 0 0 0 7px #ffc83d; }
+@keyframes senala { 50% { transform: translateX(9px); } }
+
 /* Aviso para girar la tablet: el juego queda como estaba. */
 #girar { display: none; }
 @media (orientation: portrait) {
@@ -207,6 +215,7 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
   .entra, .sale, .nave, .hecho, .parada, .parada svg, .destino { animation: none; transition: none; }
   .hablando .boca { animation: none; transform: scaleY(0.8); }
   .sale { opacity: 0; }
+  .invita .mano { animation: none; }
   .encendido .llama, .encendido .nube, .encendido .cohete-sube, .encendido .brazos { animation: none; }
   .encendido .nube:not(.estela) { opacity: 0.9; transform: translate(var(--dx), var(--dy)); }
   .encendido .cohete-sube { opacity: 0; transition: opacity 4s; }

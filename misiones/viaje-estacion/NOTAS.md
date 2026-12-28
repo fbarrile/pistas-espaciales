@@ -9,7 +9,7 @@ El o la astronauta lleva a Ana y Tomás, dos científicos, a la Estación Espaci
 ## De dónde sale cada texto
 
 - **La idea** es de Facundo: un viaje a la Estación Espacial en la Crew Dragon para llevar científicos, con pistas sobre dónde está, alrededor de qué planeta gira, para qué sirven los paneles y qué se estudia ahí.
-- **El guion** lo escribió Claude sobre esa idea y Facundo lo aprobó. No pasó por el guionista ni por el juez de estilo.
+- **El guion** lo escribió Claude sobre esa idea y Facundo lo aprobó. Después de la primera prueba con un chico se reescribieron los textos que sonaban chatos. No pasó por el guionista ni por el juez de estilo.
 - **Reemplaza** a "Fruta para la Estación Espacial", que estaba en el formato anterior.
 - **Los dibujos** son provisorios y propios. La Estación, la nave y los planetas están simplificados.
 
@@ -37,6 +37,6 @@ Están para la revisión de Facundo. Los hechos siguen pendientes hasta que entr
 
 - Falta una fuente para estos datos: la Tierra se ve azul con nubes blancas, algunos astronautas son científicos, la Estación tiene ventanas y los astronautas duermen adentro.
 - También faltan fuentes para los volcanes, los huesos de los dinosaurios y las semillas. No son temas del espacio, así que la lista de fuentes oficiales quizás no alcance.
-- "Energía" es una palabra abstracta para un chico de 4 años. La pista la explica con las lámparas y las computadoras.
+- "Energía" es una palabra abstracta para un chico de 4 años. La pista la explica con las lámparas.
 - La nave se engancha a la Estación. El juego lo muestra en el dibujo, pero no lo cuenta.
 - Las palabras nuevas están pendientes de validar.

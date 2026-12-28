@@ -40,7 +40,7 @@
     "catalogo": null
   },
   {
-    "texto": "Con la energía de los paneles funcionan las lámparas y las computadoras de la Estación Espacial.",
+    "texto": "Con la energía de los paneles se prenden las lámparas de la Estación Espacial.",
     "estado": "pendiente",
     "catalogo": null
   },
@@ -80,7 +80,7 @@
     "catalogo": null
   },
   {
-    "texto": "En la Estación Espacial las cosas flotan.",
+    "texto": "En la Estación Espacial las cosas y los astronautas flotan.",
     "estado": "pendiente",
     "catalogo": null
   }

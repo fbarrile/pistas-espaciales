@@ -38,6 +38,8 @@ const boton = (clase, nombreDibujo, texto, onclick) =>
 
 function mostrar(clase, ...hijos) {
   callar();
+  clearTimeout(relojLectura);
+  sacarGuia();
   raiz.className = clase;
   raiz.replaceChildren(...hijos.filter(Boolean));
   raiz.scrollTop = 0;
@@ -47,6 +49,62 @@ const conNombre = (texto) => ponerNombre(texto, ajustes.nombre);
 // Dice las partes con la voz de ese personaje.
 const hablar = (personaje, ...partes) =>
   decir(partes.map((p) => ({ personaje, ...(typeof p === "string" ? { texto: p } : p) })), ajustes.nombre);
+
+// ---------- Guía: qué hay que tocar para avanzar ----------
+
+// Cuando el personaje termina de hablar, se marca lo que se puede tocar y
+// el personaje lo dice. Si nadie toca, lo repite una sola vez: después
+// espera en silencio, sin apurar.
+const ESPERA_GUIA = 10000;
+const BOTON_VERDE = "Tocá el botón verde.";
+let guia = null; // { nodos: () => [...], frase, yaDicha }
+let terminoDeHablar = null; // el personaje que terminó de hablar, o null si sigue
+let relojGuia;
+let relojLectura; // sin voz: lo que se tarda en leer el texto
+
+function desmarcar() {
+  clearTimeout(relojGuia);
+  document.querySelectorAll(".invita").forEach((n) => n.classList.remove("invita"));
+}
+
+function sacarGuia() {
+  desmarcar();
+  guia = null;
+}
+
+// `yaDicha`: el texto de la pantalla ya cuenta qué hay que tocar.
+function guiar(nodos, frase, { yaDicha = false } = {}) {
+  desmarcar();
+  guia = { nodos, frase, yaDicha };
+  if (terminoDeHablar) invitar();
+}
+
+const marcar = () => guia?.nodos().forEach((n) => n.classList.add("invita"));
+
+function invitar() {
+  if (!guia || document.hidden) return;
+  const personaje = terminoDeHablar;
+  marcar();
+  if (!guia.yaDicha) hablar(personaje, guia.frase);
+  relojGuia = setTimeout(() => hablar(personaje, guia.frase), ESPERA_GUIA);
+}
+
+// Como hablar(), y al terminar muestra qué se puede tocar.
+function narrar(personaje, ...partes) {
+  desmarcar();
+  clearTimeout(relojLectura);
+  terminoDeHablar = null;
+  const terminar = () => { terminoDeHablar = personaje; invitar(); };
+  if (!vozElegida("bip")) {
+    // Sin voz, un adulto lee: se espera lo que tarda en leerlo.
+    const largo = partes.map((p) => p.texto ?? p).join(" ").length;
+    relojLectura = setTimeout(terminar, 1500 + largo * 60);
+    return;
+  }
+  const ultima = partes.pop();
+  const parte = typeof ultima === "string" ? { texto: ultima } : ultima;
+  hablar(personaje, ...partes, { ...parte, alTerminar: () => { parte.alTerminar?.(); terminar(); } });
+}
 
 // ---------- Pantalla del adulto ----------
 
@@ -163,7 +221,7 @@ function pantallaMisiones() {
         ? "Esta misión todavía no está lista."
         : `Primero hacemos la Misión ${pendiente + 1}.`;
       globo.cambiar("bip", texto);
-      hablar("bip", texto);
+      narrar("bip", texto);
     };
     const nota = { "no-lista": "Todavía no está lista", bloqueada: "Bloqueada", completada: "Completada", disponible: "" }[estado];
     return crear("button", { type: "button", clase: `tarjeta ${estado}`, onclick: tocar },
@@ -177,9 +235,11 @@ function pantallaMisiones() {
     globo.nodo,
     crear("div", { clase: "tarjetas" }, ...tarjetas),
     crear("div", { clase: "pie" },
-      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); hablar("lumi", pregunta); }),
+      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); narrar("lumi", pregunta); }),
       boton("discreto", null, "Para el adulto: volver al principio", pantallaAdulto)));
-  hablar("lumi", pregunta);
+  terminoDeHablar = null;
+  guiar(() => tarjetas.filter((t) => t.matches(".disponible, .completada")), "Tocá una misión.");
+  narrar("lumi", pregunta);
 }
 
 // ---------- Escena de una misión ----------
@@ -246,12 +306,17 @@ function armarEscena({ mision, asset }) {
       panel.replaceChildren(...[globo.nodo, extra].filter(Boolean));
       opciones.replaceChildren();
       opciones.hidden = true;
-      repetir = alRepetir || (() => hablar(personaje, texto));
-      hablar(personaje, texto);
+      repetir = alRepetir || (() => narrar(personaje, texto));
+      sacarGuia();
+      narrar(personaje, texto);
       return globo;
     },
-    seguir(funcion, texto = "Seguir", nombreDibujo = "seguir") {
-      lugarSeguir.replaceChildren(...(funcion ? [boton("verde", nombreDibujo, texto, funcion)] : []));
+    seguir(funcion, texto = "Seguir", nombreDibujo = "seguir", opcionesGuia) {
+      sacarGuia();
+      if (!funcion) return lugarSeguir.replaceChildren();
+      const verde = boton("verde", nombreDibujo, texto, funcion);
+      lugarSeguir.replaceChildren(dibujo("mano", "mano"), verde);
+      guiar(() => [lugarSeguir], BOTON_VERDE, opcionesGuia);
     },
     definirRepetir(funcion) { repetir = funcion; },
   };
@@ -283,17 +348,11 @@ function mostrarNave() {
 }
 
 function inicioNave() {
-  mostrarNave();
-  escena.contar("bip", actual.mision.inicio.nave);
-  escena.seguir(inicioAviso);
-}
-
-function inicioAviso() {
   // El cohete ya está en la plataforma: despegar mueve esta misma escena.
   actual.despegue = armarDespegue(actual.asset(actual.mision.nave_imagen));
   escena.verDibujo(actual.despegue.nodo);
-  escena.contar("bip", "En un ratito vamos a despegar. Tocá el botón DESPEGAR cuando quieras.");
-  escena.seguir(cuentaRegresiva, "Despegar", "cohete");
+  escena.contar("bip", `${actual.mision.inicio.nave} Tocá el botón DESPEGAR cuando quieras.`);
+  escena.seguir(cuentaRegresiva, "Despegar", "cohete", { yaDicha: true });
 }
 
 function cuentaRegresiva() {
@@ -337,7 +396,7 @@ function paso(n) {
   const decirPista = () => {
     limpiar();
     globo.cambiar("bip", pista);
-    hablar("bip", pista, ...opciones
+    narrar("bip", pista, ...opciones
       .map((opcion, i) => ({ i, texto: opcion.texto }))
       .filter(({ i }) => !botones[i].classList.contains("gris"))
       .map(({ i, texto }) => ({
@@ -351,20 +410,22 @@ function paso(n) {
     limpiar();
     const { devolucion } = opciones[i];
     globo.cambiar("bip", devolucion);
-    hablar("bip", devolucion);
     if (i !== correcta) {
       botones[i].classList.add("gris");
-      return;
+      guia.frase = "Elegí otra respuesta.";
     }
+    narrar("bip", devolucion);
+    if (i !== correcta) return;
     botones.forEach((b) => (b.disabled = true));
     botones[i].classList.add("correcta");
     botones[i].append(dibujo("tilde"));
-    escena.definirRepetir(() => hablar("bip", devolucion));
+    escena.definirRepetir(() => narrar("bip", devolucion));
     escena.avanzar(n + 1);
     if (siguienteVista) escena.ver(siguienteVista);
     escena.seguir(() => (ultima ? llegadaAccion() : paso(n + 1)));
   }
 
+  guiar(() => botones.filter((b) => !b.classList.contains("gris")), "Tocá tu respuesta.");
   escena.definirRepetir(decirPista);
   decirPista();
 }
@@ -374,7 +435,7 @@ function paso(n) {
 function llegadaAccion() {
   const { mision } = actual;
   escena.contar("bip", mision.llegada.accion);
-  escena.seguir(llegadaCierre, TIPOS[mision.tipo].accion, mision.tipo);
+  escena.seguir(llegadaCierre, TIPOS[mision.tipo].accion, mision.tipo, { yaDicha: true });
 }
 
 function llegadaCierre() {
@@ -456,8 +517,10 @@ alHablar((habla) => document.body.classList.toggle("hablando", habla));
 
 window.addEventListener("pagehide", callar);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) return;
+  // Al volver, se ve qué tocar, sin que el juego hable solo.
+  if (!document.hidden) return marcar();
   callar();
+  clearTimeout(relojGuia);
   document.querySelectorAll(".leyendo").forEach((n) => n.classList.remove("leyendo"));
 });
 arrancar();

@@ -225,7 +225,7 @@ La accesibilidad es un requisito de base, no un modo aparte: todo el juego se di
 
 | Área | Requisitos |
 | --- | --- |
-| Previsibilidad | Agenda visual (la ruta) siempre visible; avisos antes de cada transición ("En un ratito vamos a despegar"); la interfaz no cambia entre misiones; la estructura de cada misión es fija |
+| Previsibilidad | Agenda visual (la ruta) siempre visible; avisos antes de cada transición ("Tocá el botón DESPEGAR cuando quieras"); la interfaz no cambia entre misiones; la estructura de cada misión es fija |
 | Cuidado sensorial | Sin destellos, sin sonidos fuertes repentinos, sin sustos; volúmenes separados para música, efectos y voz; modo con animaciones reducidas y colores suaves |
 | Lenguaje | Frases literales y cortas, sin ironías, metáforas ni dobles sentidos; las emociones se muestran con la cara y se nombran |
 | Sin presión | Sin tiempo límite ni derrota; el error recibe una devolución amable que enseña algo de la opción elegida; se puede pausar en cualquier momento y retomar en el mismo punto |

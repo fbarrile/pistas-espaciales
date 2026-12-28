@@ -9,14 +9,14 @@
   "nave_imagen": "assets/nave-crew-dragon.svg",
   "inicio": {
     "vista": "assets/vista-cientificos.svg",
-    "objetivo": "Hola, [nombre]. Ellos son Ana y Tomás. Son científicos. Hoy los vamos a llevar a la Estación Espacial. Ahí viven y trabajan astronautas. Vamos a responder preguntas para llegar.",
-    "nave": "Vamos en la nave Crew Dragon. En esta nave viajan personas. Un cohete la sube al espacio."
+    "objetivo": "¡Hola, [nombre]! Te presento a Ana y Tomás. Son científicos. Hoy viajan a la Estación Espacial. Es un lugar en el espacio donde viven astronautas. Ana y Tomás necesitan tu ayuda para llegar.",
+    "nave": "¡Esta es nuestra nave! Se llama Crew Dragon. Un cohete muy alto nos va a llevar al espacio."
   },
   "pistas": {
     "pasos": [
       {
         "vista": "assets/vista-espacio.svg",
-        "pista_narrada": "La Estación Espacial da vueltas alrededor de un planeta. Es azul y tiene nubes blancas. ¿Qué planeta es?",
+        "pista_narrada": "¡Ya estamos en el espacio! La Estación Espacial da vueltas alrededor de un planeta azul, con nubes blancas. ¿Sabés qué planeta es?",
         "opciones": [
           {
             "texto": "Marte",
@@ -38,7 +38,7 @@
       },
       {
         "vista": "assets/vista-estacion.svg",
-        "pista_narrada": "Ya vemos la Estación Espacial. Tiene paneles solares. Los paneles reciben la luz del Sol. Con eso funcionan las lámparas y las computadoras. ¿Para qué sirven los paneles?",
+        "pista_narrada": "¡Ahí está la Estación Espacial! Mirá sus paneles dorados. Los paneles reciben la luz del Sol. Así se prenden las lámparas. ¿Para qué sirven los paneles?",
         "opciones": [
           {
             "texto": "Para dormir",
@@ -53,14 +53,14 @@
           {
             "texto": "Para dar energía",
             "imagen": "assets/opcion-energia.svg",
-            "devolucion": "¡Muy bien! Los paneles solares dan energía. Con la energía funcionan las lámparas y las computadoras."
+            "devolucion": "¡Muy bien! Los paneles dan energía. Con esa energía se prenden las lámparas."
           }
         ],
         "indice_correcto": 2
       },
       {
         "vista": "assets/vista-semillas.svg",
-        "pista_narrada": "Ana y Tomás llevan una caja. Adentro hay semillas. ¿Qué van a estudiar?",
+        "pista_narrada": "Ana y Tomás trajeron una caja. ¡Mirá! Está llena de semillas. ¿Qué van a estudiar?",
         "opciones": [
           {
             "texto": "Las plantas",
@@ -84,14 +84,14 @@
   },
   "llegada": {
     "vista": "assets/vista-llegada.svg",
-    "accion": "Llegamos a la Estación Espacial. Tocá la caja para entregar las semillas.",
+    "accion": "¡Llegamos a la Estación Espacial! Ana y Tomás necesitan sus semillas. Tocá la caja para entregarlas.",
     "imagen": "assets/llegada-plantas.svg",
-    "cierre": "Ana y Tomás ya están en la Estación Espacial. Van a estudiar cómo crecen las plantas. Están contentos.",
-    "porque_nave": "¿Sabés por qué vinimos en esta nave? Porque la Crew Dragon lleva astronautas de verdad a la Estación Espacial.",
+    "cierre": "¡Gracias, [nombre]! Ana y Tomás ya tienen sus semillas. Ahora van a ver cómo crecen las plantas en el espacio. Están muy contentos.",
+    "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Crew Dragon lleva astronautas a la Estación Espacial.",
     "figurita": {
       "nombre": "Estación Espacial",
       "palabra": "ESTACIÓN",
-      "dato": "En la Estación Espacial las cosas flotan.",
+      "dato": "En la Estación Espacial las cosas flotan. ¡Los astronautas también flotan!",
       "imagen": "assets/vista-estacion.svg"
     }
   },
