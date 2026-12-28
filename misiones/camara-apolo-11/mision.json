@@ -1,7 +1,7 @@
 {
   "formato": 1,
   "id": "camara-apolo-11",
-  "estado": "borrador",
+  "estado": "publicada",
   "titulo": "La cámara del Apolo 11",
   "tipo": "rescate",
   "destino": "El Mar de la Tranquilidad, en la Luna",
@@ -10,7 +10,7 @@
   "inicio": {
     "vista": "assets/vista-camara.svg",
     "objetivo": "[nombre], tengo una misión especial. Hace muchos años, los astronautas del Apolo 11 hicieron un viaje muy largo. Allá dejaron una cámara de fotos. ¡Vamos a encontrarla!",
-    "nave": "¡Esta es nuestra nave! Se llama Orion. Un cohete muy grande nos va a llevar al espacio."
+    "nave": "¡Esta es nuestra nave! Se llama Orion. Va arriba de un cohete muy grande. El cohete se llama SLS. Nos va a llevar al espacio."
   },
   "pistas": {
     "pasos": [

@@ -98,6 +98,7 @@ El **Id** identifica el hecho. Lo usan los `hechos.json` de las misiones, así q
 | apolo-11-aguila | Luna — Apolo | Dato categórico | Los astronautas del Apolo 11 bajaron en la nave Águila y una parte de esa nave quedó en la Luna. | [NASA](https://science.nasa.gov/resource/apollo-11-landing-site/) |
 | apolo-11-camara | Luna — Apolo | Dato categórico | Los astronautas del Apolo 11 dejaron una cámara de fotos en la Luna. | [NASA](https://www.nasa.gov/history/astronaut-still-photography-during-apollo/) |
 | orion-luna | Orion | Dato categórico | Cuatro astronautas viajaron en la nave Orion alrededor de la Luna. | [NASA](https://www.nasa.gov/humans-in-space/orion-spacecraft/) |
+| orion-sls | Orion | Dato categórico | Un cohete SLS lleva la nave Orion al espacio. | [NASA](https://www.nasa.gov/humans-in-space/space-launch-system/) |
 | curiosity-robot | Marte — Curiosity | Dato categórico | Curiosity es un robot con ruedas que explora Marte. | [NASA](https://science.nasa.gov/mission/msl-curiosity/) |
 | marte-rocoso | Marte | Dato categórico | Marte es un planeta de roca. | [NASA](https://science.nasa.gov/mars/facts/) |
 | marte-hierro | Marte | Dato categórico | Marte se ve rojo porque su suelo tiene hierro oxidado. | [NASA](https://science.nasa.gov/mars/facts/) |

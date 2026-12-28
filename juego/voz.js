@@ -78,6 +78,19 @@ export function ponerNombre(texto, nombre) {
   return texto.replaceAll("[nombre]", () => nombre || SIN_NOMBRE);
 }
 
+// Una sigla sin vocales, como SLS, se dice letra por letra. En la pantalla
+// se sigue viendo la sigla.
+const LETRAS = {
+  B: "be", C: "ce", D: "de", F: "efe", G: "ge", H: "hache", J: "jota", K: "ka", L: "ele", M: "eme", N: "ene",
+  P: "pe", Q: "cu", R: "erre", S: "ese", T: "te", V: "ve", W: "doble ve", X: "equis", Y: "i griega", Z: "zeta",
+};
+export function deletrearSiglas(texto) {
+  // Se miran palabras enteras, con sus tildes: "CR" de "CRÉDITO" no es una sigla.
+  return texto.replace(/\p{L}+/gu, (palabra) => (
+    /^[B-DF-HJ-NP-TV-Z]{2,}$/.test(palabra) ? [...palabra].map((letra) => LETRAS[letra]).join(", ") : palabra
+  ));
+}
+
 export function callar() {
   turno += 1;
   clearTimeout(reloj);
@@ -108,7 +121,7 @@ export function decir(partes, nombre) {
     // Frase por frase: algunos navegadores cortan los textos largos.
     const textos = ponerNombre(parte.texto, nombreDicho).match(/[^.!?]+[.!?]*/g) || [];
     return textos.map((texto, i) => ({
-      texto: texto.trim(),
+      texto: deletrearSiglas(texto.trim()),
       voz,
       tono: TONOS[parte.personaje],
       alEmpezar: i === 0 ? parte.alEmpezar : null,
