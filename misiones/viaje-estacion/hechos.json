@@ -1,87 +1,87 @@
 [
   {
     "texto": "La Estación Espacial da vueltas alrededor de la Tierra.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-gira-tierra"
   },
   {
     "texto": "En la Estación Espacial viven y trabajan astronautas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-astronautas"
   },
   {
     "texto": "En la nave Crew Dragon viajan personas a la Estación Espacial.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "crew-dragon-personas"
   },
   {
     "texto": "Un cohete sube la Crew Dragon al espacio.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "crew-dragon-cohete"
   },
   {
     "texto": "La Tierra, vista desde el espacio, es azul y tiene nubes blancas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "tierra-aspecto"
   },
   {
     "texto": "Marte es rojo.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "marte-rojo"
   },
   {
     "texto": "Júpiter tiene rayas naranjas y blancas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "jupiter-rayas"
   },
   {
     "texto": "La Estación Espacial tiene paneles solares afuera, que reciben la luz del Sol y dan energía.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-paneles"
   },
   {
     "texto": "Con la energía de los paneles se prenden las lámparas de la Estación Espacial.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-lamparas"
   },
   {
     "texto": "Los astronautas duermen adentro de la Estación Espacial.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-dormir"
   },
   {
     "texto": "La Estación Espacial tiene ventanas para mirar afuera.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-ventanas"
   },
   {
     "texto": "En la Estación Espacial se estudia cómo crecen las plantas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-plantas"
   },
   {
     "texto": "De las semillas crecen plantas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "semillas-plantas"
   },
   {
     "texto": "Algunos científicos viajan a la Estación Espacial.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-cientificos"
   },
   {
     "texto": "En la Estación Espacial las cosas y los astronautas flotan.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-flotar"
   },
   {
     "texto": "En la Estación Espacial se estudia el fuego.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-fuego"
   },
   {
     "texto": "En la Estación Espacial se estudia el cuerpo de los astronautas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-cuerpo"
   }
 ]

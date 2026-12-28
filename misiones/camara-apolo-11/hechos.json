@@ -6,18 +6,18 @@
   },
   {
     "texto": "Desde la Tierra, algunas noches se ve la Luna entera y otras noches se ve solo una parte.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "luna-fases"
   },
   {
     "texto": "La Estación Espacial da vueltas alrededor de la Tierra y la construyeron las personas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "iss-construida"
   },
   {
     "texto": "Fobos es una luna de Marte.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "marte-lunas"
   },
   {
     "texto": "El Apolo 11 bajó en el Mar de la Tranquilidad, una zona oscura y bastante plana de la Luna.",
@@ -26,23 +26,23 @@
   },
   {
     "texto": "Los mares de la Luna no tienen agua líquida.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "luna-mares-sin-agua"
   },
   {
     "texto": "Tycho es un cráter de la Luna.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "luna-tycho"
   },
   {
     "texto": "Los cráteres se forman cuando una roca del espacio choca contra el suelo.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "crateres-formacion"
   },
   {
     "texto": "Los Apeninos son montañas de la Luna y el Apolo 15 bajó cerca de ahí.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "luna-apeninos"
   },
   {
     "texto": "Neil Armstrong fue la primera persona que caminó en la Luna.",
@@ -51,28 +51,28 @@
   },
   {
     "texto": "Las marcas de las botas de los astronautas del Apolo 11 quedaron en la Luna.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "apolo-11-huellas"
   },
   {
     "texto": "Los astronautas del Apolo 15 manejaron un auto en la Luna, después del viaje del Apolo 11.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "apolo-15-auto"
   },
   {
     "texto": "Los astronautas del Apolo 11 bajaron en la nave Águila y una parte de esa nave quedó en la Luna.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "apolo-11-aguila"
   },
   {
     "texto": "Los astronautas del Apolo 11 dejaron una cámara de fotos en la Luna.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "apolo-11-camara"
   },
   {
     "texto": "Cuatro astronautas viajaron en la nave Orion alrededor de la Luna.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "orion-luna"
   },
   {
     "texto": "Neil Armstrong dijo que era un pequeño paso para un hombre y un gran salto para la humanidad.",

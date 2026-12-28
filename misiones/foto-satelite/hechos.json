@@ -1,93 +1,93 @@
 [
   {
     "texto": "Un satélite es una máquina que da vueltas alrededor de la Tierra.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "satelite-orbita"
   },
   {
     "texto": "Un cohete sirve para enviar cosas al espacio.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "cohete-uso"
   },
   {
     "texto": "La punta de Sudamérica está en la parte de abajo de la Tierra (hemisferio sur).",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "sudamerica-sur"
   },
   {
     "texto": "El sur de Argentina está cerca de la Antártida, donde hay mucho hielo y pingüinos.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "argentina-antartida"
   },
   {
     "texto": "Europa está en la parte de arriba de la Tierra (hemisferio norte).",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "europa-continente-norte"
   },
   {
     "texto": "Casi toda Asia está en la parte de arriba de la Tierra (hemisferio norte).",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "asia-norte"
   },
   {
     "texto": "Argentina está en Sudamérica.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "argentina-sudamerica"
   },
   {
     "texto": "La bandera de Argentina es celeste y blanca, con un sol en el medio.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "bandera-argentina"
   },
   {
     "texto": "La bandera de Brasil es verde y amarilla, con un círculo azul.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "bandera-brasil"
   },
   {
     "texto": "La bandera de Colombia es amarilla, azul y roja.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "bandera-colombia"
   },
   {
     "texto": "Un cohete Falcon 9 llevó al espacio el satélite argentino SAOCOM 1B.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "saocom-falcon-9"
   },
   {
     "texto": "Los satélites SAOCOM son argentinos.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "saocom-argentinos"
   },
   {
     "texto": "Los satélites SAOCOM miden el agua que hay en el suelo.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "saocom-agua-suelo"
   },
   {
     "texto": "Los datos de los SAOCOM ayudan a las personas que cultivan alimentos.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "saocom-agricultura"
   },
   {
     "texto": "Algunos satélites sacan fotos de la Tierra.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "satelites-fotos"
   },
   {
     "texto": "En Europa no viven pingüinos en la naturaleza.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "pinguinos-europa"
   },
   {
     "texto": "Los osos panda viven en Asia.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "osos-panda-asia"
   },
   {
     "texto": "El círculo azul de la bandera de Brasil representa el cielo, con sus estrellas.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "bandera-brasil-cielo"
   },
   {
     "texto": "En la bandera de Colombia, el amarillo representa la riqueza del suelo, el azul el mar y el rojo el amor y la fuerza.",
