@@ -11,7 +11,7 @@ import json
 import shutil
 from pathlib import Path
 
-from validador.paquete import EXTENSIONES, validar_paquete
+from validador.paquete import EXTENSIONES, ID_VALIDO, validar_paquete
 
 EXTENSIONES_MOTOR = (".html", ".css", ".js")
 
@@ -31,12 +31,17 @@ class SitioInvalido(Exception):
     """El sitio no se puede armar. El mensaje dice por qué."""
 
 
+def _rechazar_enlace(ruta: Path) -> None:
+    # Un enlace simbólico podría traer un archivo de afuera.
+    if ruta.is_symlink():
+        raise SitioInvalido(f"{ruta} es un enlace simbólico")
+
+
 def _copiar(origen: Path, destino: Path, extensiones) -> None:
+    _rechazar_enlace(origen)
     for archivo in sorted(origen.rglob("*")):
         relativa = archivo.relative_to(origen)
-        # Un enlace simbólico podría traer un archivo de afuera.
-        if archivo.is_symlink():
-            raise SitioInvalido(f"{archivo} es un enlace simbólico")
+        _rechazar_enlace(archivo)
         if not archivo.is_file() or any(p.startswith(".") for p in relativa.parts):
             continue
         if archivo.suffix not in extensiones:
@@ -59,7 +64,11 @@ def armar_sitio(raiz: Path, salida: Path, ids_catalogo, con_borradores: bool = F
     for entrada in indice["misiones"]:
         id_mision = entrada["id"]
         if id_mision is not None:
+            # El id arma rutas: con "../" se podría leer y escribir afuera.
+            if not isinstance(id_mision, str) or not ID_VALIDO.fullmatch(id_mision):
+                raise SitioInvalido(f"el índice tiene un id inválido: {id_mision!r}")
             carpeta = raiz / "misiones" / id_mision
+            _rechazar_enlace(carpeta)
             errores = validar_paquete(carpeta, ids_catalogo)
             if errores:
                 raise SitioInvalido(f"{id_mision}: {'; '.join(errores)}")

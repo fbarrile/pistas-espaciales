@@ -13,6 +13,7 @@ from validador.paquete import advertencias_paquete, validar_paquete
 RAIZ = Path(__file__).resolve().parent.parent
 MISION_1 = RAIZ / "misiones" / "foto-satelite"
 IDS = {"marte-lunas"}
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">{}</svg>'
 
 
 def _paso():
@@ -56,7 +57,7 @@ def armar(tmp_path):
         ruta = tmp_path / carpeta
         (ruta / "assets").mkdir(parents=True)
         for nombre in ("vista.svg", "foto.png", "figurita.webp"):
-            (ruta / "assets" / nombre).write_text("x")
+            (ruta / "assets" / nombre).write_text(SVG.format("") if nombre.endswith(".svg") else "x")
         (ruta / "mision.json").write_text(json.dumps(mision or _mision()), encoding="utf-8")
         (ruta / "hechos.json").write_text(
             json.dumps([_hecho()] if hechos is None else hechos), encoding="utf-8"
@@ -178,6 +179,73 @@ def test_enlace_simbolico_que_sale_del_paquete(armar, tmp_path):
     (ruta / "assets" / "foto.png").symlink_to(afuera)
     errores = _errores(ruta)
     assert len(errores) == 1 and "afuera del paquete" in errores[0]
+
+
+@pytest.mark.parametrize("nombre", ["mision.json", "hechos.json"])
+def test_los_json_no_pueden_ser_enlaces_simbolicos(armar, tmp_path, nombre):
+    ruta = armar()
+    afuera = tmp_path / nombre
+    (ruta / nombre).rename(afuera)
+    (ruta / nombre).symlink_to(afuera)
+    assert _errores(ruta) == [f"{nombre} es un enlace simbólico"]
+
+
+@pytest.mark.parametrize(
+    "contenido",
+    [
+        SVG.format('<defs><linearGradient id="a"/></defs><rect fill="url(#a)"/><use href="#a"/>'),
+        SVG.format('<image xlink:href="data:image/jpeg;base64,AAAA"/>'),
+        '<?xml version="1.0" encoding="UTF-8"?>' + SVG.format("<!-- nota --><path/>"),
+    ],
+)
+def test_svg_permitido(armar, contenido):
+    ruta = armar()
+    (ruta / "assets" / "vista.svg").write_text(contenido, encoding="utf-8")
+    assert _errores(ruta) == []
+
+
+@pytest.mark.parametrize(
+    "contenido, esperado",
+    [
+        (SVG.format("<script>alert(1)</script>"), "<script>"),
+        (SVG.format("<foreignObject/>"), "<foreignObject>"),
+        (SVG.format('<a href="#x"/>'), "<a>"),
+        (SVG.format('<set attributeName="href"/>'), "<set>"),
+        (SVG.format('<x:script xmlns:x="http://www.w3.org/1999/xhtml"/>'), "<script>"),
+        (SVG.format('<image xmlns="http://www.w3.org/1999/xhtml"/>'), "<image>"),
+        (SVG.format('<rect onclick="alert(1)"/>'), "'onclick'"),
+        (SVG.format('<image href="https://ejemplo.com/a.png"/>'), "enlace"),
+        (SVG.format('<image xlink:href="javascript:alert(1)"/>'), "enlace"),
+        (SVG.format('<image href="data:image/svg+xml;base64,AAAA"/>'), "enlace"),
+        (SVG.format('<rect style="fill:url(https://ejemplo.com/a)"/>'), "'style'"),
+        ('<!DOCTYPE svg [<!ENTITY a "b">]>' + SVG.format(""), "declaración"),
+        ('<?xml-stylesheet href="a.css"?>' + SVG.format(""), "declaración"),
+        ('<?xml version="1.0" encoding="UTF-7"?>' + SVG.format(""), "UTF-8"),
+        ("esto no es XML", "SVG válido"),
+        ('<html xmlns="http://www.w3.org/1999/xhtml"/>', "<html>"),
+    ],
+)
+def test_svg_con_contenido_no_permitido(armar, contenido, esperado):
+    ruta = armar()
+    (ruta / "assets" / "vista.svg").write_text(contenido, encoding="utf-8")
+    errores = _errores(ruta)
+    assert len(errores) == 1
+    assert errores[0].startswith("assets/vista.svg: ") and esperado in errores[0]
+
+
+def test_svg_que_no_es_utf8(armar):
+    ruta = armar()
+    (ruta / "assets" / "vista.svg").write_bytes(SVG.format("").encode("utf-16"))
+    errores = _errores(ruta)
+    assert len(errores) == 1 and "UTF-8" in errores[0]
+
+
+def test_tambien_se_revisa_un_svg_que_la_mision_no_usa(armar):
+    # assets/ se publica entera, no solo lo que nombra mision.json.
+    ruta = armar()
+    (ruta / "assets" / "suelto.svg").write_text(SVG.format("<script/>"))
+    errores = _errores(ruta)
+    assert len(errores) == 1 and "assets/suelto.svg" in errores[0]
 
 
 def test_vista_de_un_paso_tambien_se_revisa(armar):

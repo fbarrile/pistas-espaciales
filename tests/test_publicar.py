@@ -92,6 +92,47 @@ def test_un_enlace_simbolico_frena_todo(repo):
         _armar(repo)
 
 
+def _cambiar_id_en_el_indice(raiz, id_mision):
+    ruta = raiz / "misiones" / "indice.json"
+    indice = json.loads(ruta.read_text(encoding="utf-8"))
+    indice["misiones"][0]["id"] = id_mision
+    ruta.write_text(json.dumps(indice), encoding="utf-8")
+
+
+@pytest.mark.parametrize("id_mision", [f"../../afuera/{MISION}", f"../misiones/{MISION}", f"./{MISION}", "", 7])
+def test_un_id_que_no_es_un_nombre_simple_frena_todo(repo, id_mision):
+    shutil.copytree(repo / "misiones" / MISION, repo.parent / "afuera" / MISION)
+    _cambiar_id_en_el_indice(repo, id_mision)
+    antes = _archivos(repo.parent)
+    with pytest.raises(SitioInvalido, match="id inválido"):
+        _armar(repo, con_borradores=True)
+    assert _archivos(repo.parent) == antes
+
+
+def test_un_id_con_ruta_absoluta_frena_todo(repo):
+    _cambiar_id_en_el_indice(repo, str(repo / "misiones" / MISION))
+    with pytest.raises(SitioInvalido, match="id inválido"):
+        _armar(repo, con_borradores=True)
+
+
+@pytest.mark.parametrize("ruta", [f"misiones/{MISION}", f"misiones/{MISION}/mision.json", "juego"])
+def test_una_ruta_publicada_que_es_enlace_simbolico_frena_todo(repo, ruta):
+    afuera = repo.parent / "afuera" / Path(ruta).name
+    afuera.parent.mkdir()
+    (repo / ruta).rename(afuera)
+    (repo / ruta).symlink_to(afuera)
+    with pytest.raises(SitioInvalido, match="enlace"):
+        _armar(repo, con_borradores=True)
+
+
+def test_un_svg_con_codigo_frena_todo(repo):
+    svg = repo / "misiones" / MISION / "assets" / "bandera-brasil.svg"
+    svg.write_text('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')
+    with pytest.raises(SitioInvalido, match="script"):
+        _armar(repo, con_borradores=True)
+    assert not (repo.parent / "sitio").exists()
+
+
 def test_una_mision_despues_de_una_no_lista_frena_todo(repo):
     ruta = repo / "misiones" / "indice.json"
     indice = json.loads(ruta.read_text(encoding="utf-8"))

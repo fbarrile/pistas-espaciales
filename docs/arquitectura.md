@@ -73,7 +73,7 @@ flowchart LR
             notas["NOTAS.md"]
         end
 
-        validador["validador/<br/>guion.py · paquete.py<br/>python -m validador"]
+        validador["validador/<br/>guion.py · paquete.py · svg.py<br/>python -m validador"]
         ci{{"GitHub Actions<br/>pytest + validador en cada PR"}}
         main[("main<br/>merge a 'publicada' = publicación")]
     end
