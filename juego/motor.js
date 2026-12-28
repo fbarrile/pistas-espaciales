@@ -166,7 +166,8 @@ function pantallaAdulto() {
 
   const datos = crear("div", { clase: "datos" },
     crear("h1", { texto: "Pistas Espaciales" }),
-    crear("p", { clase: "subtitulo", texto: "Esta pantalla es para el adulto." }),
+    crear("div", { clase: "para-quien" }, dibujo("acompanar"),
+      crear("p", { clase: "subtitulo", texto: "Esta pantalla es para quien acompaña a jugar." })),
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
     crear("label", { clase: "quien-juega", htmlFor: "nombre" },
       crear("span", { texto: "¿Quién juega?" }), nombre,
@@ -213,7 +214,7 @@ function controlBorrar() {
 
 // Se muestra siempre: cada vez puede jugar otra persona.
 const PRESENTACION = [
-  ["lumi", "¡Hola, [nombre]! Soy Lumi. Soy una estrellita. Yo te cuento qué misión vamos a hacer."],
+  ["lumi", "¡Hola, [nombre]! Soy Lumi. Soy una estrellita. Vamos a hacer misiones. Una misión es un viaje para ayudar."],
   ["bip", "¡Hola! Soy Bip. Soy un robot. Yo te doy las pistas y viajo con vos por el espacio."],
 ];
 
@@ -244,8 +245,9 @@ const POR_TRAMO = 5;
 const SOSTENER = 1200; // lo mismo que dura .sostenido en estilo.css
 
 function pantallaMisiones() {
-  const pregunta = "¿Qué misión hacemos, [nombre]?";
-  const globo = armarGlobo("lumi", pregunta);
+  const orden = "Tocá un dibujo para empezar.";
+  const invitacion = `¡Vamos a viajar al espacio, [nombre]! ${orden}`;
+  const globo = armarGlobo("lumi", invitacion);
 
   const armarMision = (m, i) => {
     const estado = estadoDe(i);
@@ -295,7 +297,7 @@ function pantallaMisiones() {
         flecha("adelante", "Misiones siguientes", n + 1));
     }
     const jugables = botones.filter((b) => b.matches(".disponible, .completada"));
-    if (jugables.length) guiar(() => jugables, "Tocá una misión.");
+    if (jugables.length) guiar(() => jugables, orden, { yaDicha: true });
     else sacarGuia();
   };
 
@@ -303,15 +305,15 @@ function pantallaMisiones() {
     globo.nodo,
     camino,
     crear("div", { clase: "pie" },
-      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); narrar("lumi", pregunta); }),
+      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", invitacion); narrar("lumi", invitacion); }),
       navegacion,
-      botonSostenido("Adulto: mantener apretado", pantallaAdulto)));
+      botonSostenido("Para quien acompaña: mantener apretado", pantallaAdulto)));
   terminoDeHablar = null;
   // Se abre donde está la próxima misión o, si no queda ninguna, la última.
   const proxima = misiones.findIndex((_, i) => estadoDe(i) === "disponible");
   const ultima = misiones.filter((m) => m.paquete).length - 1; // se publican en orden
   verTramo(Math.floor((proxima === -1 ? ultima : proxima) / POR_TRAMO));
-  narrar("lumi", pregunta);
+  narrar("lumi", invitacion);
 }
 
 // La línea que une las misiones. Los puntos coinciden con el centro de cada
@@ -333,7 +335,7 @@ function dibujarCamino(cantidad, vieneDeAntes, sigue) {
 // Con teclado o lector de pantalla alcanza con activarlo.
 function botonSostenido(texto, funcion) {
   let reloj;
-  const b = boton("discreto sostenido", null, texto, (e) => { if (e.detail === 0) funcion(); });
+  const b = boton("discreto sostenido", "acompanar", texto, (e) => { if (e.detail === 0) funcion(); });
   const soltar = () => { clearTimeout(reloj); b.classList.remove("apretado"); };
   b.onpointerdown = () => {
     soltar();
@@ -602,7 +604,7 @@ async function arrancar() {
     if (!suelta && !misiones.some((m) => m.paquete)) {
       mostrar("adulto",
         crear("h1", { texto: "Pistas Espaciales" }),
-        crear("p", { clase: "subtitulo", texto: "Este mensaje es para el adulto." }),
+        crear("p", { clase: "subtitulo", texto: "Este mensaje es para quien acompaña a jugar." }),
         crear("p", { clase: "aviso", texto: "Todavía no hay misiones listas para jugar. Las estamos preparando." }));
       return;
     }
@@ -611,7 +613,7 @@ async function arrancar() {
     console.error(error);
     mostrar("adulto",
       crear("h1", { texto: "Pistas Espaciales" }),
-      crear("p", { clase: "aviso", texto: "El juego no se pudo abrir. Este mensaje es para el adulto." }),
+      crear("p", { clase: "aviso", texto: "El juego no se pudo abrir. Este mensaje es para quien acompaña a jugar." }),
       crear("p", { clase: "detalle", texto: error.message }));
   }
 }

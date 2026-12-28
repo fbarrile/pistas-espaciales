@@ -24,9 +24,9 @@ El o la astronauta lleva a Ana y Tomás, dos científicos, a la Estación Espaci
 
 ## Fuentes encontradas
 
-Están para la revisión de Facundo. Los hechos siguen pendientes hasta que entren al catálogo.
+Facundo aprobó los hechos y ya están en el catálogo.
 
-- La Crew Dragon lleva astronautas a la Estación y sube arriba de un Falcon 9: [NASA, Commercial Crew](https://www.nasa.gov/humans-in-space/commercial-space/commercial-crew-program/).
+- La Crew Dragon lleva astronautas a la Estación y sube arriba de un Falcon 9: [NASA, Commercial Crew](https://www.nasa.gov/humans-in-space/commercial-space/commercial-crew-program/commercial-crew-program-overview/).
 - La Estación tiene paneles solares que dan energía: [NASA, Estación Espacial](https://www.nasa.gov/reference/international-space-station/).
 - Está ocupada en forma continua desde noviembre de 2000: [NASA, datos de la Estación](https://www.nasa.gov/international-space-station/space-station-facts-and-figures/).
 - Ahí se estudia cómo crecen las plantas: [NASA, Veggie](https://science.nasa.gov/mission/veggie/) y [plantas en el espacio](https://www.nasa.gov/exploration-research-and-technology/growing-plants-in-space/).

@@ -46,5 +46,7 @@ export const DIBUJOS = {
   repetir: svg('<path d="M12 38 H30 L52 18 V82 L30 62 H12 Z" fill="#22304f"/><path d="M66 36 Q76 50 66 64 M78 24 Q96 50 78 76" stroke-width="7"/>'),
   candado: svg('<path d="M32 46 V32 A18 18 0 0 1 68 32 V46" stroke-width="7"/><rect x="20" y="46" width="60" height="42" rx="7" fill="#d5d9e0"/>'),
   tilde: svg('<path d="M16 54 L40 78 L84 26" stroke="#1d7a3e" stroke-width="13"/>'),
+  // Señala lo que es para quien acompaña a jugar.
+  acompanar: svg('<circle cx="34" cy="20" r="13" fill="#ffe59a"/><path d="M16 90 V56 Q16 40 34 40 Q52 40 52 56 V90 Z" fill="#cfe2f5"/><circle cx="76" cy="48" r="10" fill="#ffe59a"/><path d="M63 90 V76 Q63 64 76 64 Q89 64 89 76 V90 Z" fill="#bfe5c6"/><path d="M52 66 L63 76"/>'),
   misiones: svg('<rect x="12" y="12" width="32" height="32" rx="5" fill="#ffffff"/><rect x="56" y="12" width="32" height="32" rx="5" fill="#ffffff"/><rect x="12" y="56" width="32" height="32" rx="5" fill="#ffffff"/><rect x="56" y="56" width="32" height="32" rx="5" fill="#ffffff"/>'),
 };

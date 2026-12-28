@@ -61,6 +61,9 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 }
 .adulto h1 { font-size: 40px; line-height: 1.1; }
 .subtitulo { font-weight: 500; }
+.para-quien { display: flex; align-items: center; gap: 14px; }
+.para-quien .dibujo, .sostenido .dibujo { flex: none; padding: 6px; background: var(--papel); border-radius: 50%; }
+.para-quien .dibujo { width: 56px; height: 56px; }
 .aviso { max-width: 640px; padding: 10px 18px; background: var(--amarillo); border-radius: 12px; font-size: 16px; }
 .detalle { font-size: 16px; font-weight: 500; }
 
@@ -166,6 +169,13 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 .misiones .sostenido {
   -webkit-touch-callout: none; touch-action: none; color: #ffffff; border-color: #ffffff; font-size: 16px;
   background: linear-gradient(#ffffff55, #ffffff55) no-repeat left / 0 100%;
+}
+/* En un celular apaisado, el pie entra sin tapar REPETIR. */
+@media (max-height: 500px) {
+  .misiones .pie { gap: 8px; }
+  .misiones .pie .amarillo { flex: none; }
+  .misiones .tramos { gap: 8px; }
+  .misiones .sostenido { padding: 6px 12px; font-size: 14px; }
 }
 .sostenido.apretado { background-size: 100% 100%; transition: background-size 1.2s linear; }
 

@@ -73,6 +73,7 @@ El **Id** identifica el hecho. Lo usan los `hechos.json` de las misiones, así q
 | iss-astronautas | ISS | Dato categórico | En la Estación Espacial viven y trabajan astronautas. | [NASA](https://www.nasa.gov/international-space-station/space-station-overview/) |
 | crew-dragon-personas | Crew Dragon | Dato categórico | En la nave Crew Dragon viajan personas a la Estación Espacial. | [NASA](https://www.nasa.gov/humans-in-space/commercial-space/commercial-crew-program/) |
 | crew-dragon-cohete | Crew Dragon | Dato categórico | Un cohete sube la Crew Dragon al espacio. | [NASA](https://www.nasa.gov/humans-in-space/commercial-space/commercial-crew-program/) |
+| crew-dragon-falcon-9 | Crew Dragon | Dato categórico | Un cohete Falcon 9 lleva la Crew Dragon al espacio. | [NASA](https://www.nasa.gov/humans-in-space/commercial-space/commercial-crew-program/commercial-crew-program-overview/) |
 | tierra-aspecto | Tierra | Dato categórico | La Tierra, vista desde el espacio, es azul y tiene nubes blancas. | [NASA](https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/) |
 | marte-rojo | Marte | Dato categórico | Marte es rojo. | [NASA](https://science.nasa.gov/mars/facts/) |
 | jupiter-rayas | Júpiter | Dato categórico | Júpiter tiene rayas naranjas y blancas. | [NASA](https://science.nasa.gov/jupiter/jupiter-facts/) |
