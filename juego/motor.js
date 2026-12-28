@@ -3,13 +3,16 @@
 // Recorrido: adulto → presentación → elegir misión → Inicio → Pistas → Llegada → cierre.
 // Nada avanza solo: cada cambio de pantalla lo pide un toque.
 
+import { AUDIOS_DEL_MOTOR } from "./audios.js";
 import { borrarAvance, completadas, completar, guardarAjustes, leerAjustes } from "./avance.js";
 import { armarDespegue, SEGUNDOS_DESPEGUE } from "./despegue.js";
 import { prepararSonido } from "./sonido.js";
 import { DIBUJOS } from "./dibujos.js";
 import { cargarIndice, cargarPaquete, TIPOS } from "./paquete.js";
 import { armarRuta } from "./ruta.js";
-import { alCambiarVoces, alHablar, callar, decir, elegirVoz, ponerNombre, vocesDisponibles, vozElegida } from "./voz.js";
+import {
+  alCambiarVoces, alHablar, callar, decir, elegirVoz, ponerNombre, sePuedeDecir, sumarAudios, vocesDisponibles, vozElegida,
+} from "./voz.js";
 
 const INDICE = "../misiones/indice.json";
 
@@ -45,10 +48,16 @@ function mostrar(clase, ...hijos) {
   raiz.scrollTop = 0;
 }
 
-const conNombre = (texto) => ponerNombre(texto, ajustes.nombre);
+// El globo muestra lo mismo que dice la voz: "astronauta". El nombre de
+// quien juega se ve aparte, al lado de REPETIR.
+const armarRepetir = (funcion) =>
+  crear("div", { clase: "repetir" },
+    boton("amarillo", "repetir", "Repetir", funcion),
+    ajustes.nombre && crear("span", { clase: "juega", texto: `Juega: ${ajustes.nombre}` }));
+
 // Dice las partes con la voz de ese personaje.
 const hablar = (personaje, ...partes) =>
-  decir(partes.map((p) => ({ personaje, ...(typeof p === "string" ? { texto: p } : p) })), ajustes.nombre);
+  decir(partes.map((p) => ({ personaje, ...(typeof p === "string" ? { texto: p } : p) })));
 
 // ---------- Guía: qué hay que tocar para avanzar ----------
 
@@ -95,9 +104,10 @@ function narrar(personaje, ...partes) {
   clearTimeout(relojLectura);
   terminoDeHablar = null;
   const terminar = () => { terminoDeHablar = personaje; invitar(); };
-  if (!vozElegida("bip")) {
+  const textos = partes.map((p) => p.texto ?? p);
+  if (!sePuedeDecir(personaje, textos)) {
     // Sin voz, un adulto lee: se espera lo que tarda en leerlo.
-    const largo = partes.map((p) => p.texto ?? p).join(" ").length;
+    const largo = textos.join(" ").length;
     relojLectura = setTimeout(terminar, 1500 + largo * 60);
     return;
   }
@@ -126,10 +136,7 @@ function pantallaAdulto() {
     lumi: { personaje: "lumi", texto: "Hola, [nombre]. Soy Lumi." },
     bip: { personaje: "bip", texto: "Hola, [nombre]. Soy Bip." },
   };
-  const probarVoces = (...personajes) => {
-    ajustes.nombre = nombre.value.trim();
-    decir(personajes.map((p) => SALUDOS[p]), ajustes.nombre);
-  };
+  const probarVoces = (...personajes) => decir(personajes.map((p) => SALUDOS[p]));
   const listas = Object.keys(SALUDOS).map((personaje) => {
     const lista = crear("select", {
       id: `voz-${personaje}`,
@@ -145,10 +152,8 @@ function pantallaAdulto() {
       crear("option", { value: v.voiceURI, selected: v === elegidas[i], texto: nombreDeVoz(v) }))));
     const hay = elegidas.every(Boolean);
     campoVoces.hidden = !hay;
-    avisoVoz.hidden = hay && elegidas.every((v) => v.localService);
-    avisoVoz.textContent = hay
-      ? "Hay una voz elegida que usa internet. Esa voz va a decir “astronauta” en lugar del nombre."
-      : "Este dispositivo no tiene una voz en español. Vas a tener que leer los textos en voz alta.";
+    avisoVoz.hidden = hay;
+    avisoVoz.textContent = "Este dispositivo no tiene una voz en español. Vas a tener que leer los textos en voz alta.";
   };
   avisoVoz.hidden = true;
   setTimeout(revisarVoz, 800); // las voces tardan un momento en cargar
@@ -171,7 +176,7 @@ function pantallaAdulto() {
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
     crear("label", { clase: "quien-juega", htmlFor: "nombre" },
       crear("span", { texto: "¿Quién juega?" }), nombre,
-      crear("span", { clase: "detalle", texto: "Si lo dejás vacío, le decimos “astronauta”." })),
+      crear("span", { clase: "detalle", texto: "El nombre se ve en la pantalla. Lumi y Bip dicen “astronauta”." })),
     boton("verde", "seguir", "Empezar", empezar),
     avisoVoz,
     // Se tocan pocas veces: quedan guardados y arrancan cerrados.
@@ -226,7 +231,7 @@ function presentar(n) {
   mostrar("presentacion",
     armarGlobo(personaje, texto).nodo,
     crear("div", { clase: "pie" },
-      boton("amarillo", "repetir", "Repetir", () => narrar(personaje, texto)), lugarSeguir));
+      armarRepetir(() => narrar(personaje, texto)), lugarSeguir));
   terminoDeHablar = null;
   guiar(() => [lugarSeguir], BOTON_VERDE);
   narrar(personaje, texto);
@@ -305,7 +310,7 @@ function pantallaMisiones() {
     globo.nodo,
     camino,
     crear("div", { clase: "pie" },
-      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", invitacion); narrar("lumi", invitacion); }),
+      armarRepetir(() => { globo.cambiar("lumi", invitacion); narrar("lumi", invitacion); }),
       navegacion,
       botonSostenido("Para quien acompaña: mantener apretado", pantallaAdulto)));
   terminoDeHablar = null;
@@ -352,7 +357,7 @@ function botonSostenido(texto, funcion) {
 function armarGlobo(personaje, texto) {
   const quien = dibujo(personaje, "personaje");
   const nombre = crear("span", { clase: "nombre-personaje", texto: personaje });
-  const parrafo = crear("p", { texto: conNombre(texto) });
+  const parrafo = crear("p", { texto: ponerNombre(texto) });
   return {
     nodo: crear("div", { clase: "globo" },
       crear("div", { clase: "quien" }, quien, nombre),
@@ -360,7 +365,7 @@ function armarGlobo(personaje, texto) {
     cambiar(nuevo, nuevoTexto) {
       if (nombre.textContent !== nuevo) quien.innerHTML = DIBUJOS[nuevo];
       nombre.textContent = nuevo;
-      parrafo.textContent = conNombre(nuevoTexto);
+      parrafo.textContent = ponerNombre(nuevoTexto);
     },
   };
 }
@@ -382,7 +387,7 @@ function armarEscena({ mision, asset }) {
   mostrar("escena", ruta.nodo,
     crear("div", { clase: "centro" }, vista, panel),
     opciones,
-    crear("div", { clase: "pie" }, boton("amarillo", "repetir", "Repetir", () => repetir()), lugarSeguir));
+    crear("div", { clase: "pie" }, armarRepetir(() => repetir()), lugarSeguir));
 
   let vistaActual = null;
   escena = {
@@ -601,6 +606,8 @@ async function arrancar() {
     const direccion = new URLSearchParams(location.search).get("paquete");
     if (direccion) suelta = await cargarPaquete(direccion);
     else misiones = await cargarIndice(INDICE);
+    sumarAudios(AUDIOS_DEL_MOTOR.map((a) => ({ ...a, direccion: new URL(a.archivo, import.meta.url).href })));
+    for (const paquete of suelta ? [suelta] : misiones.map((m) => m.paquete)) if (paquete) sumarAudios(paquete.audios);
     if (!suelta && !misiones.some((m) => m.paquete)) {
       mostrar("adulto",
         crear("h1", { texto: "Pistas Espaciales" }),

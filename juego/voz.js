@@ -1,9 +1,11 @@
-// Voz del juego: la síntesis de voz del navegador, en español.
+// Voz del juego: los audios de cada frase y, si falta uno, la síntesis de
+// voz del navegador, en español.
 //
-// Privacidad: algunas voces (localService = false) mandan el texto a
-// internet. Con una de esas voces nunca se dice el nombre del chico.
+// La voz nunca dice el nombre de quien juega: dice "astronauta". Un audio no
+// puede decir cualquier nombre, y algunas voces del navegador mandan el texto
+// a internet. El nombre solo se ve en la pantalla.
 
-export const SIN_NOMBRE = "astronauta";
+const SIN_NOMBRE = "astronauta";
 
 const sintesis = window.speechSynthesis;
 const ORDEN_IDIOMAS = ["es-ar", "es-uy", "es-419", "es-mx", "es-us", "es-co", "es-cl", "es-es"];
@@ -74,8 +76,8 @@ export function alCambiarVoces(funcion) {
   sintesis?.addEventListener?.("voiceschanged", funcion);
 }
 
-export function ponerNombre(texto, nombre) {
-  return texto.replaceAll("[nombre]", () => nombre || SIN_NOMBRE);
+export function ponerNombre(texto) {
+  return texto.replaceAll("[nombre]", SIN_NOMBRE);
 }
 
 // Una sigla sin vocales, como SLS, se dice letra por letra. En la pantalla
@@ -98,6 +100,7 @@ export function callar() {
   // usa solo si esta está diciendo algo.
   if (enCurso) cortar();
   enCurso = null;
+  soltarAudio();
   avisarHabla(false);
 }
 
@@ -106,28 +109,91 @@ function cortar() {
   cortada = Date.now();
 }
 
+// ---------- Audios ----------
+
+const audios = new Map(); // "personaje|texto" → dirección del archivo
+const clave = (personaje, texto) => `${personaje}|${ponerNombre(texto)}`;
+// Uno solo para todo el juego: Safari deja sonar sin un toque al que ya sonó
+// con uno.
+const reproductor = new Audio();
+const ESPERA_AUDIO = 6000; // si no empezó, la frase la dice la voz del dispositivo
+
+// Suma audios: [{ personaje, texto, direccion }].
+export function sumarAudios(lista) {
+  for (const { personaje, texto, direccion } of lista) audios.set(clave(personaje, texto), direccion);
+}
+
+// Si alguna parte no tiene audio ni voz, un adulto lee en voz alta.
+export function sePuedeDecir(personaje, textos) {
+  return Boolean(vozElegida(personaje)) || textos.every((texto) => audios.has(clave(personaje, texto)));
+}
+
+function soltarAudio() {
+  reproductor.onplaying = reproductor.onended = reproductor.onerror = null;
+  reproductor.pause();
+}
+
+// ---------- Decir ----------
+
+// Frase por frase: algunos navegadores cortan los textos largos.
+function frasesHabladas({ personaje, texto, alEmpezar, alTerminar }) {
+  const voz = vozElegida(personaje);
+  if (!voz) return [];
+  const textos = (ponerNombre(texto).match(/[^.!?]+[.!?]*/g) || []).map((t) => t.trim()).filter(Boolean);
+  return textos.map((t, i) => ({
+    texto: deletrearSiglas(t),
+    voz,
+    tono: TONOS[personaje],
+    alEmpezar: i === 0 ? alEmpezar : null,
+    alTerminar: i === textos.length - 1 ? alTerminar : null,
+  }));
+}
+
 // partes: [{ personaje, texto, alEmpezar, alTerminar }]. Corta lo que se esté diciendo.
 //
+// Cada parte suena con su audio o, si no tiene, con la voz del dispositivo.
 // Las frases se piden de a una. El navegador a veces corta una frase o no
 // la empieza, y descarta las que siguen: acá se detecta y se vuelve a decir.
-export function decir(partes, nombre) {
+export function decir(partes) {
   callar();
-  if (!vozElegida("bip")) return;
-
   const miTurno = turno;
   const frases = partes.flatMap((parte) => {
-    const voz = vozElegida(parte.personaje);
-    const nombreDicho = voz.localService ? nombre : "";
-    // Frase por frase: algunos navegadores cortan los textos largos.
-    const textos = ponerNombre(parte.texto, nombreDicho).match(/[^.!?]+[.!?]*/g) || [];
-    return textos.map((texto, i) => ({
-      texto: deletrearSiglas(texto.trim()),
-      voz,
-      tono: TONOS[parte.personaje],
-      alEmpezar: i === 0 ? parte.alEmpezar : null,
-      alTerminar: i === textos.length - 1 ? parte.alTerminar : null,
-    }));
-  }).filter((frase) => frase.texto);
+    const direccion = audios.get(clave(parte.personaje, parte.texto));
+    return direccion ? [{ ...parte, direccion }] : frasesHabladas(parte);
+  });
+  if (!frases.length) return;
+
+  function sonar(n) {
+    const { direccion, alEmpezar, alTerminar, ...parte } = frases[n];
+    let cerrada = false;
+    const cerrar = (seguir) => {
+      if (cerrada || miTurno !== turno) return;
+      cerrada = true;
+      clearTimeout(reloj);
+      soltarAudio();
+      seguir();
+    };
+    const terminar = () => cerrar(() => { alTerminar?.(); decirFrase(n + 1, 0); });
+    const fallar = () => cerrar(() => {
+      const habladas = frasesHabladas({ ...parte, alEmpezar, alTerminar });
+      if (!habladas.length) alTerminar?.();
+      frases.splice(n, 1, ...habladas);
+      decirFrase(n, 0);
+    });
+    reproductor.onplaying = () => {
+      if (cerrada || miTurno !== turno) return;
+      clearTimeout(reloj);
+      // Solo salta si el audio se trabó.
+      reloj = setTimeout(terminar, (reproductor.duration || 30) * 1000 + 4000);
+      avisarHabla(true);
+      alEmpezar?.();
+    };
+    reproductor.onended = terminar;
+    reproductor.onerror = fallar;
+    reloj = setTimeout(fallar, ESPERA_AUDIO);
+    reproductor.src = direccion;
+    reproductor.play().catch(fallar);
+  }
 
   function decirFrase(n, intento) {
     if (miTurno !== turno) return;
@@ -135,6 +201,7 @@ export function decir(partes, nombre) {
       enCurso = null;
       return avisarHabla(false);
     }
+    if (frases[n].direccion) return sonar(n);
     const { texto, voz, tono, alEmpezar, alTerminar } = frases[n];
     let cerrada = false;
     const cerrar = (seguir) => {
