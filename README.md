@@ -99,6 +99,16 @@ No sirvas la carpeta del repo: una misión con código malicioso podría leer `.
 - Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
 - Cada frase suena con su audio, si la misión lo trae en el campo `audios`. Si no, la dice la voz del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en la primera pantalla.
 
+## Generar los audios
+
+Las voces son de ElevenLabs. Los audios se generan una vez y se guardan en el repo: jugar no usa la red ni gasta créditos. Agregá `ELEVENLABS_API_KEY=...` a tu `.env` y cargalo como en Configuración.
+
+```bash
+python -m voces misiones/foto-satelite
+```
+
+Eso cuenta cuántos caracteres faltan, sin costo. Con `--generar` los pide, y solo los que faltan o cambiaron. Las frases del motor se generan con `python -m voces juego`. Las voces elegidas están en `voces/frases.py`.
+
 ## Sumar una foto
 
 Las fotos se publican tal cual, y pueden traer datos como el lugar donde se sacaron o un correo. El validador rechaza las que tienen metadatos. Para quitarlos, sin perder calidad:

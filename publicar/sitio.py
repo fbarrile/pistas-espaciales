@@ -13,7 +13,7 @@ from pathlib import Path
 
 from validador.paquete import EXTENSIONES, ID_VALIDO, validar_paquete
 
-EXTENSIONES_MOTOR = (".html", ".css", ".js")
+EXTENSIONES_MOTOR = (".html", ".css", ".js", ".mp3")
 
 PORTADA = """<!doctype html>
 <html lang="es-AR">
