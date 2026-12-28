@@ -1,8 +1,8 @@
 # Datos para revisar
 
-Los 83 datos que usan las cinco misiones, con su fuente. Lo preparó Claude y Facundo aprobó todos el 28 de diciembre de 2026.
+Los 84 datos que usan las cinco misiones, con su fuente. Lo preparó Claude y Facundo aprobó todos el 28 de diciembre de 2026.
 
-- **Verificado** (83): Facundo lo aprobó y ya está en el catálogo.
+- **Verificado** (84): Facundo lo aprobó y ya está en el catálogo.
 
 Un dato nuevo se verifica en su fuente y lo aprueba Facundo antes de entrar al catálogo.
 
@@ -74,6 +74,7 @@ Un dato nuevo se verifica en su fuente y lo aprueba Facundo antes de entrar al c
 | 3.14 | Los astronautas del Apolo 11 dejaron una cámara de fotos en la Luna. | **Verificado** | [ver](https://www.nasa.gov/history/astronaut-still-photography-during-apollo/) |  |
 | 3.15 | Cuatro astronautas viajaron en la nave Orion alrededor de la Luna. | **Verificado** | [ver](https://www.nasa.gov/humans-in-space/orion-spacecraft/) |  |
 | 3.16 | Neil Armstrong dijo que era un pequeño paso para un hombre y un gran salto para la humanidad. | **Verificado** | [ver](https://www.nasa.gov/history/apollo-11-mission-overview/) | Es una cita, no un dato literal |
+| 3.17 | Un cohete SLS lleva la nave Orion al espacio. | **Verificado** | [ver](https://www.nasa.gov/humans-in-space/space-launch-system/) | La NASA dice que puede enviar la Orion a la Luna |
 
 ## Misión 4: Las ruedas de Curiosity
 

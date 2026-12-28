@@ -21,7 +21,7 @@ El o la astronauta viaja a la Luna para encontrar la cámara de fotos que dejaro
 
 ## Fuentes encontradas
 
-Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
+Facundo aprobó los hechos y ya están en el catálogo.
 
 - Satélite natural y fases: [NASA, la Luna](https://science.nasa.gov/moon/facts/) y [fases](https://science.nasa.gov/moon/moon-phases/).
 - Lugar y frase de Armstrong: [NASA, Apolo 11](https://www.nasa.gov/history/apollo-11-mission-overview/).
@@ -32,6 +32,7 @@ Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
 - Apolo 15, los Apeninos y el auto: [NASA, Apolo 15](https://www.nasa.gov/mission/apollo-15/).
 - Fobos: [NASA, lunas de Marte](https://science.nasa.gov/mars/moons/).
 - Orion: [NASA, Orion](https://www.nasa.gov/humans-in-space/orion-spacecraft/).
+- El cohete SLS lleva la Orion: [NASA, SLS](https://www.nasa.gov/humans-in-space/space-launch-system/).
 
 ## Para revisar
 

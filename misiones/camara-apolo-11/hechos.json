@@ -78,5 +78,10 @@
     "texto": "Neil Armstrong dijo que era un pequeño paso para un hombre y un gran salto para la humanidad.",
     "estado": "verificado",
     "catalogo": "armstrong-frase"
+  },
+  {
+    "texto": "Un cohete SLS lleva la nave Orion al espacio.",
+    "estado": "verificado",
+    "catalogo": "orion-sls"
   }
 ]
