@@ -187,6 +187,42 @@ def test_vista_de_un_paso_tambien_se_revisa(armar):
     assert len(errores) == 1 and "paso 1: 'vista'" in errores[0]
 
 
+def test_la_imagen_de_la_nave_es_opcional_pero_se_revisa(armar):
+    mision = _mision()
+    mision["nave_imagen"] = "assets/no-existe.svg"
+    errores = _errores(armar(mision))
+    assert len(errores) == 1 and "'nave_imagen'" in errores[0]
+
+
+def test_las_opciones_con_imagen_son_validas(armar):
+    mision = _mision()
+    for opcion in mision["pistas"]["pasos"][0]["opciones"]:
+        opcion["imagen"] = "assets/vista.svg"
+    assert _errores(armar(mision)) == []
+
+
+def test_si_una_opcion_tiene_imagen_la_tienen_todas(armar):
+    mision = _mision()
+    mision["pistas"]["pasos"][0]["opciones"][1]["imagen"] = "assets/vista.svg"
+    errores = _errores(armar(mision))
+    assert len(errores) == 2 and all("'imagen'" in e for e in errores)
+
+
+def test_una_foto_jpg_es_valida(armar):
+    mision = _mision()
+    mision["llegada"]["foto_nave"] = "assets/foto.jpg"
+    ruta = armar(mision)
+    (ruta / "assets" / "foto.jpg").write_text("x")
+    assert _errores(ruta) == []
+
+
+def test_la_foto_de_la_nave_es_opcional_pero_se_revisa(armar):
+    mision = _mision()
+    mision["llegada"]["foto_nave"] = "assets/no-existe.webp"
+    errores = _errores(armar(mision))
+    assert len(errores) == 1 and "'foto_nave'" in errores[0]
+
+
 def test_asset_sin_usar_es_advertencia_y_no_error(armar):
     ruta = armar()
     (ruta / "assets" / "suelto.png").write_text("x")

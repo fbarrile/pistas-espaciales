@@ -1,0 +1,456 @@
+// Motor de Pistas Espaciales: reproduce cualquier paquete de misión válido.
+//
+// Recorrido: adulto → elegir misión → Inicio → Pistas → Llegada → cierre.
+// Nada avanza solo: cada cambio de pantalla lo pide un toque.
+
+import { borrarAvance, completadas, completar } from "./avance.js";
+import { armarDespegue, SEGUNDOS_DESPEGUE } from "./despegue.js";
+import { prepararSonido } from "./sonido.js";
+import { DIBUJOS } from "./dibujos.js";
+import { cargarIndice, cargarPaquete, TIPOS } from "./paquete.js";
+import { armarRuta } from "./ruta.js";
+import { alCambiarVoces, alHablar, callar, decir, elegirVoz, ponerNombre, vocesDisponibles, vozElegida } from "./voz.js";
+
+const INDICE = "../misiones/indice.json";
+
+const raiz = document.getElementById("pantalla");
+const ajustes = { nombre: "", sonido: true, cuenta: false };
+let misiones = []; // vacío cuando se abre una sola misión con ?paquete=
+let suelta = null;
+let actual = null; // { paquete, entrada }
+
+// ---------- Ayudas para armar la pantalla ----------
+
+function crear(etiqueta, { clase, texto, dibujo, ...propiedades } = {}, ...hijos) {
+  const nodo = document.createElement(etiqueta);
+  if (clase) nodo.className = clase;
+  if (dibujo) nodo.innerHTML = DIBUJOS[dibujo]; // solo dibujos propios del motor
+  if (texto !== undefined) nodo.append(texto);
+  Object.assign(nodo, propiedades);
+  nodo.append(...hijos.filter(Boolean));
+  return nodo;
+}
+
+const dibujo = (nombre, clase = "dibujo") => crear("span", { clase, dibujo: nombre });
+
+const boton = (clase, nombreDibujo, texto, onclick) =>
+  crear("button", { type: "button", clase: `boton ${clase}`, onclick }, nombreDibujo && dibujo(nombreDibujo), crear("span", { texto }));
+
+function mostrar(clase, ...hijos) {
+  callar();
+  raiz.className = clase;
+  raiz.replaceChildren(...hijos.filter(Boolean));
+  raiz.scrollTop = 0;
+}
+
+const conNombre = (texto) => ponerNombre(texto, ajustes.nombre);
+// Dice las partes con la voz de ese personaje.
+const hablar = (personaje, ...partes) =>
+  decir(partes.map((p) => ({ personaje, ...(typeof p === "string" ? { texto: p } : p) })), ajustes.nombre);
+
+// ---------- Pantalla del adulto ----------
+
+function pantallaAdulto() {
+  const nombre = crear("input", {
+    type: "text", id: "nombre", maxLength: 30, autocomplete: "off", spellcheck: false, value: ajustes.nombre,
+  });
+  const casilla = (clave, texto) =>
+    crear("label", { clase: "casilla" },
+      crear("input", { type: "checkbox", checked: ajustes[clave], onchange: (e) => (ajustes[clave] = e.target.checked) }),
+      crear("span", { texto }));
+
+  const avisoVoz = crear("p", { clase: "aviso" });
+  const SALUDOS = {
+    lumi: { personaje: "lumi", texto: "Hola, [nombre]. Soy Lumi." },
+    bip: { personaje: "bip", texto: "Hola, [nombre]. Soy Bip." },
+  };
+  const probarVoces = (...personajes) => {
+    ajustes.nombre = nombre.value.trim();
+    decir(personajes.map((p) => SALUDOS[p]), ajustes.nombre);
+  };
+  const listas = Object.keys(SALUDOS).map((personaje) => {
+    const lista = crear("select", {
+      id: `voz-${personaje}`,
+      onchange: () => { elegirVoz(personaje, lista.value); revisarVoz(); probarVoces(personaje); },
+    });
+    return { personaje, lista };
+  });
+  const campoVoces = crear("div", { clase: "voces" }, ...listas.map(({ personaje, lista }) =>
+    crear("label", { clase: "campo", htmlFor: lista.id }, crear("span", { texto: `Voz de ${personaje}` }), lista)));
+  const revisarVoz = () => {
+    const elegidas = listas.map(({ personaje }) => vozElegida(personaje));
+    listas.forEach(({ lista }, i) => lista.replaceChildren(...vocesDisponibles().map((v) =>
+      crear("option", { value: v.voiceURI, selected: v === elegidas[i], texto: nombreDeVoz(v) }))));
+    const hay = elegidas.every(Boolean);
+    campoVoces.hidden = !hay;
+    avisoVoz.hidden = hay && elegidas.every((v) => v.localService);
+    avisoVoz.textContent = hay
+      ? "Hay una voz elegida que usa internet. Esa voz va a decir “astronauta” en lugar del nombre."
+      : "Este dispositivo no tiene una voz en español. Vas a tener que leer los textos en voz alta.";
+  };
+  avisoVoz.hidden = true;
+  setTimeout(revisarVoz, 800); // las voces tardan un momento en cargar
+  alCambiarVoces(revisarVoz);
+
+  const paquetes = suelta ? [suelta] : misiones.map((m) => m.paquete).filter(Boolean);
+  const hayBorrador = paquetes.some((p) => p.mision.estado === "borrador");
+
+  const empezar = () => {
+    ajustes.nombre = nombre.value.trim();
+    if (suelta) jugar(suelta, null);
+    else pantallaMisiones();
+  };
+  // Con llaves: si la función devolviera false, el navegador anularía la tecla.
+  nombre.onkeydown = (e) => { if (e.key === "Enter") empezar(); };
+
+  mostrar("adulto",
+    crear("h1", { texto: "Pistas Espaciales" }),
+    crear("p", { clase: "subtitulo", texto: "Esta pantalla es para el adulto." }),
+    hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
+    crear("label", { clase: "campo", htmlFor: "nombre" }, crear("span", { texto: "¿Quién juega?" }), nombre),
+    campoVoces,
+    casilla("sonido", "Sonido del despegue (suave)"),
+    casilla("cuenta", "Cuenta regresiva antes del despegue"),
+    avisoVoz,
+    crear("div", { clase: "fila" },
+      boton("amarillo", "repetir", "Probar las voces", () => probarVoces("lumi", "bip")),
+      boton("verde", "seguir", "Empezar", empezar)),
+    !suelta && completadas().size > 0 && controlBorrar());
+}
+
+// "Paulina · México". Las que usan internet lo dicen.
+function nombreDeVoz(voz) {
+  const region = voz.lang.split(/[-_]/)[1];
+  let pais = region || "";
+  try { pais = region ? new Intl.DisplayNames(["es"], { type: "region" }).of(region) : ""; } catch { /* queda el código */ }
+  return [voz.name.replace(/\s*\(.*$/, (resto) => (/premium|enhanced|mejorada/i.test(resto) ? " (mejorada)" : "")), pais, voz.localService ? "" : "usa internet"]
+    .filter(Boolean).join(" · ");
+}
+
+function controlBorrar() {
+  const caja = crear("div", { clase: "borrar" });
+  const inicial = () =>
+    caja.replaceChildren(boton("discreto", null, "Borrar el avance", () => {
+      caja.replaceChildren(
+        crear("p", { texto: "¿Borrar qué misiones se completaron en este dispositivo?" }),
+        boton("discreto", null, "Sí, borrar", () => { borrarAvance(); caja.replaceChildren(crear("p", { texto: "El avance se borró." })); }),
+        boton("discreto", null, "No", inicial));
+    }));
+  inicial();
+  return caja;
+}
+
+// ---------- Elegir misión ----------
+
+function estadoDe(i) {
+  const hechas = completadas();
+  if (!misiones[i].paquete) return "no-lista";
+  if (hechas.has(misiones[i].id)) return "completada";
+  return i === 0 || hechas.has(misiones[i - 1].id) ? "disponible" : "bloqueada";
+}
+
+function pantallaMisiones() {
+  const pregunta = "¿Qué misión hacemos, [nombre]?";
+  const globo = armarGlobo("lumi", pregunta);
+
+  const tarjetas = misiones.map((m, i) => {
+    const estado = estadoDe(i);
+    const gris = estado === "no-lista" || estado === "bloqueada";
+    const tocar = () => {
+      if (!gris) return jugar(m.paquete, m);
+      const pendiente = misiones.findIndex((_, j) => estadoDe(j) === "disponible");
+      const texto = estado === "no-lista" || pendiente === -1
+        ? "Esta misión todavía no está lista."
+        : `Primero hacemos la Misión ${pendiente + 1}.`;
+      globo.cambiar("bip", texto);
+      hablar("bip", texto);
+    };
+    const nota = { "no-lista": "Todavía no está lista", bloqueada: "Bloqueada", completada: "Completada", disponible: "" }[estado];
+    return crear("button", { type: "button", clase: `tarjeta ${estado}`, onclick: tocar },
+      crear("span", { clase: "numero", texto: `Misión ${i + 1}` }),
+      dibujo(m.tipo),
+      crear("span", { clase: "titulo", texto: m.titulo }),
+      (gris || estado === "completada") && crear("span", { clase: "marca" }, dibujo(gris ? "candado" : "tilde"), crear("span", { clase: "oculto", texto: nota })));
+  });
+
+  mostrar("misiones",
+    globo.nodo,
+    crear("div", { clase: "tarjetas" }, ...tarjetas),
+    crear("div", { clase: "pie" },
+      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); hablar("lumi", pregunta); }),
+      boton("discreto", null, "Para el adulto: volver al principio", pantallaAdulto)));
+  hablar("lumi", pregunta);
+}
+
+// ---------- Escena de una misión ----------
+
+function armarGlobo(personaje, texto) {
+  const quien = dibujo(personaje, "personaje");
+  const nombre = crear("span", { clase: "nombre-personaje", texto: personaje });
+  const parrafo = crear("p", { texto: conNombre(texto) });
+  return {
+    nodo: crear("div", { clase: "globo" },
+      crear("div", { clase: "quien" }, quien, nombre),
+      crear("div", { clase: "bocadillo" }, parrafo)),
+    cambiar(nuevo, nuevoTexto) {
+      if (nombre.textContent !== nuevo) quien.innerHTML = DIBUJOS[nuevo];
+      nombre.textContent = nuevo;
+      parrafo.textContent = conNombre(nuevoTexto);
+    },
+  };
+}
+
+// Una sola escena por misión: la ruta, la vista y los botones quedan
+// siempre en el mismo lugar, y solo cambia lo de adentro.
+let escena;
+
+function armarEscena({ mision, asset }) {
+  const tramos = mision.pistas.pasos.length + 1;
+  const ruta = armarRuta(mision.tipo, tramos);
+
+  const vista = crear("div", { clase: "vista" });
+  const panel = crear("div", { clase: "panel" });
+  const opciones = crear("div", { clase: "opciones" });
+  const lugarSeguir = crear("div", { clase: "lugar-seguir" });
+  let repetir = () => {};
+
+  mostrar("escena", ruta.nodo,
+    crear("div", { clase: "centro" }, vista, panel),
+    opciones,
+    crear("div", { clase: "pie" }, boton("amarillo", "repetir", "Repetir", () => repetir()), lugarSeguir));
+
+  let vistaActual = null;
+  escena = {
+    panel, opciones,
+    avanzar: ruta.avanzar,
+    // Cambia la imagen acercándose despacio.
+    ver(rutaAsset, clase = "") {
+      const url = asset(rutaAsset);
+      if (!url || url === vistaActual) return;
+      const vieja = vista.querySelector("img:not(.sale)");
+      vistaActual = url;
+      vista.querySelectorAll(".dibujo-grande, .despegue, .sale").forEach((n) => n.remove());
+      vista.append(crear("img", { src: url, alt: "", clase: `${clase} ${vieja ? "entra" : ""}` }));
+      if (vieja) {
+        vieja.className = "sale";
+        setTimeout(() => vieja.remove(), 3200);
+      }
+    },
+    verDibujo(nodo) {
+      vistaActual = null;
+      vista.replaceChildren(nodo);
+    },
+    // Muestra un texto, lo dice y define qué hace REPETIR.
+    contar(personaje, texto, { extra, alRepetir } = {}) {
+      const globo = armarGlobo(personaje, texto);
+      panel.replaceChildren(...[globo.nodo, extra].filter(Boolean));
+      opciones.replaceChildren();
+      opciones.hidden = true;
+      repetir = alRepetir || (() => hablar(personaje, texto));
+      hablar(personaje, texto);
+      return globo;
+    },
+    seguir(funcion, texto = "Seguir", nombreDibujo = "seguir") {
+      lugarSeguir.replaceChildren(...(funcion ? [boton("verde", nombreDibujo, texto, funcion)] : []));
+    },
+    definirRepetir(funcion) { repetir = funcion; },
+  };
+}
+
+function jugar(paquete, entrada) {
+  actual = { ...paquete, entrada };
+  armarEscena(paquete);
+  escena.avanzar(0);
+  inicioObjetivo();
+}
+
+// ---------- Etapa Inicio ----------
+
+function inicioObjetivo() {
+  const { mision } = actual;
+  const vista = mision.inicio.vista || mision.pistas.pasos[0].vista;
+  if (vista) escena.ver(vista);
+  const tipo = crear("div", { clase: "tipo" }, dibujo(mision.tipo), crear("span", { texto: TIPOS[mision.tipo].palabra }));
+  escena.contar("lumi", mision.inicio.objetivo, { extra: tipo });
+  escena.seguir(inicioNave);
+}
+
+function mostrarNave() {
+  const imagen = actual.asset(actual.mision.nave_imagen);
+  escena.verDibujo(crear("div", { clase: "dibujo-grande" },
+    imagen ? crear("img", { src: imagen, alt: "" }) : dibujo("cohete"),
+    crear("span", { texto: actual.mision.nave })));
+}
+
+function inicioNave() {
+  mostrarNave();
+  escena.contar("bip", actual.mision.inicio.nave);
+  escena.seguir(inicioAviso);
+}
+
+function inicioAviso() {
+  // El cohete ya está en la plataforma: despegar mueve esta misma escena.
+  actual.despegue = armarDespegue(actual.asset(actual.mision.nave_imagen));
+  escena.verDibujo(actual.despegue.nodo);
+  escena.contar("bip", "En un ratito vamos a despegar. Tocá el botón DESPEGAR cuando quieras.");
+  escena.seguir(cuentaRegresiva, "Despegar", "cohete");
+}
+
+function cuentaRegresiva() {
+  if (ajustes.sonido) prepararSonido();
+  if (!ajustes.cuenta) return despegar();
+  escena.seguir(null);
+  const globo = escena.contar("bip", "3");
+  // Cada número dura lo mismo, con voz o sin voz.
+  setTimeout(() => { globo.cambiar("bip", "2"); hablar("bip", "2"); }, 1500);
+  setTimeout(() => { globo.cambiar("bip", "1"); hablar("bip", "1"); }, 3000);
+  setTimeout(despegar, 4500);
+}
+
+function despegar() {
+  escena.seguir(null);
+  escena.contar("bip", "Despegamos.");
+  actual.despegue.encender(ajustes.sonido);
+  setTimeout(() => escena.seguir(() => paso(0)), SEGUNDOS_DESPEGUE * 1000);
+}
+
+// ---------- Etapa Pistas ----------
+
+function paso(n) {
+  const { mision } = actual;
+  const { vista, pista_narrada: pista, opciones, indice_correcto: correcta } = mision.pistas.pasos[n];
+  const ultima = n === mision.pistas.pasos.length - 1;
+  const siguienteVista = ultima ? mision.llegada.vista : mision.pistas.pasos[n + 1].vista;
+
+  escena.ver(vista || mision.inicio.vista);
+  escena.seguir(null);
+  const globo = escena.contar("bip", pista);
+
+  const botones = opciones.map((opcion, i) =>
+    crear("button", { type: "button", clase: "opcion", onclick: () => elegir(i) },
+      opcion.imagen ? crear("img", { src: actual.asset(opcion.imagen), alt: "" }) : null,
+      crear("span", { texto: opcion.texto })));
+  escena.opciones.hidden = false;
+  escena.opciones.replaceChildren(...botones);
+
+  const limpiar = () => botones.forEach((b) => b.classList.remove("leyendo"));
+  const decirPista = () => {
+    limpiar();
+    globo.cambiar("bip", pista);
+    hablar("bip", pista, ...opciones
+      .map((opcion, i) => ({ i, texto: opcion.texto }))
+      .filter(({ i }) => !botones[i].classList.contains("gris"))
+      .map(({ i, texto }) => ({
+        texto,
+        alEmpezar: () => { limpiar(); botones[i].classList.add("leyendo"); },
+        alTerminar: limpiar,
+      })));
+  };
+
+  function elegir(i) {
+    limpiar();
+    const { devolucion } = opciones[i];
+    globo.cambiar("bip", devolucion);
+    hablar("bip", devolucion);
+    if (i !== correcta) {
+      botones[i].classList.add("gris");
+      return;
+    }
+    botones.forEach((b) => (b.disabled = true));
+    botones[i].classList.add("correcta");
+    botones[i].append(dibujo("tilde"));
+    escena.definirRepetir(() => hablar("bip", devolucion));
+    escena.avanzar(n + 1);
+    if (siguienteVista) escena.ver(siguienteVista);
+    escena.seguir(() => (ultima ? llegadaAccion() : paso(n + 1)));
+  }
+
+  escena.definirRepetir(decirPista);
+  decirPista();
+}
+
+// ---------- Etapa Llegada ----------
+
+function llegadaAccion() {
+  const { mision } = actual;
+  escena.contar("bip", mision.llegada.accion);
+  escena.seguir(llegadaCierre, TIPOS[mision.tipo].accion, mision.tipo);
+}
+
+function llegadaCierre() {
+  const { mision } = actual;
+  escena.avanzar(mision.pistas.pasos.length + 1);
+  escena.ver(mision.llegada.imagen, "entera");
+  escena.contar("bip", mision.llegada.cierre);
+  escena.seguir(llegadaNave);
+}
+
+function llegadaNave() {
+  const { foto_nave: foto } = actual.mision.llegada;
+  if (foto) escena.ver(foto);
+  else mostrarNave();
+  escena.contar("bip", actual.mision.llegada.porque_nave);
+  escena.seguir(llegadaFigurita);
+}
+
+function verFigurita() {
+  const { figurita } = actual.mision.llegada;
+  escena.verDibujo(crear("div", { clase: "figurita" },
+    crear("img", { src: actual.asset(figurita.imagen), alt: "" }),
+    crear("span", { texto: figurita.palabra })));
+}
+
+function llegadaFigurita() {
+  const { figurita } = actual.mision.llegada;
+  verFigurita();
+  escena.contar("bip", `${figurita.palabra}. ${figurita.dato}`);
+  escena.seguir(cierre);
+}
+
+function cierre() {
+  const { entrada } = actual;
+  let texto = "Terminamos la misión, [nombre]. Gracias por jugar.";
+  if (entrada) {
+    const i = misiones.indexOf(entrada);
+    const eraNueva = !completadas().has(entrada.id);
+    completar(entrada.id);
+    const quedan = misiones.some((m) => m.paquete && !completadas().has(m.id));
+    if (!quedan) {
+      texto = "Terminamos la misión. ¡Felicitaciones, [nombre]! Cumpliste todas las misiones que ya están listas.";
+    } else if (eraNueva && misiones[i + 1] && estadoDe(i + 1) === "disponible") {
+      texto += ` Ahora podés hacer la Misión ${i + 2}.`;
+    }
+  }
+  verFigurita();
+  escena.contar("lumi", texto);
+  if (entrada) escena.seguir(pantallaMisiones, "Ver las misiones", "misiones");
+  else escena.seguir(pantallaAdulto, "Volver al principio", "seguir");
+}
+
+// ---------- Arranque ----------
+
+async function arrancar() {
+  try {
+    const direccion = new URLSearchParams(location.search).get("paquete");
+    if (direccion) suelta = await cargarPaquete(direccion);
+    else misiones = await cargarIndice(INDICE);
+    pantallaAdulto();
+  } catch (error) {
+    console.error(error);
+    mostrar("adulto",
+      crear("h1", { texto: "Pistas Espaciales" }),
+      crear("p", { clase: "aviso", texto: "El juego no se pudo abrir. Este mensaje es para el adulto." }),
+      crear("p", { clase: "detalle", texto: error.message }));
+  }
+}
+
+// Mientras se escucha la voz, el personaje mueve la boca.
+alHablar((habla) => document.body.classList.toggle("hablando", habla));
+
+window.addEventListener("pagehide", callar);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  callar();
+  document.querySelectorAll(".leyendo").forEach((n) => n.classList.remove("leyendo"));
+});
+arrancar();

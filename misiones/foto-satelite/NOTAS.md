@@ -14,7 +14,12 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 > La primera foto del satélite. Un satélite nuevo tiene que sacar su primera foto, y tiene que ser de nuestro país, Argentina. La misión tiene exactamente 2 pasos. Paso 1: en qué continente está nuestro país; opciones: Sudamérica (correcta), Europa y Asia. Paso 2: cuál es nuestro país, por su bandera; opciones: Argentina (correcta), Brasil y Colombia. La pista del paso 1 dice que nuestro país está en la parte de abajo de la Tierra, y que cerca hay mucho hielo y pingüinos. La pista del paso 2 dice que la bandera de nuestro país es celeste y blanca, con un sol en el medio. Las pistas no nombran la respuesta. Las devoluciones del paso 1 dicen si ese continente está en la parte de arriba o de abajo de la Tierra. Las devoluciones del paso 2 dicen los colores de esa bandera
 
 - **Figurita:** "Misiones del MVP" proponía dos, el satélite SAOCOM y el cohete Falcon 9. El formato admite una, y quedó la del satélite, sin nombre propio.
-- **Imágenes:** son provisorias. Las formas de los países son aproximadas.
+- **Banderas:** las opciones del paso 2 muestran la bandera de cada país, porque la pista habla de la bandera. Son dibujos simplificados: las estrellas de Brasil y el sol de Argentina no tienen todos los detalles oficiales.
+- **Fotos reales:** las dos son de dominio público, y están recortadas y achicadas.
+  - `foto-despegue-saocom-1b.jpg`: el Falcon 9 que llevó el SAOCOM 1B, el 30 de agosto de 2020. Foto de Joshua Conti, U.S. Space Force. [Original](https://commons.wikimedia.org/wiki/File:45th_Space_Wing_Supports_Successful_Falcon_9_SAOCOM_1B_Launch_02.jpg).
+  - `foto-satelite-hubble.jpg`: el telescopio espacial Hubble, un satélite que saca fotos del espacio. Foto de la NASA, 2009. [Original](https://commons.wikimedia.org/wiki/File:Hubble_Space_Telescope_in_Earth_Orbit_(2024-025).jpg). No es el satélite de la misión, que no tiene nombre.
+- **Primera foto (`foto-argentina.svg`):** imagen satelital real de la NASA, Blue Marble, tomada del servicio [Worldview Snapshots](https://wvs.earthdata.nasa.gov/). No es una sola foto: son muchas tomas unidas para que no haya nubes, y el azul del mar se agregó según la profundidad. El contorno de Argentina y el oscurecido de afuera son nuestros. La costa sale de la imagen; las fronteras son aproximadas y las tiene que revisar Facundo.
+- **Imágenes:** las demás son provisorias. Las formas de los países son aproximadas. El Falcon 9 es un dibujo simplificado, un poco más ancho que el real para que se vea bien.
 
 ## Decisiones
 

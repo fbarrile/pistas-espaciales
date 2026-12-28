@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img">
+  <title>Bandera de Brasil</title>
+  <defs><clipPath id="c"><circle cx="500" cy="350" r="175"/></clipPath></defs>
+  <rect width="1000" height="700" fill="#009739"/>
+  <path d="M85 350 L500 85 L915 350 L500 615 Z" fill="#fedd00"/>
+  <circle cx="500" cy="350" r="175" fill="#012169"/>
+  <g clip-path="url(#c)"><circle cx="400" cy="700" r="412.5" fill="none" stroke="#ffffff" stroke-width="25"/></g>
+  <g fill="#ffffff"><circle cx="390" cy="380" r="4"/><circle cx="455" cy="402" r="5"/><circle cx="360" cy="355" r="6"/><circle cx="482" cy="425" r="4"/><circle cx="405" cy="350" r="5"/><circle cx="510" cy="390" r="6"/><circle cx="512" cy="372" r="4"/><circle cx="495" cy="360" r="5"/><circle cx="500" cy="422" r="6"/><circle cx="390" cy="395" r="4"/><circle cx="438" cy="378" r="5"/><circle cx="515" cy="445" r="6"/><circle cx="410" cy="435" r="4"/><circle cx="552" cy="400" r="5"/><circle cx="438" cy="448" r="6"/><circle cx="545" cy="262" r="6"/></g>
+</svg>

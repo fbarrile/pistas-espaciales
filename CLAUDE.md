@@ -8,9 +8,9 @@ Misiones del MVP.md.
 ## Un solo repo, dividido por carpetas (ADR 0003)
 - `juego/`: el **Motor**, una web estática que reproduce cualquier
   paquete de misión válido. No contiene misiones ni usa código del
-  pipeline editorial. Todavía no existe: se crea en el #6.
+  pipeline editorial. Sin build ni dependencias.
 - `misiones/`: un paquete por misión (ADR 0002). La Misión 1 está en
-  `misiones/foto-satelite/`.
+  `misiones/foto-satelite/`. El orden está en `misiones/indice.json`.
 - `agents/`, `validador/`, `evals/` y `Doc/`: el pipeline editorial.
 - A la web se publica solo `juego/` y los paquetes `publicada`, sin
   `hechos.json` ni `NOTAS.md` (#11).

@@ -112,6 +112,21 @@ El juego que reproduce cualquier paquete de misión válido. No contiene
 misiones: las recibe.
 _Evitar_: app, juego (cuando se habla solo del reproductor)
 
+**Índice de misiones**:
+La lista ordenada de las misiones del juego. Dice qué número tiene cada
+una y cuáles todavía no tienen paquete.
+_Evitar_: menú, catálogo
+
+**Avance**:
+Las misiones que ya se completaron en un dispositivo. Es uno solo por
+dispositivo y nunca incluye el nombre de quien juega.
+_Evitar_: progreso, partida guardada, perfil
+
+**Misión disponible**:
+Una misión que se puede jugar: tiene paquete y la anterior ya está
+completada. La primera está siempre disponible.
+_Evitar_: desbloqueada, activa
+
 **Borrador**:
 Un paquete de misión que todavía tiene hechos pendientes o revisiones
 abiertas. Se puede jugar en el prototipo, pero no mostrar a chicos
