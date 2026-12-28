@@ -2,7 +2,7 @@
 
 El o la astronauta viaja a la Luna para encontrar la cámara de fotos que dejaron los astronautas del Apolo 11.
 
-**Estado:** borrador. No se muestra a chicos hasta que Facundo lo revise.
+**Estado:** publicada. Facundo aprobó los datos el 28 de diciembre de 2026.
 
 ## De dónde sale cada texto
 
@@ -37,4 +37,4 @@ Facundo aprobó los hechos y ya están en el catálogo.
 ## Para revisar
 
 - "Un gran salto para la humanidad" no es literal. Queda en la figurita como una cita de Armstrong.
-- Las páginas del lugar, de las marcas y de la cámara se leyeron solo en el resumen del buscador. Hay que abrirlas antes de confirmar.
+- Claude leyó las páginas del lugar, de las marcas y de la cámara solo en el resumen del buscador. Facundo revisó los datos con sus enlaces y los aprobó.
