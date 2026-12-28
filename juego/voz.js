@@ -116,6 +116,10 @@ const clave = (personaje, texto) => `${personaje}|${ponerNombre(texto)}`;
 // Uno solo para todo el juego: Safari deja sonar sin un toque al que ya sonó
 // con uno.
 const reproductor = new Audio();
+reproductor.preservesPitch = true;
+// A qué velocidad se escucha cada personaje. Se cambia acá, sin cambiar el
+// tono ni volver a pagar los audios. Las eligió Facundo de oído.
+const VELOCIDADES = { lumi: 1, bip: 1.08 };
 const ESPERA_AUDIO = 6000; // si no empezó, la frase la dice la voz del dispositivo
 
 // Suma audios: [{ personaje, texto, direccion }].
@@ -184,14 +188,18 @@ export function decir(partes) {
       if (cerrada || miTurno !== turno) return;
       clearTimeout(reloj);
       // Solo salta si el audio se trabó.
-      reloj = setTimeout(terminar, (reproductor.duration || 30) * 1000 + 4000);
+      const segundos = Number.isFinite(reproductor.duration) ? reproductor.duration : 30;
+      reloj = setTimeout(terminar, segundos * 1000 + 4000);
       avisarHabla(true);
       alEmpezar?.();
     };
     reproductor.onended = terminar;
     reproductor.onerror = fallar;
     reloj = setTimeout(fallar, ESPERA_AUDIO);
+    // Al cargar un audio, el navegador vuelve a la velocidad por defecto.
+    reproductor.defaultPlaybackRate = VELOCIDADES[parte.personaje];
     reproductor.src = direccion;
+    reproductor.playbackRate = VELOCIDADES[parte.personaje];
     reproductor.play().catch(fallar);
   }
 
