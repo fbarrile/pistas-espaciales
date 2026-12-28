@@ -213,7 +213,7 @@ function controlBorrar() {
 
 // Se muestra siempre: cada vez puede jugar otra persona.
 const PRESENTACION = [
-  ["lumi", "¡Hola, [nombre]! Soy Lumi. Soy una estrellita. Yo te cuento qué misión vamos a hacer."],
+  ["lumi", "¡Hola, [nombre]! Soy Lumi. Soy una estrellita. Vamos a hacer misiones. Una misión es un viaje para ayudar."],
   ["bip", "¡Hola! Soy Bip. Soy un robot. Yo te doy las pistas y viajo con vos por el espacio."],
 ];
 
@@ -244,8 +244,9 @@ const POR_TRAMO = 5;
 const SOSTENER = 1200; // lo mismo que dura .sostenido en estilo.css
 
 function pantallaMisiones() {
-  const pregunta = "¿Qué misión hacemos, [nombre]?";
-  const globo = armarGlobo("lumi", pregunta);
+  const orden = "Tocá un dibujo para empezar.";
+  const invitacion = `¡Vamos a viajar al espacio, [nombre]! ${orden}`;
+  const globo = armarGlobo("lumi", invitacion);
 
   const armarMision = (m, i) => {
     const estado = estadoDe(i);
@@ -295,7 +296,7 @@ function pantallaMisiones() {
         flecha("adelante", "Misiones siguientes", n + 1));
     }
     const jugables = botones.filter((b) => b.matches(".disponible, .completada"));
-    if (jugables.length) guiar(() => jugables, "Tocá una misión.");
+    if (jugables.length) guiar(() => jugables, orden, { yaDicha: true });
     else sacarGuia();
   };
 
@@ -303,7 +304,7 @@ function pantallaMisiones() {
     globo.nodo,
     camino,
     crear("div", { clase: "pie" },
-      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", pregunta); narrar("lumi", pregunta); }),
+      boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", invitacion); narrar("lumi", invitacion); }),
       navegacion,
       botonSostenido("Adulto: mantener apretado", pantallaAdulto)));
   terminoDeHablar = null;
@@ -311,7 +312,7 @@ function pantallaMisiones() {
   const proxima = misiones.findIndex((_, i) => estadoDe(i) === "disponible");
   const ultima = misiones.filter((m) => m.paquete).length - 1; // se publican en orden
   verTramo(Math.floor((proxima === -1 ? ultima : proxima) / POR_TRAMO));
-  narrar("lumi", pregunta);
+  narrar("lumi", invitacion);
 }
 
 // La línea que une las misiones. Los puntos coinciden con el centro de cada
