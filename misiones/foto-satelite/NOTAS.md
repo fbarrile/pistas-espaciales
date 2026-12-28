@@ -4,7 +4,7 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 
 **Duración estimada:** 5 a 7 minutos.
 
-**Estado:** borrador. El contenido es provisional: sirve para probar la estructura del juego. No se muestra a chicos hasta que Facundo lo revise.
+**Estado:** publicada. Facundo aprobó los datos el 28 de diciembre de 2026.
 
 ## De dónde sale cada texto
 

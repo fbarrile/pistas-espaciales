@@ -4,7 +4,7 @@ El o la astronauta lleva a Ana y Tomás, dos científicos, a la Estación Espaci
 
 **Duración estimada:** 6 a 8 minutos.
 
-**Estado:** borrador. No se muestra a chicos hasta que Facundo lo revise.
+**Estado:** publicada. Facundo aprobó los datos el 28 de diciembre de 2026.
 
 ## De dónde sale cada texto
 

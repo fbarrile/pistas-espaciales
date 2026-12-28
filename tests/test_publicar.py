@@ -14,12 +14,21 @@ RAIZ = Path(__file__).resolve().parent.parent
 MISION = "foto-satelite"
 
 
+def _cambiar_estado(ruta, estado):
+    mision = json.loads(ruta.read_text(encoding="utf-8"))
+    mision["estado"] = estado
+    ruta.write_text(json.dumps(mision), encoding="utf-8")
+
+
 @pytest.fixture
 def repo(tmp_path):
     """Copia de lo que se publica, rodeada de archivos que no deben salir."""
     raiz = tmp_path / "repo"
     shutil.copytree(RAIZ / "juego", raiz / "juego")
     shutil.copytree(RAIZ / "misiones", raiz / "misiones")
+    # Todas arrancan en borrador, para no depender de cuáles ya se publicaron.
+    for ruta in (raiz / "misiones").glob("*/mision.json"):
+        _cambiar_estado(ruta, "borrador")
     (raiz / ".env").write_text("CLAVE=secreta")
     (raiz / "juego" / ".env").write_text("CLAVE=secreta")
     (raiz / "misiones" / MISION / "assets" / ".DS_Store").write_text("x")
@@ -31,9 +40,7 @@ def repo(tmp_path):
 
 def _publicar_mision(raiz):
     ruta = raiz / "misiones" / MISION
-    mision = json.loads((ruta / "mision.json").read_text(encoding="utf-8"))
-    mision["estado"] = "publicada"
-    (ruta / "mision.json").write_text(json.dumps(mision), encoding="utf-8")
+    _cambiar_estado(ruta / "mision.json", "publicada")
     (ruta / "hechos.json").write_text("[]")
 
 
