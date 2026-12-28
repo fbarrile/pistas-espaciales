@@ -85,13 +85,15 @@ set -a; source .env; set +a
 
 ## Jugar
 
-El juego está en `juego/` y es una web estática. Desde la carpeta del repo:
+El juego está en `juego/` y es una web estática. Desde la carpeta del repo, armá una copia del sitio en una carpeta temporal nueva y servila:
 
 ```bash
-python3 -m http.server 8123 --bind 127.0.0.1
+SITIO="$(mktemp -d)" && python3 -m publicar "$SITIO" --con-borradores && python3 -m http.server 8123 --bind 127.0.0.1 --directory "$SITIO"
 ```
 
-Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). No saques `--bind 127.0.0.1`: sin eso, cualquiera en tu red podría leer los archivos del repo, incluido `.env`.
+Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). Para ver un cambio, cortá el servidor con Ctrl+C y corré el comando de nuevo.
+
+No sirvas la carpeta del repo: una misión con código malicioso podría leer `.env`. Tampoco saques `--bind 127.0.0.1`: sin eso, cualquiera en tu red podría abrir los borradores.
 
 - El orden de las misiones está en `misiones/indice.json`. Una misión con `"id": null` todavía no tiene paquete y se ve en gris.
 - Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
@@ -103,7 +105,7 @@ Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). No 
 python -m publicar sitio
 ```
 
-Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. Todavía no hay un sitio publicado (#11).
+Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. También escribe `_headers`, con las cabeceras de seguridad que aplica Cloudflare Pages. Si cambia la política de `juego/index.html`, hay que cambiarla también en `publicar/sitio.py`: un test avisa si no coinciden. Todavía no hay un sitio publicado (#11).
 
 ## Uso del pipeline editorial
 
@@ -159,6 +161,7 @@ agents/
 validador/
   guion.py         Validador de forma del guion (función pura, sin red)
   paquete.py       Validador del paquete de misión
+  svg.py           Revisa que un SVG sea solo un dibujo, sin código
   __main__.py      Entrada python -m validador
 juego/             El motor: la web que reproduce las misiones
 misiones/          Un paquete por misión, y el índice con el orden

@@ -65,7 +65,7 @@ Misiones del MVP.md.
   `llama-3.3-70b-versatile`) está en evaluación. La constante del
   modelo vive en agents/client.py, no repetida en cada script.
 - agents/ — cliente y lógica de cada agente.
-- validador/ — validadores de forma, sin red: guion.py, paquete.py y la
+- validador/ — validadores de forma, sin red: guion.py, paquete.py, svg.py y la
   entrada `python -m validador <ruta>` (un guion o una carpeta de misión). No vive en evals/.
 - publicar/ — arma la carpeta del sitio web, sin red:
   `python -m publicar <salida>`. Copia solo lo permitido (ADR 0003).

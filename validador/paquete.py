@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from validador.guion import _es_texto, validar_pasos
+from validador.svg import errores_svg
 
 FORMATOS_CONOCIDOS = (1,)
 ESTADOS = ("borrador", "publicada")
@@ -19,7 +20,7 @@ TIPOS = ("foto", "entrega", "rescate", "reparacion")
 ESTADOS_HECHO = ("pendiente", "verificado")
 EXTENSIONES = (".svg", ".png", ".jpg", ".webp", ".mp3", ".ogg")
 
-_ID_VALIDO = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+ID_VALIDO = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 # Una ruta de asset es relativa y simple. Estos caracteres solo aparecen
 # en una URL, en una ruta de Windows o en una ruta codificada.
 _CARACTERES_PROHIBIDOS = (":", "\\", "?", "#", "%")
@@ -31,6 +32,9 @@ def _objeto(valor) -> dict:
 
 def _leer_json(ruta: Path):
     """Devuelve (contenido, errores)."""
+    # Un enlace simbólico podría traer un archivo de afuera del paquete.
+    if ruta.is_symlink():
+        return None, [f"{ruta.name} es un enlace simbólico"]
     try:
         return json.loads(ruta.read_text(encoding="utf-8")), []
     except FileNotFoundError:
@@ -95,6 +99,17 @@ def _validar_asset(carpeta: Path, donde: str, ruta) -> list[str]:
     return []
 
 
+def _validar_svgs(carpeta: Path) -> list[str]:
+    """Revisa todos los SVG del paquete, los use o no mision.json: la
+    carpeta assets/ se publica entera."""
+    return [
+        f"{archivo.relative_to(carpeta).as_posix()}: {error}"
+        for archivo in sorted(carpeta.rglob("*"))
+        if archivo.suffix.lower() == ".svg" and archivo.is_file() and not archivo.name.startswith(".")
+        for error in errores_svg(archivo)
+    ]
+
+
 def _validar_mision(mision, carpeta: Path) -> list[str]:
     if not isinstance(mision, dict):
         return ["mision.json no es un objeto JSON"]
@@ -106,7 +121,7 @@ def _validar_mision(mision, carpeta: Path) -> list[str]:
         errores.append(f"formato desconocido: {formato!r}")
 
     id_mision = mision.get("id")
-    if not isinstance(id_mision, str) or not _ID_VALIDO.fullmatch(id_mision):
+    if not isinstance(id_mision, str) or not ID_VALIDO.fullmatch(id_mision):
         errores.append(f"'id' tiene que usar solo minúsculas sin tilde, números y guiones (vale {id_mision!r})")
     elif id_mision != carpeta.resolve().name:
         errores.append(f"el id '{id_mision}' no coincide con la carpeta '{carpeta.resolve().name}'")
@@ -185,6 +200,7 @@ def validar_paquete(carpeta: Path, ids_catalogo) -> list[str]:
     if not errores_hechos:
         publicada = _objeto(mision).get("estado") == "publicada"
         errores.extend(_validar_hechos(hechos, publicada, ids_catalogo))
+    errores.extend(_validar_svgs(carpeta))
     return errores
 
 
