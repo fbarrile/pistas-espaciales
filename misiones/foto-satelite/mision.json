@@ -57,12 +57,12 @@
     "vista": "assets/vista-argentina.svg",
     "accion": "Tocá la cámara para sacar la foto.",
     "imagen": "assets/foto-argentina.svg",
-    "cierre": "El satélite ya da vueltas alrededor de la Tierra. ¡Mirá su primera foto! Es Argentina. Este satélite ayuda a las personas que cultivan alimentos a saber si el suelo tiene agua.",
-    "porque_nave": "¿Sabés por qué vinimos en este cohete? Porque el Falcon 9 llevó al espacio a los satélites argentinos SAOCOM.",
+    "cierre": "El satélite ya da vueltas alrededor de la Tierra. ¡Mirá su primera foto! Es Argentina.",
+    "porque_nave": "¿Sabés por qué vinimos en este cohete? Porque el Falcon 9 también llevó al espacio a los satélites argentinos SAOCOM. Los SAOCOM miden el agua que hay en el suelo. Eso ayuda a las personas que cultivan alimentos.",
     "figurita": {
-      "nombre": "Satélite SAOCOM",
+      "nombre": "Satélite",
       "palabra": "SATÉLITE",
-      "dato": "Los satélites SAOCOM son argentinos. Miden el agua que hay en el suelo.",
+      "dato": "Los satélites dan vueltas alrededor de la Tierra. Algunos satélites sacan fotos.",
       "imagen": "assets/figurita-satelite.svg"
     }
   },

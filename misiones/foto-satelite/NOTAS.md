@@ -8,12 +8,12 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 
 ## De dónde sale cada texto
 
-- **Inicio y Llegada:** de "Misiones del MVP". Hay dos cambios. "En un ratito vamos a despegar" no está acá, porque ese aviso es igual en todas las misiones y lo pone el motor. La frase de la acción ("Tocá la cámara para sacar la foto.") es nueva.
+- **Inicio y Llegada:** de "Misiones del MVP". Hay tres cambios. "En un ratito vamos a despegar" no está acá, porque ese aviso es igual en todas las misiones y lo pone el motor. La frase de la acción ("Tocá la cámara para sacar la foto.") es nueva. Y el satélite de la misión ya no es un SAOCOM (ver Decisiones).
 - **Pistas:** de una corrida del guionista, sin edición humana. Se hicieron seis corridas y se eligió una. Esta es la idea que recibió:
 
 > La primera foto del satélite. Un satélite nuevo tiene que sacar su primera foto, y tiene que ser de nuestro país, Argentina. La misión tiene exactamente 2 pasos. Paso 1: en qué continente está nuestro país; opciones: Sudamérica (correcta), Europa y Asia. Paso 2: cuál es nuestro país, por su bandera; opciones: Argentina (correcta), Brasil y Colombia. La pista del paso 1 dice que nuestro país está en la parte de abajo de la Tierra, y que cerca hay mucho hielo y pingüinos. La pista del paso 2 dice que la bandera de nuestro país es celeste y blanca, con un sol en el medio. Las pistas no nombran la respuesta. Las devoluciones del paso 1 dicen si ese continente está en la parte de arriba o de abajo de la Tierra. Las devoluciones del paso 2 dicen los colores de esa bandera
 
-- **Figurita:** "Misiones del MVP" proponía dos, el satélite SAOCOM y el cohete Falcon 9. El formato admite una, y quedó la del satélite.
+- **Figurita:** "Misiones del MVP" proponía dos, el satélite SAOCOM y el cohete Falcon 9. El formato admite una, y quedó la del satélite, sin nombre propio.
 - **Imágenes:** son provisorias. Las formas de los países son aproximadas.
 
 ## Decisiones
@@ -21,6 +21,7 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 - Hay un aviso antes del despegue. El sonido del cohete es suave y se puede silenciar; la cuenta regresiva es opcional.
 - El porqué del Falcon 9 ("satélites argentinos") adelanta la respuesta del paso 2. Por eso se cuenta en la Llegada y no en el Inicio.
 - Ninguna opción incorrecta cumple la pista de su paso. Por eso no se usan estas pistas: "montañas muy altas" (África, Europa y Colombia también tienen), "río muy ancho" (Egipto tiene el Nilo) y "hielo y pingüinos" como pista de país (Chile también). Uruguay no puede ser opción del paso 2: su bandera también es celeste y blanca, con un sol.
+- El satélite que saca la foto no tiene nombre. Los SAOCOM usan un radar, no una cámara de fotos, así que aparecen solo en el porqué del Falcon 9, con lo que miden y para qué sirve.
 - La vista del planeta muestra varios continentes, y la de Sudamérica no marca ningún país, para no adelantar las respuestas.
 - "La tierra" se cambió por "el suelo", para no confundirla con la Tierra, el planeta.
 - El país debería ser configurable si el juego se usa fuera de Argentina.
@@ -28,7 +29,6 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 
 ## Para revisar
 
-- **Los satélites SAOCOM usan un radar, no una cámara de fotos.** La misión cuenta que el satélite saca una foto y después lo presenta como SAOCOM. Hay que decidir si se separan las dos ideas.
 - El dato del Falcon 9 y los SAOCOM está pendiente de verificar con la CONAE. Se puede jugar en el prototipo, pero no mostrar a chicos hasta verificarlo.
 - "Arriba" y "abajo" de la Tierra se refieren a cómo se ve en la pantalla, con el norte arriba. Hay que revisar si es literal para un chico de 4 años. Además, el norte de Sudamérica está en el hemisferio norte, y una parte chica de Asia está en el sur.
 - La pista del paso 1 dice que cerca de nuestro país hay "mucho hielo y muchos pingüinos". Hay que verificarlo y agregarlo al catálogo.
