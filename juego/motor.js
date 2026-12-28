@@ -166,7 +166,8 @@ function pantallaAdulto() {
 
   const datos = crear("div", { clase: "datos" },
     crear("h1", { texto: "Pistas Espaciales" }),
-    crear("p", { clase: "subtitulo", texto: "Esta pantalla es para quien acompaña a jugar." }),
+    crear("div", { clase: "para-quien" }, dibujo("acompanar"),
+      crear("p", { clase: "subtitulo", texto: "Esta pantalla es para quien acompaña a jugar." })),
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
     crear("label", { clase: "quien-juega", htmlFor: "nombre" },
       crear("span", { texto: "¿Quién juega?" }), nombre,
@@ -334,7 +335,7 @@ function dibujarCamino(cantidad, vieneDeAntes, sigue) {
 // Con teclado o lector de pantalla alcanza con activarlo.
 function botonSostenido(texto, funcion) {
   let reloj;
-  const b = boton("discreto sostenido", null, texto, (e) => { if (e.detail === 0) funcion(); });
+  const b = boton("discreto sostenido", "acompanar", texto, (e) => { if (e.detail === 0) funcion(); });
   const soltar = () => { clearTimeout(reloj); b.classList.remove("apretado"); };
   b.onpointerdown = () => {
     soltar();
