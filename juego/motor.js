@@ -166,7 +166,7 @@ function pantallaAdulto() {
 
   const datos = crear("div", { clase: "datos" },
     crear("h1", { texto: "Pistas Espaciales" }),
-    crear("p", { clase: "subtitulo", texto: "Esta pantalla es para el adulto." }),
+    crear("p", { clase: "subtitulo", texto: "Esta pantalla es para quien acompaña a jugar." }),
     hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
     crear("label", { clase: "quien-juega", htmlFor: "nombre" },
       crear("span", { texto: "¿Quién juega?" }), nombre,
@@ -306,7 +306,7 @@ function pantallaMisiones() {
     crear("div", { clase: "pie" },
       boton("amarillo", "repetir", "Repetir", () => { globo.cambiar("lumi", invitacion); narrar("lumi", invitacion); }),
       navegacion,
-      botonSostenido("Adulto: mantener apretado", pantallaAdulto)));
+      botonSostenido("Para quien acompaña: mantener apretado", pantallaAdulto)));
   terminoDeHablar = null;
   // Se abre donde está la próxima misión o, si no queda ninguna, la última.
   const proxima = misiones.findIndex((_, i) => estadoDe(i) === "disponible");
@@ -603,7 +603,7 @@ async function arrancar() {
     if (!suelta && !misiones.some((m) => m.paquete)) {
       mostrar("adulto",
         crear("h1", { texto: "Pistas Espaciales" }),
-        crear("p", { clase: "subtitulo", texto: "Este mensaje es para el adulto." }),
+        crear("p", { clase: "subtitulo", texto: "Este mensaje es para quien acompaña a jugar." }),
         crear("p", { clase: "aviso", texto: "Todavía no hay misiones listas para jugar. Las estamos preparando." }));
       return;
     }
@@ -612,7 +612,7 @@ async function arrancar() {
     console.error(error);
     mostrar("adulto",
       crear("h1", { texto: "Pistas Espaciales" }),
-      crear("p", { clase: "aviso", texto: "El juego no se pudo abrir. Este mensaje es para el adulto." }),
+      crear("p", { clase: "aviso", texto: "El juego no se pudo abrir. Este mensaje es para quien acompaña a jugar." }),
       crear("p", { clase: "detalle", texto: error.message }));
   }
 }
