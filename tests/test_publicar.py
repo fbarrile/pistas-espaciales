@@ -1,6 +1,7 @@
 """Tests de la carpeta que se publica en la web. Sin red."""
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -66,8 +67,37 @@ def test_solo_sale_lo_permitido(repo, con_borradores):
         for a in (RAIZ / "misiones" / MISION / "assets").iterdir() if not a.name.startswith(".")
     }
     assert _archivos(salida) == motor | assets | {
-        "index.html", "misiones/indice.json", f"misiones/{MISION}/mision.json",
+        "_headers", "index.html", "misiones/indice.json", f"misiones/{MISION}/mision.json",
     }
+
+
+def _cabeceras(salida):
+    """{ruta: {cabecera: valor}} del archivo _headers."""
+    reglas, actual = {}, None
+    for linea in (salida / "_headers").read_text(encoding="utf-8").splitlines():
+        if linea.startswith("/"):
+            actual = reglas.setdefault(linea, {})
+        elif linea:
+            nombre, valor = linea.strip().split(": ", 1)
+            actual[nombre] = valor
+    return reglas
+
+
+def test_las_cabeceras_repiten_la_politica_del_juego(repo):
+    # Si cambia una sola, el navegador aplica las dos y algo deja de andar.
+    salida, _ = _armar(repo)
+    pagina = (RAIZ / "juego" / "index.html").read_text(encoding="utf-8")
+    del_juego = re.search(r'Content-Security-Policy" content="([^"]+)"', pagina).group(1)
+    todas = _cabeceras(salida)["/*"]
+    assert todas["Content-Security-Policy"] == f"{del_juego}; frame-ancestors 'none'"
+    assert todas["X-Content-Type-Options"] == "nosniff"
+
+
+def test_los_archivos_de_las_misiones_no_ejecutan_codigo(repo):
+    salida, _ = _armar(repo)
+    politica = _cabeceras(salida)["/misiones/*"]["Content-Security-Policy"].split("; ")
+    assert "sandbox" in politica and "default-src 'none'" in politica
+    assert not any(p.startswith("script-src") for p in politica)
 
 
 def test_no_pisa_una_carpeta_con_archivos(repo):

@@ -27,6 +27,21 @@ PORTADA = """<!doctype html>
 """
 
 
+# Cabeceras que aplica Cloudflare Pages. La primera política es la de
+# juego/index.html más frame-ancestors, que no funciona en una etiqueta
+# <meta>. La segunda se suma a la primera: aunque un SVG con código pase el
+# validador, no se ejecuta al abrir su dirección.
+CABECERAS = """/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/misiones/*
+  Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:
+"""
+
+
 class SitioInvalido(Exception):
     """El sitio no se puede armar. El mensaje dice por qué."""
 
@@ -92,4 +107,5 @@ def armar_sitio(raiz: Path, salida: Path, ids_catalogo, con_borradores: bool = F
         encoding="utf-8",
     )
     (salida / "index.html").write_text(PORTADA, encoding="utf-8")
+    (salida / "_headers").write_text(CABECERAS, encoding="utf-8")
     return incluidas

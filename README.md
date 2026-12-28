@@ -105,7 +105,7 @@ No sirvas la carpeta del repo: una misión con código malicioso podría leer `.
 python -m publicar sitio
 ```
 
-Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. Todavía no hay un sitio publicado (#11).
+Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. También escribe `_headers`, con las cabeceras de seguridad que aplica Cloudflare Pages. Si cambia la política de `juego/index.html`, hay que cambiarla también en `publicar/sitio.py`: un test avisa si no coinciden. Todavía no hay un sitio publicado (#11).
 
 ## Uso del pipeline editorial
 
