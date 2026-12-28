@@ -58,6 +58,11 @@ def _archivos(salida):
     return {a.relative_to(salida).as_posix() for a in salida.rglob("*") if a.is_file()}
 
 
+def _publicables(carpeta, prefijo):
+    """Los archivos del repo que tienen que salir: todos menos los ocultos."""
+    return {prefijo + a for a in _archivos(carpeta) if not any(p.startswith(".") for p in a.split("/"))}
+
+
 def test_un_borrador_no_se_publica_y_figura_como_no_listo(repo):
     salida, incluidas = _armar(repo)
     assert incluidas == []
@@ -75,12 +80,11 @@ def test_solo_sale_lo_permitido(repo, con_borradores):
     # Los borradores salen todos; publicada hay una sola.
     esperadas = [m["id"] for m in _misiones_con_paquete()] if con_borradores else [MISION]
     assert incluidas == esperadas
-    motor = {f"juego/{a.name}" for a in (RAIZ / "juego").iterdir() if not a.name.startswith(".")}
-    paquetes = {f"misiones/{id_mision}/mision.json" for id_mision in esperadas} | {
-        f"misiones/{id_mision}/assets/{a.name}"
+    motor = _publicables(RAIZ / "juego", "juego/")
+    paquetes = {f"misiones/{id_mision}/mision.json" for id_mision in esperadas}.union(*(
+        _publicables(RAIZ / "misiones" / id_mision / "assets", f"misiones/{id_mision}/assets/")
         for id_mision in esperadas
-        for a in (RAIZ / "misiones" / id_mision / "assets").iterdir() if not a.name.startswith(".")
-    }
+    ))
     assert _archivos(salida) == motor | paquetes | {"_headers", "index.html", "misiones/indice.json"}
 
 

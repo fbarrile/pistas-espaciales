@@ -187,7 +187,8 @@ function pantallaAdulto() {
       casilla("cuenta", "Cuenta regresiva antes del despegue"),
       crear("div", { clase: "fila" },
         boton("amarillo", "repetir", "Probar las voces", () => probarVoces("lumi", "bip")),
-        !suelta && completadas().size > 0 && controlBorrar())));
+        !suelta && completadas().size > 0 && controlBorrar())),
+    crear("p", { clase: "creditos", texto: "Voces generadas con elevenlabs.io" }));
   mostrar("adulto portada",
     crear("div", { clase: "cielo" }, dibujo("lumi", "personaje"), dibujo("bip", "personaje")),
     datos);

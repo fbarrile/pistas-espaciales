@@ -9,9 +9,9 @@ from pathlib import Path
 
 from validador.audios import SIN_NOMBRE, frases_de_mision
 
-# Voces de ElevenLabs que eligió Facundo. None: todavía no hay, y esas
-# frases las dice la voz del dispositivo. Un id de voz no es secreto.
-VOCES = {"lumi": "fQliGXtt7iUiCv49UhpV", "bip": None}
+# Voces de ElevenLabs que eligió Facundo. Con None, las frases de ese
+# personaje las dice la voz del dispositivo. Un id de voz no es secreto.
+VOCES = {"lumi": "cgSgspJ2msm6clMCkdW9", "bip": "cjVigY5qzO86Huf0OWal"}  # Jessica y Eric
 
 # La voz las lee mal si no se le aclara. En la pantalla no cambia nada.
 PRONUNCIACION = {"SLS": "ese, ele, ese", "NASA": "NASA"}

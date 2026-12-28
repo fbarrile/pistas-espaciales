@@ -40,3 +40,8 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 - "Arriba" y "abajo" de la Tierra se refieren a cómo se ve en la pantalla, con el norte arriba. Hay que revisar si es literal para un chico de 4 años. Además, el norte de Sudamérica está en el hemisferio norte, y una parte chica de Asia está en el sur.
 - La pista del paso 1 dice que cerca de nuestro país hay "mucho hielo y muchos pingüinos". Hay que verificarlo y agregarlo al catálogo.
 - Las palabras nuevas están pendientes de validar.
+
+## Voces
+
+- Los audios de `assets/voz/` son de ElevenLabs: Lumi es Jessica y Bip es Eric. Los eligió Facundo el 28 de diciembre de 2026.
+- Se generaron con el plan gratis, que pide mencionar al servicio y no permite uso comercial. La mención está en la primera pantalla.

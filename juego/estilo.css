@@ -95,6 +95,7 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 .fila { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 10px 0; }
 .borrar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 16px; }
 .adulto .discreto { font-size: 16px; }
+.creditos { font-size: 14px; font-weight: 500; }
 
 /* Globo de diálogo: la punta señala a quien habla. */
 .globo { display: flex; align-items: center; gap: calc(var(--aire) + 14px); }
