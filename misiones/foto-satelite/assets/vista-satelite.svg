@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <title>Un satélite nuevo arriba de la Tierra</title>
+  <rect width="800" height="600" fill="#1b2440"/>
+  <g fill="#ffffff">
+    <circle cx="90" cy="80" r="3"/><circle cx="210" cy="150" r="2"/><circle cx="160" cy="300" r="3"/><circle cx="300" cy="60" r="2"/>
+    <circle cx="500" cy="50" r="3"/><circle cx="640" cy="110" r="2"/><circle cx="720" cy="230" r="3"/><circle cx="60" cy="210" r="2"/><circle cx="600" cy="380" r="2"/>
+  </g>
+  <circle cx="400" cy="1000" r="540" fill="#5b9bd5" stroke="#22304f" stroke-width="6"/>
+  <path d="M150 560 Q240 510 330 540 Q330 590 270 610 H130 Z M520 520 Q610 520 680 580 L690 610 H540 Q500 560 520 520 Z" fill="#7cbf6b"/>
+  <path d="M350 500 Q400 486 460 498 M230 575 Q290 560 340 580" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <g stroke="#22304f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M250 270 H550" fill="none" stroke="#c9d3df" stroke-width="12"/>
+    <path d="M212 216 H322 V324 H212 Z M478 216 H588 V324 H478 Z" fill="#4a78b6"/>
+    <path d="M267 216 V324 M212 270 H322 M533 216 V324 M478 270 H588" fill="none" stroke-width="5"/>
+    <path d="M400 190 V160" fill="none"/>
+    <circle cx="400" cy="150" r="10" fill="#ffc83d"/>
+    <rect x="345" y="190" width="110" height="150" rx="14" fill="#ffffff"/>
+    <rect x="370" y="340" width="60" height="34" rx="6" fill="#8d9bb3"/>
+    <circle cx="400" cy="262" r="32" fill="#22304f"/>
+    <circle cx="400" cy="262" r="16" fill="#9fd4ff"/>
+  </g>
+</svg>

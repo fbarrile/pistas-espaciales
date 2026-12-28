@@ -1,4 +1,5 @@
-// Avance del dispositivo: solo los id de las misiones completadas.
+// Lo que se guarda en el dispositivo: los id de las misiones completadas y
+// los ajustes de sonido.
 // Nunca se guarda el nombre.
 
 const CLAVE = "pistas-espaciales:completadas";
@@ -25,5 +26,25 @@ export function borrarAvance() {
     localStorage.removeItem(CLAVE);
   } catch {
     // Nada que borrar.
+  }
+}
+
+const CLAVE_AJUSTES = "pistas-espaciales:ajustes";
+
+// Devuelve solo los ajustes conocidos que se guardaron bien.
+export function leerAjustes() {
+  try {
+    const { sonido, cuenta } = JSON.parse(localStorage.getItem(CLAVE_AJUSTES)) ?? {};
+    return Object.fromEntries(Object.entries({ sonido, cuenta }).filter(([, v]) => typeof v === "boolean"));
+  } catch {
+    return {};
+  }
+}
+
+export function guardarAjustes({ sonido, cuenta }) {
+  try {
+    localStorage.setItem(CLAVE_AJUSTES, JSON.stringify({ sonido, cuenta }));
+  } catch {
+    // Sin almacenamiento, los ajustes valen hasta cerrar el juego.
   }
 }
