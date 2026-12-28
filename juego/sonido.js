@@ -45,12 +45,23 @@ export function armarSonido(ctx, segundos, inicio) {
 export function prepararSonido() {
   const Contexto = window.AudioContext || window.webkitAudioContext;
   if (!Contexto) return;
+  // En iPad y iPhone, el modo silencio apaga este sonido pero no la voz.
+  // "playback" pide que se escuche igual: el adulto ya lo puede apagar.
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* no se puede cambiar */ }
+  // Safari puede dejar el audio interrumpido después de una voz o de
+  // cambiar de app: en ese caso se arma de nuevo.
+  if (contexto && contexto.state !== "running") {
+    contexto.close().catch(() => {});
+    contexto = null;
+  }
   contexto ||= new Contexto();
   contexto.resume();
 }
 
 export function sonarDespegue(segundos) {
-  prepararSonido();
   if (!contexto) return;
-  contexto.resume().then(() => armarSonido(contexto, segundos, contexto.currentTime + 0.05));
+  // Si el audio todavía no arrancó, su reloj está quieto: el sonido queda
+  // pedido y empieza cuando arranque.
+  contexto.resume();
+  armarSonido(contexto, segundos, contexto.currentTime + 0.05);
 }

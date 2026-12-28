@@ -301,14 +301,15 @@ function armarEscena({ mision, asset }) {
       vista.replaceChildren(nodo);
     },
     // Muestra un texto, lo dice y define qué hace REPETIR.
-    contar(personaje, texto, { extra, alRepetir } = {}) {
+    contar(personaje, texto, { extra, callado } = {}) {
       const globo = armarGlobo(personaje, texto);
       panel.replaceChildren(...[globo.nodo, extra].filter(Boolean));
       opciones.replaceChildren();
       opciones.hidden = true;
-      repetir = alRepetir || (() => narrar(personaje, texto));
+      repetir = () => narrar(personaje, texto);
       sacarGuia();
-      narrar(personaje, texto);
+      terminoDeHablar = null;
+      if (!callado) narrar(personaje, texto);
       return globo;
     },
     seguir(funcion, texto = "Seguir", nombreDibujo = "seguir", opcionesGuia) {
@@ -383,7 +384,7 @@ function paso(n) {
 
   escena.ver(vista || mision.inicio.vista);
   escena.seguir(null);
-  const globo = escena.contar("bip", pista);
+  const globo = escena.contar("bip", pista, { callado: true }); // la dice decirPista()
 
   const botones = opciones.map((opcion, i) =>
     crear("button", { type: "button", clase: "opcion", onclick: () => elegir(i) },
