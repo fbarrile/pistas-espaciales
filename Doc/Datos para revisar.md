@@ -1,8 +1,8 @@
 # Datos para revisar
 
-Los 82 datos que usan las cinco misiones, con su fuente. Lo preparó Claude y Facundo aprobó todos el 28 de diciembre de 2026.
+Los 83 datos que usan las cinco misiones, con su fuente. Lo preparó Claude y Facundo aprobó todos el 28 de diciembre de 2026.
 
-- **Verificado** (82): Facundo lo aprobó y ya está en el catálogo.
+- **Verificado** (83): Facundo lo aprobó y ya está en el catálogo.
 
 Un dato nuevo se verifica en su fuente y lo aprueba Facundo antes de entrar al catálogo.
 
@@ -52,6 +52,7 @@ Un dato nuevo se verifica en su fuente y lo aprueba Facundo antes de entrar al c
 | 2.15 | En la Estación Espacial las cosas y los astronautas flotan. | **Verificado** | [ver](https://www.nasa.gov/missions/station/human-research-studying-astronaut-physiology/) |  |
 | 2.16 | En la Estación Espacial se estudia el fuego. | **Verificado** | [ver](https://www.nasa.gov/missions/station/iss-research/studying-combustion-and-fire-safety/) |  |
 | 2.17 | En la Estación Espacial se estudia el cuerpo de los astronautas. | **Verificado** | [ver](https://www.nasa.gov/missions/station/human-research-studying-astronaut-physiology/) |  |
+| 2.18 | Un cohete Falcon 9 lleva la Crew Dragon al espacio. | **Verificado** | [ver](https://www.nasa.gov/humans-in-space/commercial-space/commercial-crew-program/commercial-crew-program-overview/) |  |
 
 ## Misión 3: La cámara del Apolo 11
 

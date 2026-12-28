@@ -83,5 +83,10 @@
     "texto": "En la Estación Espacial se estudia el cuerpo de los astronautas.",
     "estado": "verificado",
     "catalogo": "iss-cuerpo"
+  },
+  {
+    "texto": "Un cohete Falcon 9 lleva la Crew Dragon al espacio.",
+    "estado": "verificado",
+    "catalogo": "crew-dragon-falcon-9"
   }
 ]
