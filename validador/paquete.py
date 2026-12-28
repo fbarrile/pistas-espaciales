@@ -11,6 +11,7 @@ import json
 import re
 from pathlib import Path
 
+from validador.foto import EXTENSIONES_FOTO, errores_foto
 from validador.guion import _es_texto, validar_pasos
 from validador.svg import errores_svg
 
@@ -99,14 +100,23 @@ def _validar_asset(carpeta: Path, donde: str, ruta) -> list[str]:
     return []
 
 
-def _validar_svgs(carpeta: Path) -> list[str]:
-    """Revisa todos los SVG del paquete, los use o no mision.json: la
-    carpeta assets/ se publica entera."""
+def _errores_imagen(archivo: Path) -> list[str]:
+    extension = archivo.suffix.lower()
+    if extension == ".svg":
+        return errores_svg(archivo)
+    if extension in EXTENSIONES_FOTO:
+        return errores_foto(archivo.read_bytes(), extension)
+    return []
+
+
+def _validar_imagenes(carpeta: Path) -> list[str]:
+    """Revisa todos los dibujos y fotos del paquete, los use o no
+    mision.json: la carpeta assets/ se publica entera."""
     return [
         f"{archivo.relative_to(carpeta).as_posix()}: {error}"
         for archivo in sorted(carpeta.rglob("*"))
-        if archivo.suffix.lower() == ".svg" and archivo.is_file() and not archivo.name.startswith(".")
-        for error in errores_svg(archivo)
+        if archivo.is_file() and not archivo.name.startswith(".")
+        for error in _errores_imagen(archivo)
     ]
 
 
@@ -200,7 +210,7 @@ def validar_paquete(carpeta: Path, ids_catalogo) -> list[str]:
     if not errores_hechos:
         publicada = _objeto(mision).get("estado") == "publicada"
         errores.extend(_validar_hechos(hechos, publicada, ids_catalogo))
-    errores.extend(_validar_svgs(carpeta))
+    errores.extend(_validar_imagenes(carpeta))
     return errores
 
 
