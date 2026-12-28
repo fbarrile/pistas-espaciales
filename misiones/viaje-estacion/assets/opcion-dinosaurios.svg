@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Un dinosaurio</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><path d="M30 250 Q90 246 118 196 Q160 144 226 164 Q262 158 268 106 Q270 54 318 52 Q366 54 366 84 Q362 104 316 104 Q318 190 270 232 V312 H234 V258 Q200 268 168 256 V312 H132 V246 Q90 282 30 250 Z" fill="#7fb069"/><circle cx="322" cy="74" r="6" fill="#22304f" stroke="none"/><path d="M334 92 Q346 96 356 90" fill="none"/>
+  </g>
+</svg>

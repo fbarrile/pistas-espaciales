@@ -69,7 +69,7 @@ El jugador es astronauta, y el juego siempre lo llama por su nombre (o por el de
 | Tipo | Encargo | Ejemplo | Lugar a encontrar |
 | --- | --- | --- | --- |
 | Rescate | Encontrar a alguien o algo | Lumi juega a las escondidas en el espacio | Europa, una luna de Júpiter |
-| Entrega | Llevar algo a quien lo necesita | Los astronautas quieren fruta fresca | La Estación Espacial Internacional |
+| Entrega | Llevar algo a quien lo necesita | Dos científicos llevan semillas para estudiar las plantas | La Estación Espacial Internacional |
 | Foto | Sacar una foto del lugar correcto | La primera foto de un satélite nuevo | Argentina, vista desde el espacio |
 | Reparación | Arreglar algo que dejó de funcionar | Un rover se quedó sin batería | Monte Olimpo, en Marte |
 | Aterrizaje | Encontrar un lugar seguro para bajar | La nave busca un lugar plano y sin rocas | La Luna |
@@ -162,7 +162,7 @@ Si explicar por qué se eligió esa nave adelanta el destino, el Inicio solo dic
 | Misión | Destino | Nave | Por qué esta nave |
 | --- | --- | --- | --- |
 | 1. Foto | La órbita de la Tierra, sobre Argentina | Falcon 9 | Es el cohete que llevó al espacio a los satélites argentinos SAOCOM. |
-| 2. Entrega | La Estación Espacial Internacional | Dragon de carga | Lleva comida, agua y herramientas a la Estación Espacial y se engancha a ella. |
+| 2. Entrega | La Estación Espacial Internacional | Crew Dragon | Lleva astronautas a la Estación Espacial y se engancha a ella. |
 | 3. Rescate | El Mar de la Tranquilidad, en la Luna | Orion, del programa Artemis | Es la nave que hoy lleva personas de vuelta hacia la Luna; el Apolo 11 aparece como la historia de la misión. |
 | 4. Reparación | Monte Olimpo, en Marte | Mars 2020 (llegó en 2021) | Fue la nave que llevó al rover Perseverance hasta Marte. |
 | 5. Rescate | Europa, una luna de Júpiter | Europa Clipper | Está viajando de verdad hacia Europa para estudiar su hielo. |

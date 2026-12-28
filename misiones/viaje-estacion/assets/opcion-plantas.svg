@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Una planta</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><g transform="translate(200 245) scale(1.15)"><path d="M0 0 V-120" fill="none" stroke="#2f7a4f" stroke-width="9"/><path d="M0 -40 Q-56 -44 -64 -92 Q-10 -90 0 -40 Z M0 -66 Q54 -72 62 -120 Q8 -116 0 -66 Z M0 -112 Q-30 -146 0 -180 Q30 -146 0 -112 Z" fill="#6fbf73"/><path d="M-46 0 H46 L34 70 H-34 Z" fill="#d1603d"/></g>
+  </g>
+</svg>

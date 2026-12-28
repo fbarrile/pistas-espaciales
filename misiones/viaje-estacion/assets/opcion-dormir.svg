@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Una persona duerme en una bolsa de dormir</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><rect x="110" y="60" width="180" height="270" rx="60" fill="#5b9bd5"/><circle cx="200" cy="126" r="50" fill="#e8b48c"/><path d="M150 116 Q152 70 200 70 Q248 70 250 116 Q224 96 200 96 Q176 96 150 116 Z" fill="#4a2f22"/><path d="M172 130 Q181 139 190 130 M210 130 Q219 139 228 130 M188 152 Q200 160 212 152" fill="none"/><path d="M110 196 H290 M110 260 H290" fill="none"/>
+  </g>
+</svg>

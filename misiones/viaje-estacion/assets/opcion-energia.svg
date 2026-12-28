@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img">
+  <title>Una lámpara encendida</title>
+  <g stroke="#22304f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<rect width="400" height="360" fill="#e7edf4" stroke="none"/><circle cx="200" cy="150" r="128" fill="#fff0b3" stroke="none"/><path d="M160 226 Q160 204 140 184 A78 78 0 1 1 260 184 Q240 204 240 226 Z" fill="#ffd34d"/><path d="M184 226 L176 160 L200 176 L224 160 L216 226" fill="none"/><path d="M162 226 H238 V276 Q238 300 200 304 Q162 300 162 276 Z" fill="#8a909c"/><path d="M162 250 H238 M162 274 H238" fill="none"/>
+  </g>
+</svg>

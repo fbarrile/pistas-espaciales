@@ -2,7 +2,7 @@
   "formato": 1,
   "misiones": [
     { "id": "foto-satelite", "titulo": "La primera foto del satélite", "tipo": "foto" },
-    { "id": null, "titulo": "Fruta para la Estación Espacial", "tipo": "entrega" },
+    { "id": "viaje-estacion", "titulo": "Viaje a la Estación Espacial", "tipo": "entrega" },
     { "id": null, "titulo": "La cámara del Apolo 11", "tipo": "rescate" },
     { "id": null, "titulo": "El rover sin batería", "tipo": "reparacion" },
     { "id": null, "titulo": "¿Dónde está Lumi?", "tipo": "rescate" }

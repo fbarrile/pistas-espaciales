@@ -1,0 +1,99 @@
+{
+  "formato": 1,
+  "id": "viaje-estacion",
+  "estado": "borrador",
+  "titulo": "Viaje a la Estación Espacial",
+  "tipo": "entrega",
+  "destino": "La Estación Espacial Internacional",
+  "nave": "Crew Dragon",
+  "nave_imagen": "assets/nave-crew-dragon.svg",
+  "inicio": {
+    "vista": "assets/vista-cientificos.svg",
+    "objetivo": "Hola, [nombre]. Ellos son Ana y Tomás. Son científicos. Hoy los vamos a llevar a la Estación Espacial. Ahí viven y trabajan astronautas. Vamos a responder preguntas para llegar.",
+    "nave": "Vamos en la nave Crew Dragon. En esta nave viajan personas. Un cohete la sube al espacio."
+  },
+  "pistas": {
+    "pasos": [
+      {
+        "vista": "assets/vista-espacio.svg",
+        "pista_narrada": "La Estación Espacial da vueltas alrededor de un planeta. Es azul y tiene nubes blancas. ¿Qué planeta es?",
+        "opciones": [
+          {
+            "texto": "Marte",
+            "imagen": "assets/planeta-marte.svg",
+            "devolucion": "Marte es rojo. El planeta que buscamos es azul."
+          },
+          {
+            "texto": "La Tierra",
+            "imagen": "assets/planeta-tierra.svg",
+            "devolucion": "¡Muy bien! La Tierra es azul y tiene nubes blancas. La Estación Espacial da vueltas alrededor de la Tierra."
+          },
+          {
+            "texto": "Júpiter",
+            "imagen": "assets/planeta-jupiter.svg",
+            "devolucion": "Júpiter tiene rayas naranjas y blancas. El planeta que buscamos es azul."
+          }
+        ],
+        "indice_correcto": 1
+      },
+      {
+        "vista": "assets/vista-estacion.svg",
+        "pista_narrada": "Ya vemos la Estación Espacial. Tiene paneles solares. Los paneles reciben la luz del Sol. Con eso funcionan las lámparas y las computadoras. ¿Para qué sirven los paneles?",
+        "opciones": [
+          {
+            "texto": "Para dormir",
+            "imagen": "assets/opcion-dormir.svg",
+            "devolucion": "Los astronautas duermen adentro de la Estación. Los paneles están afuera."
+          },
+          {
+            "texto": "Para mirar afuera",
+            "imagen": "assets/opcion-ventana.svg",
+            "devolucion": "Para mirar afuera están las ventanas. Los paneles reciben la luz del Sol."
+          },
+          {
+            "texto": "Para dar energía",
+            "imagen": "assets/opcion-energia.svg",
+            "devolucion": "¡Muy bien! Los paneles solares dan energía. Con la energía funcionan las lámparas y las computadoras."
+          }
+        ],
+        "indice_correcto": 2
+      },
+      {
+        "vista": "assets/vista-semillas.svg",
+        "pista_narrada": "Ana y Tomás llevan una caja. Adentro hay semillas. ¿Qué van a estudiar?",
+        "opciones": [
+          {
+            "texto": "Las plantas",
+            "imagen": "assets/opcion-plantas.svg",
+            "devolucion": "¡Muy bien! De las semillas crecen plantas. Ana y Tomás van a estudiar las plantas."
+          },
+          {
+            "texto": "Los volcanes",
+            "imagen": "assets/opcion-volcanes.svg",
+            "devolucion": "De los volcanes sale lava. En la caja hay semillas."
+          },
+          {
+            "texto": "Los dinosaurios",
+            "imagen": "assets/opcion-dinosaurios.svg",
+            "devolucion": "Los dinosaurios se estudian con sus huesos. En la caja hay semillas."
+          }
+        ],
+        "indice_correcto": 0
+      }
+    ]
+  },
+  "llegada": {
+    "vista": "assets/vista-llegada.svg",
+    "accion": "Llegamos a la Estación Espacial. Tocá la caja para entregar las semillas.",
+    "imagen": "assets/llegada-plantas.svg",
+    "cierre": "Ana y Tomás ya están en la Estación Espacial. Van a estudiar cómo crecen las plantas. Están contentos.",
+    "porque_nave": "¿Sabés por qué vinimos en esta nave? Porque la Crew Dragon lleva astronautas de verdad a la Estación Espacial.",
+    "figurita": {
+      "nombre": "Estación Espacial",
+      "palabra": "ESTACIÓN",
+      "dato": "En la Estación Espacial las cosas flotan.",
+      "imagen": "assets/vista-estacion.svg"
+    }
+  },
+  "palabras_nuevas": ["ESTACIÓN", "PLANETA", "PANEL", "ENERGÍA", "SEMILLA"]
+}
