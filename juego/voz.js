@@ -1,9 +1,9 @@
 // Voz del juego: los audios de cada frase y, si falta uno, la síntesis de
 // voz del navegador, en español.
 //
-// La voz nunca dice el nombre de quien juega: dice "astronauta". Un audio no
-// puede decir cualquier nombre, y algunas voces del navegador mandan el texto
-// a internet. El nombre solo se ve en la pantalla.
+// La voz le dice "astronauta" a quien juega. El juego no pide el nombre: un
+// audio no podría decirlo, y algunas voces del navegador mandan el texto a
+// internet.
 
 const SIN_NOMBRE = "astronauta";
 
@@ -153,7 +153,8 @@ function frasesHabladas({ personaje, texto, alEmpezar, alTerminar }) {
   }));
 }
 
-// partes: [{ personaje, texto, alEmpezar, alTerminar }]. Corta lo que se esté diciendo.
+// partes: [{ personaje, texto, alEmpezar, alTerminar, sinAudio }]. Corta lo que se
+// esté diciendo. Con sinAudio se usa la voz del dispositivo aunque haya audio.
 //
 // Cada parte suena con su audio o, si no tiene, con la voz del dispositivo.
 // Las frases se piden de a una. El navegador a veces corta una frase o no
@@ -162,7 +163,7 @@ export function decir(partes) {
   callar();
   const miTurno = turno;
   const frases = partes.flatMap((parte) => {
-    const direccion = audios.get(clave(parte.personaje, parte.texto));
+    const direccion = !parte.sinAudio && audios.get(clave(parte.personaje, parte.texto));
     return direccion ? [{ ...parte, direccion }] : frasesHabladas(parte);
   });
   if (!frases.length) return;

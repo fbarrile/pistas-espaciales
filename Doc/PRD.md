@@ -62,7 +62,7 @@ Hay pocos juegos educativos sobre el espacio pensados para nivel inicial, y toda
 
 ## Concepto narrativo y personajes
 
-El jugador es astronauta, y el juego lo llama así. Su nombre, o el del equipo si juega en grupo, se ve en la pantalla. En cada misión recibe un encargo distinto, pero el objetivo es siempre el mismo: **encontrar un lugar a través de pistas**. Cambiar el motivo de la misión mantiene el interés, y mantener la estructura (misión, pistas, resolver) da previsibilidad.
+El jugador es astronauta, y el juego lo llama así. El juego no pide el nombre (ver Modos de juego). En cada misión recibe un encargo distinto, pero el objetivo es siempre el mismo: **encontrar un lugar a través de pistas**. Cambiar el motivo de la misión mantiene el interés, y mantener la estructura (misión, pistas, resolver) da previsibilidad.
 
 **Tipos de misión**
 
@@ -88,7 +88,7 @@ El jugador es astronauta, y el juego lo llama así. Su nombre, o el del equipo s
 
 | Personaje | Rol | Rasgos de diseño |
 | --- | --- | --- |
-| Astronauta (el jugador) | Protagonista | Avatar personalizable (color de traje, nave); su nombre, o el del equipo, aparece escrito en la pantalla; la voz dice "astronauta" |
+| Astronauta (el jugador) | Protagonista | Avatar personalizable (color de traje, nave); el juego le dice "astronauta" |
 | Lumi | Estrellita del Centro de Control que presenta cada misión. Ella y Bip se presentan al empezar el juego; en las de rescate, es quien se perdió | Expresiones simples y siempre nombradas ("Lumi está contenta") |
 | Bip | Robot guía que acompaña todas las misiones | Da las consignas con voz calma y frases cortas; siempre ofrece ayuda y nunca se enoja |
 | Personajes de misión | Astronautas, el rover, el telescopio | Cada uno tiene nombre propio (por ejemplo, los astronautas Ana y Tomás) para no confundirse con el jugador, y dice qué necesita con frases literales |
@@ -194,7 +194,7 @@ Toda instrucción y toda acción combinan tres elementos: **pictograma** (para q
 **Lectura temprana**
 
 - Letra de imprenta mayúscula, grande, sin adornos y con buen espacio entre letras.
-- Palabras cortas y significativas: SOL, LUNA, MARTE, NAVE, ROJO. El nombre del chico aparece escrito desde el primer momento.
+- Palabras cortas y significativas: SOL, LUNA, MARTE, NAVE, ROJO. Con los perfiles, también el nombre del chico.
 - Cada palabra se ilumina cuando la voz la dice.
 - Si el chico toca una palabra, la escucha. Leer nunca es un requisito para avanzar.
 - Cada figurita del álbum trae su palabra escrita.
@@ -262,7 +262,7 @@ El juego está pensado para jugarse con un adulto al lado: la madre, el padre, u
 - Una actividad fuera de la pantalla. Por ejemplo, después de la misión de la Luna, mirar la Luna esa noche y dibujar su forma.
 - Consejos para acompañar a chicos dentro del espectro: anticipar la sesión, usar la agenda visual y respetar los tiempos.
 
-**Guía para empezar:** cómo presentar el juego, cómo usar los ajustes sensoriales y cómo cerrar una sesión.
+**Guía para empezar:** cómo presentar el juego, cómo usar los ajustes sensoriales y cómo cerrar una sesión. Ya hay una versión mínima junto a los ajustes, en "Para quien acompaña".
 
 ## Modos de juego: solo y en grupo
 
@@ -294,7 +294,7 @@ Los roles rotan en cada misión y la agenda visual muestra a quién le toca. A u
 
 - Las frases cambian a singular o plural según el modo: *"Hola, Sofía. ¿Empezamos la misión?"* o *"Hola, Exploradores. ¿Empezamos la misión?"*
 - El guion evita las marcas de género cuando se puede ("¿Empezamos?" en lugar de "¿Estás lista?"). Así es más inclusivo y hacen falta menos grabaciones.
-- La voz grabada no puede decir cualquier nombre: dice siempre "astronauta". El globo muestra lo mismo que se escucha, y el nombre se ve aparte (decisión de Facundo, diciembre de 2026). Que el adulto o el grupo graben el nombre queda como idea para más adelante.
+- La voz grabada no puede decir cualquier nombre: dice siempre "astronauta". El globo muestra lo mismo que se escucha. Hasta que haya perfiles, el juego no pide el nombre: el juego se abre con una portada y el botón JUGAR (decisión de Facundo, diciembre de 2026). Que el adulto o el grupo graben el nombre queda como idea para más adelante.
 
 **Guía para docentes:** una planificación por misión.
 
