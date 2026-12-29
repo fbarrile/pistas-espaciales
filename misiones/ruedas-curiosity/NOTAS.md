@@ -43,5 +43,5 @@ Facundo aprobó los hechos y ya están en el catálogo.
 
 ## Para revisar
 
-- Al generar los audios, escuchar cómo dice la voz "rover" y "Curiosity", que son palabras en inglés.
+- Facundo escuchó cómo dicen las voces "rover" y "Curiosity" y las aprobó, el 28 de diciembre de 2026. Están los audios de esas dos frases; faltan los otros 25.
 - "Se oxidó" puede ser una palabra nueva para un chico de 4 años. La frase la explica con el resultado: quedó rojo.
