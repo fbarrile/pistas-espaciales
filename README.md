@@ -4,7 +4,7 @@
 
 [![Mission 2: Bip the robot asks which planet the Space Station travels around, with three illustrated answers](docs/capturas/mision-2-paso-1.png)](https://pistas-espaciales.pages.dev/juego/)
 
-*Pistas Espaciales* ("Space Clues") is a deduction game about space for children aged 4 and up, designed with accessibility for autistic players in mind.
+*Pistas Espaciales* ("Space Clues") is a deduction game about space for children aged 4 and up, designed to be inclusive.
 
 - **The game is in Spanish**, both text and voices.
 - **Three missions are playable today.** Two more are drafts.
@@ -14,15 +14,15 @@
 
 Each mission is a chain of two or three steps, in the style of *Carmen Sandiego*. In each step, Bip the robot reads a clue aloud and the child picks one of three answers. The right answer opens the next step. A wrong answer gets a real fact about that option, and the child chooses again.
 
-The design aims to be predictable and calm:
+To include as many children as possible, the design is predictable and calm:
 
 - Every mission follows the same structure, and nothing moves forward without a tap.
 - There is no time limit, no score and no way to lose.
 - The language is short and literal, without metaphors.
-- Every line is narrated by Lumi or Bip.
+- Lumi, a little star, and Bip read everything aloud, so children do not need to know how to read.
 - The launch sound is soft and can be turned off.
 
-The game asks for no personal data and has no analytics, ads or third-party requests. Progress stays on the device.
+The game asks for no personal data and has no ads or analytics. Progress stays on the device.
 
 ## Missions
 
@@ -33,6 +33,8 @@ The game asks for no personal data and has no analytics, ads or third-party requ
 | 3 | La cámara del Apolo 11 (The Apollo 11 camera) | Playable |
 | 4 | Las ruedas de Curiosity (Curiosity's wheels) | Draft |
 | 5 | ¿Dónde está Lumi? (Where is Lumi?) | Draft |
+
+Finishing a mission unlocks the next one.
 
 Draft missions are work in progress and have not been fully reviewed. They are in this repo, but not on the public site.
 
