@@ -44,7 +44,10 @@ Facundo aprobó los hechos y ya están en el catálogo.
 ## Para revisar
 
 - "Un gran salto para la humanidad" no es literal. Queda en la figurita como una cita de Armstrong.
-- Claude leyó las páginas del lugar, de las marcas y de la cámara solo en el resumen del buscador. Facundo revisó los datos con sus enlaces y los aprobó.
+
+## Ya revisado
+
+- El lugar, las marcas y la cámara: 3.5, 3.11, 3.13 y 3.14 de [Datos para revisar](../../Doc/Datos%20para%20revisar.md). Claude leyó esas páginas solo en el resumen del buscador. Facundo revisó los datos con sus enlaces y los aprobó el 28 de diciembre de 2026.
 
 ## Voces
 

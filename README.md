@@ -71,6 +71,22 @@ flowchart LR
 
 The engine is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
+## How I built it
+
+I worked from a [spec](https://github.com/fbarrile/pistas-espaciales/issues/1) split into issues. Claude Code agents did most of the coding on branches. CI ran the tests and the validator on each pull request, and I decided what to merge.
+
+**What AI did:** Claude co-wrote most commits and wrote most mission scripts. Gemini drafted the first mission's original clues. ElevenLabs generated the voices.
+
+**What I decided:** the ideas behind missions 2, 3 and 4, the photos in missions 2 to 5, and the voices. I also approved all [84 facts](Doc/Datos%20para%20revisar.md) used in the five missions.
+
+Three decisions and their trade-offs:
+
+- **Checks without a model before publishing.** They are repeatable and free, but cannot judge tone or meaning.
+- **Facts approved by a person.** An AI verdict is never enough to publish, but each mission takes longer.
+- **Missions separate from the engine.** Most new missions need no code, but a new mission type changes both the format and the engine.
+
+**A real limit:** no specialist in inclusion or early childhood education has reviewed the game yet.
+
 ## Run it locally
 
 You need Python 3. From the repo folder:
@@ -101,4 +117,4 @@ These documents are in Spanish.
 ## Credits
 
 - **Photos:** NASA and the U.S. Space Force. Each mission's `NOTAS.md` file lists its photos, credits and original links.
-- **Voices:** generated with [ElevenLabs](https://elevenlabs.io) on its free plan, which does not allow commercial use.
+- **Voices:** generated with [ElevenLabs](https://elevenlabs.io) on its free plan. The audio files may not be used commercially.

@@ -43,11 +43,19 @@ Facundo aprobó los hechos y ya están en el catálogo.
 
 ## Para revisar
 
-- Falta una fuente para estos datos: la Tierra se ve azul con nubes blancas, algunos astronautas son científicos, la Estación tiene ventanas y los astronautas duermen adentro.
-- Falta una fuente para las semillas. No es un tema del espacio, así que la lista de fuentes oficiales quizás no alcance.
 - "Energía" es una palabra abstracta para un chico de 4 años. La pista la explica con las lámparas.
 - La nave se engancha a la Estación. El juego lo muestra en el dibujo, pero no lo cuenta.
 - Las palabras nuevas están pendientes de validar.
+
+## Ya revisado
+
+A estos datos les faltaba una fuente. Ya la tienen y Facundo los aprobó el 28 de diciembre de 2026. El número es el de [Datos para revisar](../../Doc/Datos%20para%20revisar.md).
+
+- La Tierra se ve azul con nubes blancas: 2.5.
+- Los astronautas duermen adentro de la Estación: 2.10.
+- La Estación tiene ventanas: 2.11.
+- De las semillas crecen plantas: 2.13.
+- Algunos científicos viajan a la Estación: 2.14.
 
 ## Voces
 
