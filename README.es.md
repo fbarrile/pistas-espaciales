@@ -2,7 +2,7 @@
 
 **[▶ Jugar](https://pistas-espaciales.pages.dev/juego/)** · [Read in English](README.md)
 
-Juego de deducción espacial para chicos desde los 4 años, con foco en accesibilidad para el espectro autista. Los textos los narran **Lumi** y **Bip**.
+Juego de deducción espacial para chicos desde los 4 años, pensado para ser inclusivo. Los textos los narran **Lumi** y **Bip**.
 
 Se pueden jugar tres misiones. Las misiones en borrador son trabajo en curso y no están revisadas: están en este repo, pero no en el sitio público.
 
@@ -30,7 +30,7 @@ Cada paso tiene una `pista_narrada`, exactamente 3 `opciones` y el `indice_corre
 }
 ```
 
-La **devolución** es lo que dice Bip después de elegir una opción. Para la correcta, confirma por qué lo es; para una incorrecta, da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. No hay "mensaje de acierto" ni "mensaje de error" por paso — esos campos del formato viejo desaparecen y los reemplaza la devolución de cada opción. El contrato completo del guionista está en [`specs/guionista.md`](specs/guionista.md).
+La **devolución** es lo que dice Bip después de elegir una opción. Para la correcta, confirma por qué lo es; para una incorrecta, da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. El contrato completo del guionista está en [`specs/guionista.md`](specs/guionista.md).
 
 ## Reglas de contenido
 
@@ -59,11 +59,13 @@ guion guardado → Juez de estilo → problemas de estilo
 - **Validador de forma** ([`validador/guion.py`](validador/guion.py), sin red): revisa que el JSON del guion tenga la forma esperada antes de recorrerlo. Si falla, muestra los errores y el guion no se recorre. Vive en `validador/` (no en `evals/`): no consume cuota y lo corre el CI. Se puede correr suelto con `python -m validador <guion.json>`.
 - **Divulgador científico** (agente, evalúa): valida cada hecho contra el catálogo de hechos confirmados (`Doc/catalogo-de-hechos.md`) y usa `Doc/fuentes-oficiales-universo.md` como lista de fuentes. Los dos se leen en [`agents/fuentes.py`](agents/fuentes.py). Hecho simple → `aprobado` o `no_verificable`. Superlativo o comparación → revisión humana.
 - **Juez de estilo** (agente, evalúa): chequeo aparte, independiente del guionista y del divulgador. Marca metáforas, dobles sentidos y palabras prohibidas en el texto narrado; no opina de precisión científica. No corre dentro de `main.py`: se corre a mano sobre un guion guardado con `python -m evals.estilo <guion.json>`.
-- **Experto en autismo** y **Docente de nivel inicial**: son humanos por ahora. No se automatizan porque todavía no hay una fuente documentada real.
+- **Revisión humana**: una persona revisa que la misión sea inclusiva y adecuada para nivel inicial. No se automatiza porque todavía no hay una fuente documentada real.
 
 ## Instalación
 
-Requiere Python 3 y una API key gratuita de Gemini ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)).
+Para jugar en tu computadora alcanza con Python 3: pasá directo a [Jugar](#jugar). Esta sección y la siguiente son para el pipeline editorial y los tests.
+
+El pipeline requiere Python 3 y una API key gratuita de Gemini ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)).
 
 ```bash
 python3 -m venv .venv
@@ -105,7 +107,7 @@ No sirvas la carpeta del repo: una misión con código malicioso podría leer `.
 
 ## Generar los audios
 
-Las voces son de ElevenLabs. Los audios se generan una vez y se guardan en el repo: jugar no usa la red ni gasta créditos. Agregá `ELEVENLABS_API_KEY=...` a tu `.env` y cargalo como en Configuración.
+Las voces son de ElevenLabs. Los audios se generan una vez y se guardan en el repo: jugar no usa ElevenLabs ni gasta créditos. Agregá `ELEVENLABS_API_KEY=...` a tu `.env` y cargalo como en Configuración.
 
 ```bash
 python -m voces misiones/foto-satelite
@@ -129,7 +131,7 @@ Reemplaza el archivo. Antes, anotá en `NOTAS.md` de dónde salió la foto y qui
 python -m publicar sitio
 ```
 
-Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. También escribe `_headers`, con las cabeceras de seguridad que aplica Cloudflare Pages. Si cambia la política de `juego/index.html`, hay que cambiarla también en `publicar/sitio.py`: un test avisa si no coinciden.
+Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. También escribe `404.html`, la pantalla para las direcciones que no existen, y `_headers`, con las cabeceras de seguridad que aplica Cloudflare Pages. Si cambia la política de `juego/index.html`, hay que cambiarla también en `publicar/sitio.py`: un test avisa si no coinciden.
 
 ### Cómo se publica
 
@@ -195,13 +197,18 @@ validador/
   paquete.py       Validador del paquete de misión
   svg.py           Revisa que un SVG sea solo un dibujo, sin código
   foto.py          Detecta y quita los metadatos de las fotos
+  audios.py        Avisa si faltan o sobran audios en una misión
   __main__.py      Entrada python -m validador
+publicar/          Arma la carpeta del sitio web
+voces/             Genera los audios con ElevenLabs; se corre a mano
 juego/             El motor: la web que reproduce las misiones
 misiones/          Un paquete por misión, y el índice con el orden
 evals/             Evals con red (guionista, divulgador, juez de estilo); no corren solos
 tests/             Tests unitarios (sin red)
 .github/workflows/ CI: pytest + validador en cada PR
+specs/             Contrato de cada agente
 Doc/               Documentos de diseño y fuentes
+docs/              Arquitectura, decisiones (ADR) e informe de seguridad
 ```
 
 El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete por misión y `juego/` tiene el **Motor**, una web estática que reproduce cualquier paquete válido. El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
@@ -224,5 +231,5 @@ El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete p
 ## Problemas frecuentes
 
 - **"Falta la variable de entorno GEMINI_API_KEY"**: falta cargar el `.env` en esa terminal (ver Configuración).
-- **Modelo no encontrado**: actualizá `MODEL` en [agents/client.py](agents/client.py). Los nombres vigentes están en [ai.google.dev/gemini-api/docs/models](https://ai.google.dev/gemini-api/docs/models).
+- **Modelo no encontrado**: indicá otro con `GEMINI_MODEL=otro-modelo python main.py`, o cambiá el que viene por defecto en [agents/client.py](agents/client.py). Los nombres vigentes están en [ai.google.dev/gemini-api/docs/models](https://ai.google.dev/gemini-api/docs/models).
 - **Error 429 o de cuota**: es el límite del plan gratuito. Esperá un rato y reintentá.
