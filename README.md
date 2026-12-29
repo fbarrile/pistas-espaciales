@@ -1,216 +1,102 @@
 # Pistas Espaciales
 
-Juego de deducción espacial para chicos desde los 4 años, con foco en accesibilidad para el espectro autista. Los textos los narran **Lumi** y **Bip**.
+**[▶ Play the demo](https://pistas-espaciales.pages.dev/juego/)** · [Leer en español](README.es.md)
 
-Este repositorio contiene el prototipo del **pipeline editorial**: agentes que generan y validan los guiones de las misiones.
+[![Mission 2: Bip the robot asks which planet the Space Station travels around, with three illustrated answers](docs/capturas/mision-2-paso-1.png)](https://pistas-espaciales.pages.dev/juego/)
 
-## Cómo funciona el juego
+*Pistas Espaciales* ("Space Clues") is a deduction game about space for children aged 4 and up, designed with accessibility for autistic players in mind.
 
-- Cada misión es una cadena de 2-3 **pasos**.
-- Cada paso trae una **pista** narrada y exactamente **3 opciones** de elección múltiple, estilo Carmen Sandiego. Una sola opción es la correcta.
-- Elegir bien revela el paso siguiente. No se juntan pistas para elegir al final: cada paso es una decisión.
+- **The game is in Spanish**, both text and voices.
+- **Three missions are playable today.** Two more are drafts.
+- It runs in the browser with nothing to install. On a phone or tablet, hold the device sideways.
 
-### Formato del paso
+## How it plays
 
-Cada paso tiene una `pista_narrada`, exactamente 3 `opciones` y el `indice_correcto` (la posición, empezando en 0, de la única opción correcta). Cada opción es un objeto con su `texto` y su `devolucion`:
+Each mission is a chain of two or three steps, in the style of *Carmen Sandiego*. In each step, Bip the robot reads a clue aloud and the child picks one of three answers. The right answer opens the next step. A wrong answer gets a real fact about that option, and the child chooses again.
 
-```json
-{
-  "pista_narrada": "...",
-  "opciones": [
-    {"texto": "opción A", "devolucion": "lo que dice Bip si eligen A"},
-    {"texto": "opción B", "devolucion": "lo que dice Bip si eligen B"},
-    {"texto": "opción C", "devolucion": "lo que dice Bip si eligen C"}
-  ],
-  "indice_correcto": 0
-}
+The design aims to be predictable and calm:
+
+- Every mission follows the same structure, and nothing moves forward without a tap.
+- There is no time limit, no score and no way to lose.
+- The language is short and literal, without metaphors.
+- Every line is narrated by Lumi or Bip.
+- The launch sound is soft and can be turned off.
+
+The game asks for no personal data and has no analytics, ads or third-party requests. Progress stays on the device.
+
+## Missions
+
+| # | Mission | Status |
+| --- | --- | --- |
+| 1 | La primera foto del satélite (The satellite's first photo) | Playable |
+| 2 | Viaje a la Estación Espacial (Trip to the Space Station) | Playable |
+| 3 | La cámara del Apolo 11 (The Apollo 11 camera) | Playable |
+| 4 | Las ruedas de Curiosity (Curiosity's wheels) | Draft |
+| 5 | ¿Dónde está Lumi? (Where is Lumi?) | Draft |
+
+Draft missions are work in progress and have not been fully reviewed. They are in this repo, but not on the public site.
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph editorial["Editorial pipeline"]
+        writer["Writer agent<br/>drafts a script"]
+        checks["Fact and style agents<br/>flag problems"]
+        human["Human<br/>edits and approves"]
+        writer --> human
+        checks --> human
+    end
+
+    package["Mission package<br/>misiones/{id}/"]
+    validator["Validator<br/>validador/"]
+    build["Site build<br/>publicar/"]
+    engine["Game engine<br/>juego/"]
+    cloudflare{{"Cloudflare Pages"}}
+    player(["Player's browser"])
+
+    human --> package --> validator
+    validator -- "valid packages" --> build
+    engine --> build
+    build -- "published missions only" --> cloudflare --> player
 ```
 
-La **devolución** es lo que dice Bip después de elegir una opción. Para la correcta, confirma por qué lo es; para una incorrecta, da un dato real sobre esa opción que la diferencia de la pista: el error también enseña. No hay "mensaje de acierto" ni "mensaje de error" por paso — esos campos del formato viejo desaparecen y los reemplaza la devolución de cada opción. El contrato completo del guionista está en [`specs/guionista.md`](specs/guionista.md).
+- **Mission package:** a folder with the mission's text, images, audio and facts. The engine contains no missions, so a new mission of an existing type needs no engine changes.
+- **Validator:** checks each package without using the network. It looks at structure, file paths, unsafe SVG content and photo metadata, and requires every fact in a published mission to be verified. It runs on every pull request and again during the site build.
+- **Site build:** copies only what is on an allowlist: the engine and the missions marked `publicada` (published). Drafts, internal notes and fact lists stay out. It also writes the security headers.
+- **Cloudflare Pages:** publishes the site on every merge to `main`.
+- **Agents:** Python scripts that call Gemini. They help write and review scripts, and are not part of the game. Facts are checked against a [catalog with sources](Doc/catalogo-de-hechos.md).
 
-## Reglas de contenido
+The engine is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
-- Lenguaje literal y simple, sin dobles sentidos ni metáforas.
-- Frases cortas, tono calmo y amable.
-- Nunca usar "perdido" ni "muerto". Preferir "apagado" o "jugando a las escondidas".
+## Run it locally
 
-## Arquitectura (pipeline editorial)
-
-Flujo de `main.py`:
-
-```
-idea suelta → Guionista → guion → Validador de forma → recorrido por consola → Divulgador científico → veredictos
-                                                                                        ↑
-                                                                    Doc/catalogo-de-hechos.md
-                                                                    Doc/fuentes-oficiales-universo.md
-```
-
-Aparte, a mano:
-
-```
-guion guardado → Juez de estilo → problemas de estilo
-```
-
-- **Guionista** (agente, produce): devuelve tarjeta de misión, pasos (cada uno con su pista y 3 opciones con devolución), resolución, bitácora y lista de hechos categóricos. Contrato completo en [`specs/guionista.md`](specs/guionista.md).
-- **Validador de forma** ([`validador/guion.py`](validador/guion.py), sin red): revisa que el JSON del guion tenga la forma esperada antes de recorrerlo. Si falla, muestra los errores y el guion no se recorre. Vive en `validador/` (no en `evals/`): no consume cuota y lo corre el CI. Se puede correr suelto con `python -m validador <guion.json>`.
-- **Divulgador científico** (agente, evalúa): valida cada hecho contra el catálogo de hechos confirmados (`Doc/catalogo-de-hechos.md`) y usa `Doc/fuentes-oficiales-universo.md` como lista de fuentes. Los dos se leen en [`agents/fuentes.py`](agents/fuentes.py). Hecho simple → `aprobado` o `no_verificable`. Superlativo o comparación → revisión humana.
-- **Juez de estilo** (agente, evalúa): chequeo aparte, independiente del guionista y del divulgador. Marca metáforas, dobles sentidos y palabras prohibidas en el texto narrado; no opina de precisión científica. No corre dentro de `main.py`: se corre a mano sobre un guion guardado con `python -m evals.estilo <guion.json>`.
-- **Experto en autismo** y **Docente de nivel inicial**: son humanos por ahora. No se automatizan porque todavía no hay una fuente documentada real.
-
-## Instalación
-
-Requiere Python 3 y una API key gratuita de Gemini ([aistudio.google.com/apikey](https://aistudio.google.com/apikey)).
+You need Python 3. From the repo folder:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+SITIO="$(mktemp -d)" && python3 -m publicar "$SITIO" && python3 -m http.server 8123 --bind 127.0.0.1 --directory "$SITIO"
 ```
 
-## Configuración
+Then open [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). Add `--con-borradores` after `"$SITIO"` in the first command to include the drafts.
 
-El código lee `GEMINI_API_KEY` desde las variables de entorno, no directamente desde el archivo `.env`. Guardá la key en `.env`:
-
-```
-GEMINI_API_KEY=tu-key-aca
-```
-
-y cargala en cada terminal nueva:
+To run the tests, which make no model calls:
 
 ```bash
-set -a; source .env; set +a
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && pytest
 ```
 
-> No subas `.env` a ningún repositorio.
+The [Spanish README](README.es.md) covers the editorial pipeline, audio generation and adding photos.
 
-## Jugar
+## Learn more
 
-El juego está en `juego/` y es una web estática. Desde la carpeta del repo, armá una copia del sitio en una carpeta temporal nueva y servila:
+These documents are in Spanish.
 
-```bash
-SITIO="$(mktemp -d)" && python3 -m publicar "$SITIO" --con-borradores && python3 -m http.server 8123 --bind 127.0.0.1 --directory "$SITIO"
-```
+- [Architecture](docs/arquitectura.md)
+- [Product requirements](Doc/PRD.md)
+- [Decision records](docs/adr/)
+- [Security review](docs/seguridad/informe-2026-12-28.md)
 
-Después abrí [http://127.0.0.1:8123/juego/](http://127.0.0.1:8123/juego/). Para ver un cambio, cortá el servidor con Ctrl+C y corré el comando de nuevo.
+## Credits
 
-No sirvas la carpeta del repo: una misión con código malicioso podría leer `.env`. Tampoco saques `--bind 127.0.0.1`: sin eso, cualquiera en tu red podría abrir los borradores.
-
-- El orden de las misiones está en `misiones/indice.json`. Una misión con `"id": null` todavía no tiene paquete y se ve en gris.
-- Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
-- Cada frase suena con su audio, si la misión lo trae en el campo `audios`. Si no, la dice la voz del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en "Para quien acompaña", que se abre manteniendo apretado el botón de la portada. Esa opción aparece solo si alguna misión no trae audios.
-
-## Generar los audios
-
-Las voces son de ElevenLabs. Los audios se generan una vez y se guardan en el repo: jugar no usa la red ni gasta créditos. Agregá `ELEVENLABS_API_KEY=...` a tu `.env` y cargalo como en Configuración.
-
-```bash
-python -m voces misiones/foto-satelite
-```
-
-Eso cuenta cuántos caracteres faltan, sin costo. Con `--generar` los pide, y solo los que faltan o cambiaron. Las frases del motor se generan con `python -m voces juego`. Las voces elegidas están en `voces/frases.py`.
-
-## Sumar una foto
-
-Las fotos se publican tal cual, y pueden traer datos como el lugar donde se sacaron o un correo. El validador rechaza las que tienen metadatos. Para quitarlos, sin perder calidad:
-
-```bash
-python -m validador.foto misiones/<id>/assets/<foto>.jpg
-```
-
-Reemplaza el archivo. Antes, anotá en `NOTAS.md` de dónde salió la foto y quién la sacó.
-
-## Armar el sitio web
-
-```bash
-python -m publicar sitio
-```
-
-Crea la carpeta `sitio/` con el motor y las misiones en estado `publicada`, y nada más. Las que están en borrador figuran como todavía no listas. Con `--con-borradores` las incluye: es solo para un sitio de prueba con acceso restringido. También escribe `_headers`, con las cabeceras de seguridad que aplica Cloudflare Pages. Si cambia la política de `juego/index.html`, hay que cambiarla también en `publicar/sitio.py`: un test avisa si no coinciden. Todavía no hay un sitio publicado (#11).
-
-## Uso del pipeline editorial
-
-Generar y validar el guion de una misión (el guionista genera el guion, se recorre por consola para revisarlo y el divulgador valida los hechos). Es una herramienta de producción de contenido, no el juego final:
-
-```bash
-python main.py
-```
-
-Correr el eval del guionista (5 ideas de prueba, valida la forma del JSON):
-
-```bash
-python -m evals.run_guionista                        # solo valida
-python -m evals.run_guionista --salida evals/resultados   # guarda cada guion
-```
-
-Validar la forma de un guion guardado (sin red, no consume cuota):
-
-```bash
-python -m validador evals/resultados/la_Luna.json
-```
-
-Muestra los errores de forma y sale con código distinto de 0 si hay alguno. La misma entrada valida un paquete de misión:
-
-```bash
-python -m validador misiones/foto-satelite
-```
-
-El formato del paquete está en el [ADR 0002](docs/adr/0002-paquetes-de-mision-y-dos-repos.md).
-
-Tests (no llaman a Gemini):
-
-```bash
-pytest
-```
-
-## Integración continua
-
-Hay un workflow de GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) que corre en cada pull request a `main`: instala las dependencias, corre `pytest` y corre `python -m validador` sobre cada carpeta de `misiones/`. No llama al modelo ni usa secretos (los evals no corren en CI).
-
-No se pushea directo a `main` ni se mergea un PR con el CI en rojo. La rama todavía no se puede proteger (cuenta Free con repo privado); antes de aceptar misiones de otras personas hay que activar la protección real.
-
-## Estructura del proyecto
-
-```
-main.py            Flujo interactivo de contenido: guionista → revisión del guion → divulgador
-agents/
-  client.py        Cliente de Gemini y modelo usado
-  prompts.py       Prompts del guionista y del divulgador
-  guionista.py     Genera el guion
-  divulgador.py    Valida los hechos del guion
-  fuentes.py       Arma el catálogo leyendo los .md de Doc/
-validador/
-  guion.py         Validador de forma del guion (función pura, sin red)
-  paquete.py       Validador del paquete de misión
-  svg.py           Revisa que un SVG sea solo un dibujo, sin código
-  foto.py          Detecta y quita los metadatos de las fotos
-  __main__.py      Entrada python -m validador
-juego/             El motor: la web que reproduce las misiones
-misiones/          Un paquete por misión, y el índice con el orden
-evals/             Evals con red (guionista, divulgador, juez de estilo); no corren solos
-tests/             Tests unitarios (sin red)
-.github/workflows/ CI: pytest + validador en cada PR
-Doc/               Documentos de diseño y fuentes
-```
-
-El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete por misión y `juego/` tiene el **Motor**, una web estática que reproduce cualquier paquete válido. El detalle está en el [ADR 0003](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md) y en la [arquitectura](docs/arquitectura.md).
-
-## Fuentes de datos
-
-`Doc/fuentes-oficiales-universo.md` son las únicas fuentes válidas para el divulgador. No se inventan datos, aunque suenen razonables: lo que no está en el catálogo se marca `no_verificable`. El catálogo se lee directamente de los `.md` de `Doc/`, que son la fuente de verdad.
-
-## Documentación de diseño
-
-- [Arquitectura](docs/arquitectura.md)
-- [ADR 0002 — Paquetes de misión](docs/adr/0002-paquetes-de-mision-y-dos-repos.md)
-- [ADR 0003 — Un solo repo y el juego en la web](docs/adr/0003-un-solo-repo-y-juego-en-la-web.md)
-- [PRD](Doc/PRD.md)
-- [Misiones del MVP](Doc/Misiones%20del%20MVP.md)
-- [Sistema multi-agente (pipeline editorial)](Doc/sistema-multi-agente.md)
-- [Fuentes oficiales del universo](Doc/fuentes-oficiales-universo.md)
-- [Catálogo de hechos](Doc/catalogo-de-hechos.md)
-
-## Problemas frecuentes
-
-- **"Falta la variable de entorno GEMINI_API_KEY"**: falta cargar el `.env` en esa terminal (ver Configuración).
-- **Modelo no encontrado**: actualizá `MODEL` en [agents/client.py](agents/client.py). Los nombres vigentes están en [ai.google.dev/gemini-api/docs/models](https://ai.google.dev/gemini-api/docs/models).
-- **Error 429 o de cuota**: es el límite del plan gratuito. Esperá un rato y reintentá.
+- **Photos:** NASA and the U.S. Space Force. Each mission's `NOTAS.md` file lists its photos, credits and original links.
+- **Voices:** generated with [ElevenLabs](https://elevenlabs.io) on its free plan, which does not allow commercial use.

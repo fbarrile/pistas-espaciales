@@ -26,7 +26,7 @@ agents/, validador/, evals/, Doc/   ← pipeline editorial
 - Se publica solo `juego/` y, de cada paquete `publicada`, `mision.json` y `assets/`. Los borradores, los hechos, las notas y el pipeline editorial no salen del repo.
 - Los borradores se pueden probar en una versión aparte, con acceso restringido.
 - El merge que pasa un paquete a `publicada` sigue siendo la publicación, y ahora también lo lleva al sitio.
-- Falta decidir dónde se publica (#11). GitHub Pages pide un repo público en la cuenta Free.
+- Se publica en Cloudflare Pages (#11), que admite un repo privado: [pistas-espaciales.pages.dev/juego/](https://pistas-espaciales.pages.dev/juego/). GitHub Pages pide un repo público en la cuenta Free.
 
 ## Consecuencias
 
