@@ -141,8 +141,9 @@ def test_falta_un_campo_de_la_llegada(armar, campo):
     [
         ("tipo", "paseo", "'tipo'"),
         ("tipo", ["foto"], "'tipo'"),
+        ("tipo", "busqueda", "necesita el formato 2"),
         ("estado", "lista", "'estado'"),
-        ("formato", 2, "formato desconocido"),
+        ("formato", 3, "formato desconocido"),
         ("formato", True, "formato desconocido"),
         ("formato", "1", "formato desconocido"),
         ("id", "otra-mision", "no coincide con la carpeta"),
@@ -156,6 +157,12 @@ def test_identificacion_invalida(armar, campo, valor, esperado):
     mision[campo] = valor
     errores = _errores(armar(mision))
     assert len(errores) == 1 and esperado in errores[0]
+
+
+def test_una_busqueda_con_formato_2_es_valida(armar):
+    mision = _mision()
+    mision.update(tipo="busqueda", formato=2)
+    assert _errores(armar(mision)) == []
 
 
 @pytest.mark.parametrize(

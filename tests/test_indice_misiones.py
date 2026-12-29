@@ -2,6 +2,7 @@
 motor. Sin red."""
 
 import json
+import re
 from pathlib import Path
 
 from validador.paquete import TIPOS
@@ -19,6 +20,13 @@ def test_cada_entrada_tiene_titulo_y_un_tipo_conocido():
     for entrada in _entradas():
         assert entrada["titulo"].strip()
         assert entrada["tipo"] in TIPOS
+
+
+def test_el_motor_y_el_validador_conocen_los_mismos_tipos():
+    paquete, dibujos = ((MISIONES.parent / "juego" / f).read_text(encoding="utf-8") for f in ("paquete.js", "dibujos.js"))
+    bloque = paquete.split("export const TIPOS = {")[1].split("\n};")[0]
+    assert tuple(re.findall(r"^  (\w+):", bloque, re.M)) == TIPOS
+    assert [t for t in TIPOS if f"\n  {t}: svg(" not in dibujos] == []
 
 
 def test_el_indice_y_los_paquetes_coinciden():

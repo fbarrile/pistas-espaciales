@@ -1,9 +1,9 @@
 {
-  "formato": 1,
+  "formato": 2,
   "id": "donde-esta-lumi",
   "estado": "borrador",
   "titulo": "¿Dónde está Lumi?",
-  "tipo": "rescate",
+  "tipo": "busqueda",
   "destino": "Europa, una luna de Júpiter",
   "nave": "Europa Clipper",
   "nave_imagen": "assets/nave-europa-clipper.svg",
@@ -84,7 +84,7 @@
   },
   "llegada": {
     "vista": "assets/vista-llegada.svg",
-    "accion": "¡Ahí está Lumi! Está atrás del hielo. Tocá el botón RESCATAR para ir con Lumi.",
+    "accion": "¡Ahí está Lumi! Está atrás del hielo. Tocá el botón ENCONTRAR para ir con Lumi.",
     "imagen": "assets/llegada-lumi.svg",
     "cierre": "¡Encontraste a Lumi, [nombre]! Lumi está muy contenta. Le gustó jugar a las escondidas con vos.",
     "foto_nave": "assets/foto-despegue-falcon-heavy.jpg",
@@ -92,7 +92,7 @@
     "figurita": {
       "nombre": "Europa",
       "palabra": "EUROPA",
-      "dato": "EUROPA. Europa es una luna de Júpiter. Está cubierta de hielo.",
+      "dato": "Europa es una luna de Júpiter. Está cubierta de hielo.",
       "imagen": "assets/foto-europa.jpg"
     }
   },

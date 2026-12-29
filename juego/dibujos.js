@@ -38,6 +38,7 @@ export const DIBUJOS = {
   entrega: svg('<path d="M14 34 L50 18 L86 34 V74 L50 90 L14 74 Z" fill="#e9c69a"/><path d="M14 34 L50 50 L86 34 M50 50 V90"/>'),
   rescate: svg('<circle cx="50" cy="50" r="38" fill="#f7a072"/><circle cx="50" cy="50" r="16" fill="#ffffff"/><path d="M23 23 L39 39 M77 23 L61 39 M23 77 L39 61 M77 77 L61 61"/>'),
   reparacion: svg('<path d="M66 12 A22 22 0 0 0 46 42 L14 74 A9 9 0 0 0 27 87 L59 55 A22 22 0 0 0 88 34 L74 42 L60 40 L58 26 Z" fill="#c9d3df"/>'),
+  busqueda: svg('<path d="M62 62 L86 86" stroke-width="13"/><circle cx="42" cy="42" r="28" fill="#bcd7f2"/><path d="M27 40 Q29 28 41 26" stroke="#ffffff"/>'),
   // Viaje
   cohete: svg('<path d="M34 66 L20 84 L36 80 M66 66 L80 84 L64 80" fill="#f7a072"/><path d="M50 6 Q72 28 66 78 H34 Q28 28 50 6 Z" fill="#ffffff"/><circle cx="50" cy="40" r="9" fill="#bcd7f2"/>'),
   // Botones

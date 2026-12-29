@@ -23,11 +23,12 @@ Las eligió Facundo el 28 de diciembre de 2026. Están achicadas y sin metadatos
 - Bip lee los mensajes de Lumi. En el juego, las pistas y el cierre los dice siempre Bip.
 - Las opciones incorrectas son lugares y cosas reales, y su devolución enseña algo.
 - La respuesta del paso 2 no nombra el hielo, para no adelantar la del paso 3.
+- El tipo es Búsqueda, con el botón ENCONTRAR, y no Rescate: Lumi está jugando y no necesita un rescate. Un salvavidas podía dar a entender que está en peligro.
 - Europa Clipper no va a bajar en Europa: va a pasar cerca. El juego no dice que baje.
 
 ## Fuentes encontradas
 
-Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
+Facundo aprobó los hechos y ya están en el catálogo.
 
 - [NASA, Júpiter](https://science.nasa.gov/jupiter/jupiter-facts/), [Europa](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/), [Ío](https://science.nasa.gov/jupiter/jupiter-moons/io/) y [Ganimedes](https://science.nasa.gov/jupiter/jupiter-moons/ganymede/).
 - [NASA, Saturno](https://science.nasa.gov/saturn/facts/) y [Neptuno](https://science.nasa.gov/neptune/neptune-facts/).
@@ -35,6 +36,5 @@ Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
 
 ## Para revisar
 
-- Facundo aceptó sin fuente que las nubes son gotitas y que las rocas no son de agua.
-- El botón final dice "Rescatar" porque es el tipo de la misión, pero Lumi no necesita un rescate: está jugando.
-- "Está viajando hacia Júpiter" vale hasta que la nave llegue, en 2030.
+- Que las rocas no están hechas de agua es conocimiento general. Lo aprobó Facundo.
+- "Está viajando hacia Júpiter" vale hasta que la nave llegue, en 2030. Ese año hay que cambiar el texto y su audio.

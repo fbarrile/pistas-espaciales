@@ -7,13 +7,13 @@ Carmen Sandiego.
 ## Lenguaje
 
 **Misión**:
-Un encargo completo (fotografiar, entregar, rescatar, reparar) que
+Un encargo completo (fotografiar, entregar, rescatar, reparar, buscar) que
 termina cuando el astronauta llega al destino y cumple el encargo.
 _Evitar_: nivel, partida
 
 **Tipo de misión**:
-La clase de encargo de una misión: foto, entrega, rescate o reparación.
-Es una lista cerrada, y cada tipo tiene su pictograma.
+La clase de encargo de una misión: foto, entrega, rescate, reparación
+o búsqueda. Es una lista cerrada, y cada tipo tiene su pictograma.
 _Evitar_: categoría, modo
 
 **Etapa**:
