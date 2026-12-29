@@ -67,7 +67,7 @@
     "figurita": {
       "nombre": "Satélite",
       "palabra": "SATÉLITE",
-      "dato": "Los satélites dan vueltas alrededor de la Tierra. Algunos satélites sacan fotos.",
+      "dato": "SATÉLITE. Los satélites dan vueltas alrededor de la Tierra. Algunos satélites sacan fotos.",
       "imagen": "assets/foto-satelite-hubble.jpg"
     }
   },
@@ -77,5 +77,107 @@
     "ARGENTINA",
     "HIELO",
     "SOL"
+  ],
+  "audios": [
+    {
+      "personaje": "lumi",
+      "texto": "astronauta, ¡tenemos un satélite nuevo! Un satélite es una máquina que da vueltas alrededor de la Tierra. Este satélite saca fotos. ¡Su primera foto va a ser de nuestro país! ¿Nos ayudás a encontrarlo?",
+      "archivo": "assets/voz/lumi-a746ae6f80be.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Este es nuestro cohete! Se llama Falcon 9. Los cohetes sirven para enviar cosas al espacio. Este va a llevar nuestro satélite. Tocá el botón DESPEGAR cuando quieras.",
+      "archivo": "assets/voz/bip-986761999236.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Ya estamos en el espacio! Mirá la Tierra. Nuestro país está en la parte de abajo. Cerca hay mucho hielo y muchos pingüinos. ¿En qué continente está?",
+      "archivo": "assets/voz/bip-04b9334053b1.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Europa",
+      "archivo": "assets/voz/bip-8ec5dffdbbcd.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Sudamérica",
+      "archivo": "assets/voz/bip-f21df7e27df7.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Asia",
+      "archivo": "assets/voz/bip-09a8e396d215.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Europa está en la parte de arriba de la Tierra. Ahí no viven pingüinos en la naturaleza. Buscamos la parte de abajo.",
+      "archivo": "assets/voz/bip-d03d26c2da41.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! La punta de Sudamérica llega bien abajo, cerca del hielo y los pingüinos.",
+      "archivo": "assets/voz/bip-b9bb54af8292.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "En Asia viven los osos panda. Casi toda Asia está en la parte de arriba. Buscamos la parte de abajo.",
+      "archivo": "assets/voz/bip-bed6cd62d1d0.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Encontramos Sudamérica! Ahora buscamos nuestro país. Su bandera es celeste y blanca, con un sol en el medio. ¿Cuál es?",
+      "archivo": "assets/voz/bip-d00dd9eaf61f.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Brasil",
+      "archivo": "assets/voz/bip-218e5ce351f0.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Colombia",
+      "archivo": "assets/voz/bip-e530e280ba9e.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Argentina",
+      "archivo": "assets/voz/bip-627d48faa4d0.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La bandera de Brasil es verde y amarilla. En el medio tiene un círculo azul, que representa el cielo con sus estrellas.",
+      "archivo": "assets/voz/bip-fc78abe8c0fa.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La bandera de Colombia es amarilla, azul y roja. El amarillo representa la riqueza del suelo. El azul representa el mar. El rojo representa el amor y la fuerza.",
+      "archivo": "assets/voz/bip-67c46a93105d.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! Es la bandera de Argentina. El sol representa el nacimiento de nuestro país.",
+      "archivo": "assets/voz/bip-51bfbfb63e80.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "El satélite está arriba de Argentina. Tocá el botón SACAR LA FOTO.",
+      "archivo": "assets/voz/bip-d78bab2e2243.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Mirá, astronauta! Es la primera foto del satélite. ¡Es Argentina, nuestro país! Gracias por ayudarnos.",
+      "archivo": "assets/voz/bip-dd0c846ecefa.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¿Sabés por qué vinimos en este cohete? ¡Porque existe de verdad! Un Falcon 9 llevó al espacio un satélite argentino. Se llama SAOCOM y mide el agua que hay en el suelo. Eso ayuda a las personas que cultivan alimentos.",
+      "archivo": "assets/voz/bip-a825648aa5a2.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "SATÉLITE. Los satélites dan vueltas alrededor de la Tierra. Algunos satélites sacan fotos.",
+      "archivo": "assets/voz/bip-a459c537378b.mp3"
+    }
   ]
 }

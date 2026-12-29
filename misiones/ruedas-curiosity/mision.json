@@ -87,12 +87,13 @@
     "accion": "Trajimos ruedas nuevas para Curiosity. Tocá el botón REPARAR para ponerlas.",
     "imagen": "assets/llegada-ruedas.svg",
     "cierre": "¡Gracias, [nombre]! Curiosity tiene ruedas nuevas. Ya puede seguir explorando Marte.",
+    "foto_nave": "assets/foto-despegue-atlas-v.jpg",
     "porque_nave": "¿Sabés por qué vinimos en este cohete? ¡Porque existe de verdad! Un cohete Atlas cinco llevó a Curiosity al espacio. Curiosity viajó a Marte sin personas.",
     "figurita": {
       "nombre": "Curiosity",
       "palabra": "ROVER",
-      "dato": "Un rover es un robot con ruedas. Curiosity es un rover de verdad y explora Marte.",
-      "imagen": "assets/vista-curiosity.svg"
+      "dato": "Un rover es un robot con ruedas. Explora el suelo de otro planeta. Curiosity es un rover de verdad. ¡Está en Marte!",
+      "imagen": "assets/foto-curiosity.jpg"
     }
   },
   "palabras_nuevas": [

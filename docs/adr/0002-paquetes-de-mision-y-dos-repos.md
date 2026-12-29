@@ -22,6 +22,7 @@ misiones/<id>/
 - **`estado`** es `borrador` o `publicada`. Un paquete `publicada` no puede tener hechos pendientes.
 - **`tipo`** es una lista cerrada (`foto`, `entrega`, `rescate`, `reparacion`). Lo que es igual en todas las misiones (pictograma del tipo, plataforma de la ruta, nave genérica, botones) lo pone el motor. Lo que cuenta esta misión (vistas, foto del encargo, figurita) lo pone el paquete. *Actualización: el paquete también puede traer `nave_imagen`, el dibujo de su nave real, en proporción 1:7. Si no está, el motor usa la nave genérica. Cada opción puede traer `imagen`: en un paso, la tienen todas las opciones o ninguna. `llegada.foto_nave` es una foto real de la nave, para cuando se cuenta por qué se eligió.*
 - **Rutas de assets**: siempre relativas a la carpeta del paquete, sin `..`, sin rutas absolutas ni URL. Solo `svg`, `png`, `jpg`, `webp`, `mp3` y `ogg`; nunca código.
+- **`audios`** (actualización, opcional): lista de `{personaje, texto, archivo}` con el audio de cada frase. El motor lo busca por personaje y texto exacto, y si falta usa la voz del dispositivo. Por eso no sube `formato`: un motor anterior ignora el campo y la misión se juega igual.
 - **Hechos**: cada hecho es `pendiente` o `verificado`. Un hecho `verificado` apunta al id de una fila del catálogo de hechos, que suma esa columna. Ningún agente marca un hecho como verificado: el divulgador reporta y Facundo edita en un PR.
 
 ## El validador

@@ -11,6 +11,13 @@ El o la astronauta viaja a Marte para arreglar las ruedas de Curiosity, un rover
 - **Reemplaza** a "El rover sin batería". Ningún rover activo de la NASA depende de paneles solares, y Curiosity sí tiene las ruedas gastadas.
 - **Los dibujos** son provisorios y propios.
 
+## Fotos reales
+
+Las eligió Facundo el 28 de diciembre de 2026. Están recortadas, achicadas y sin metadatos.
+
+- `foto-curiosity.jpg`: Curiosity en Marte, el 5 de agosto de 2015. Son varias fotos unidas, que sacó el propio rover. NASA/JPL-Caltech/MSSS. [Original](https://images.nasa.gov/details/PIA19808).
+- `foto-despegue-atlas-v.jpg`: el Atlas V que llevó a Curiosity, el 26 de noviembre de 2011. Foto de NASA/George Roberts, de dominio público. [Original](https://commons.wikimedia.org/wiki/File:Atlas_V_541_leaves_Launch_Complex_41_flying_between_the_lightning_towers.jpg).
+
 ## Decisiones
 
 - Las opciones incorrectas son cosas y lugares reales, y su devolución enseña algo.
@@ -19,6 +26,7 @@ El o la astronauta viaja a Marte para arreglar las ruedas de Curiosity, un rover
 - Se viaja en un cohete Atlas V, el que llevó a Curiosity al espacio. Antes decía "la nave Mars 2020", pero Mars 2020 es una misión: lo corrigió Facundo.
 - Bip dice "Atlas cinco" y no "Atlas V", para que la voz no lea la letra.
 - Bip aclara que Curiosity viajó sin personas.
+- La figurita dice que un rover explora "otro planeta", porque esta misión es en Marte. También hubo rovers en la Luna, que no es un planeta: es una simplificación.
 
 ## Fuentes encontradas
 
@@ -26,12 +34,14 @@ Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
 
 - Curiosity: [NASA, Curiosity](https://science.nasa.gov/mission/msl-curiosity/) y [dónde está](https://science.nasa.gov/mission/msl-curiosity/location-map/).
 - Ruedas gastadas por las piedras: [NASA, partes de Perseverance](https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/).
+- Qué es un rover: [NASA, los rovers de Marte](https://spaceplace.nasa.gov/mars-rovers/en/). Falta que Facundo apruebe este hecho para sumarlo al catálogo.
 - Color de Marte, Monte Olimpo y hielo: [NASA, Marte](https://science.nasa.gov/mars/facts/).
 - Venus: [NASA, Venus](https://science.nasa.gov/venus/venus-facts/).
 - El cohete Atlas V: [NASA/JPL, lanzamiento de Curiosity](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/).
 
 ## Para revisar
 
+- Al generar los audios, escuchar cómo dice la voz "rover" y "Curiosity", que son palabras en inglés.
 - Facundo aceptó sin fuente para qué sirven la cámara y la antena, y que las piedras no las tocaron.
 - Falta una fuente para el origen del cráter Gale.
 - "Como un hierro viejo" compara el suelo de Marte con algo conocido. Hay que ver si se entiende.

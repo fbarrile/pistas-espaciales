@@ -69,6 +69,8 @@ Misiones del MVP.md.
   entrada `python -m validador <ruta>` (un guion o una carpeta de misión). No vive en evals/.
 - publicar/ — arma la carpeta del sitio web, sin red:
   `python -m publicar <salida>`. Copia solo lo permitido (ADR 0003).
+- voces/ — genera los audios con ElevenLabs: `python -m voces <carpeta>`
+  cuenta sin red; con `--generar` consume créditos y no corre solo.
 - evals/ — evals con llamado real al modelo (run_guionista.py,
   run_divulgador.py, estilo.py). Consumen cuota — no corren solos.
 - tests/ — tests unitarios sin red (validación de forma del JSON).

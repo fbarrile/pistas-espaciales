@@ -13,6 +13,13 @@ El o la astronauta lleva a Ana y Tomás, dos científicos, a la Estación Espaci
 - **Reemplaza** a "Fruta para la Estación Espacial", que estaba en el formato anterior.
 - **Los dibujos** son provisorios y propios. La Estación, la nave y los planetas están simplificados.
 
+## Fotos reales
+
+Las eligió Facundo el 28 de diciembre de 2026. Están achicadas y sin metadatos; la de la nave está recortada.
+
+- `foto-estacion-espacial.jpg`: la Estación vista desde la Crew Dragon Endeavour, el 8 de noviembre de 2021. Foto de la NASA. [Original](https://images.nasa.gov/details/iss066e081311).
+- `foto-crew-dragon.jpg`: la Crew Dragon Endeavour llega a la Estación, el 24 de abril de 2021. Foto de la NASA. [Original](https://images.nasa.gov/details/iss065e002231).
+
 ## Decisiones
 
 - Las cuatro ideas de pista quedaron en tres pasos, que es el máximo. "Dónde está" y "alrededor de qué planeta gira" se responden igual.
@@ -41,3 +48,8 @@ Facundo aprobó los hechos y ya están en el catálogo.
 - "Energía" es una palabra abstracta para un chico de 4 años. La pista la explica con las lámparas.
 - La nave se engancha a la Estación. El juego lo muestra en el dibujo, pero no lo cuenta.
 - Las palabras nuevas están pendientes de validar.
+
+## Voces
+
+- Los audios de `assets/voz/` son de ElevenLabs: Lumi es Jessica y Bip es Eric. Los eligió Facundo el 28 de diciembre de 2026.
+- Se generaron con el plan gratis, que pide mencionar al servicio y no permite uso comercial. La mención está en la primera pantalla.

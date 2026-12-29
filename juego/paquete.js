@@ -39,7 +39,7 @@ function revisar(m) {
   return pasos.every(pasoCompleto) ? null : "hay un paso incompleto";
 }
 
-// Devuelve { mision, asset }. asset() resuelve una ruta del paquete.
+// Devuelve { mision, asset, audios }. asset() resuelve una ruta del paquete.
 export async function cargarPaquete(direccion, desde = location.href) {
   const base = new URL(direccion.endsWith("/") ? direccion : `${direccion}/`, desde);
   if (base.origin !== location.origin) {
@@ -54,7 +54,11 @@ export async function cargarPaquete(direccion, desde = location.href) {
     const url = new URL(ruta, base);
     return url.href.startsWith(base.href) ? url.href : null;
   };
-  return { mision, asset };
+  // Un audio con datos incompletos se ignora: esa frase la dice la voz del dispositivo.
+  const audios = (Array.isArray(mision.audios) ? mision.audios : [])
+    .filter((a) => esTexto(a?.personaje) && esTexto(a.texto) && asset(a.archivo))
+    .map(({ personaje, texto, archivo }) => ({ personaje, texto, direccion: asset(archivo) }));
+  return { mision, asset, audios };
 }
 
 // Devuelve las misiones en orden. Las que todavía no existen no traen paquete.

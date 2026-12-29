@@ -11,6 +11,7 @@ import json
 import re
 from pathlib import Path
 
+from validador.audios import EXTENSIONES_AUDIO, PERSONAJES, advertencias_audios
 from validador.foto import EXTENSIONES_FOTO, errores_foto
 from validador.guion import _es_texto, validar_pasos
 from validador.svg import errores_svg
@@ -100,6 +101,33 @@ def _validar_asset(carpeta: Path, donde: str, ruta) -> list[str]:
     return []
 
 
+def _validar_audios(carpeta: Path, audios) -> list[str]:
+    if audios is None:
+        return []
+    if not isinstance(audios, list):
+        return ["'audios' tiene que ser una lista"]
+
+    errores, vistos = [], set()
+    for n, audio in enumerate(audios, start=1):
+        donde = f"audio {n}"
+        if not isinstance(audio, dict):
+            errores.append(f"{donde}: no es un objeto")
+            continue
+        personaje, texto, archivo = (audio.get(c) for c in ("personaje", "texto", "archivo"))
+        if personaje not in PERSONAJES:
+            errores.append(f"{donde}: 'personaje' tiene que ser uno de {PERSONAJES} (vale {personaje!r})")
+        errores.extend(_faltan_textos(audio, ("texto",), donde))
+        errores_archivo = _validar_asset(carpeta, f"{donde}: 'archivo'", archivo)
+        if not errores_archivo and not archivo.endswith(EXTENSIONES_AUDIO):
+            errores_archivo = [f"{donde}: '{archivo}' no es un audio ({', '.join(EXTENSIONES_AUDIO)})"]
+        errores.extend(errores_archivo)
+        if isinstance(personaje, str) and isinstance(texto, str):
+            if (personaje, texto) in vistos:
+                errores.append(f"{donde}: repite una frase que ya tiene audio")
+            vistos.add((personaje, texto))
+    return errores
+
+
 def _errores_imagen(archivo: Path) -> list[str]:
     extension = archivo.suffix.lower()
     if extension == ".svg":
@@ -171,6 +199,7 @@ def _validar_mision(mision, carpeta: Path) -> list[str]:
         if ruta is None and (not obligatoria or contenedor_falta):
             continue
         errores.extend(_validar_asset(carpeta, donde, ruta))
+    errores.extend(_validar_audios(carpeta, mision.get("audios")))
     return errores
 
 
@@ -215,14 +244,16 @@ def validar_paquete(carpeta: Path, ids_catalogo) -> list[str]:
 
 
 def advertencias_paquete(carpeta: Path) -> list[str]:
-    """Archivos de assets/ que mision.json no usa. No invalidan el paquete."""
+    """Archivos de assets/ que mision.json no usa, audios viejos y frases
+    sin audio, de un paquete válido. No lo invalidan."""
     mision, _ = _leer_json(carpeta / "mision.json")
+    audios = _objeto(mision).get("audios") or []
     usados = {
         (carpeta / ruta).resolve()
         for _, ruta, _ in _assets_de(_objeto(mision))
         if _es_texto(ruta)
-    }
-    return [
+    } | {(carpeta / audio["archivo"]).resolve() for audio in audios}
+    return advertencias_audios(_objeto(mision)) + [
         f"{archivo.relative_to(carpeta).as_posix()}: ningún campo de mision.json lo usa"
         for archivo in sorted((carpeta / "assets").rglob("*"))
         if archivo.is_file() and not archivo.name.startswith(".") and archivo.resolve() not in usados

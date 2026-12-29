@@ -87,12 +87,13 @@
     "accion": "¡Llegamos a la Estación Espacial! Ana y Tomás necesitan sus semillas. Tocá el botón ENTREGAR para darles la caja.",
     "imagen": "assets/llegada-plantas.svg",
     "cierre": "¡Gracias, [nombre]! Ana y Tomás ya tienen sus semillas. Van a mirar cómo crecen las plantas en el espacio. Así van a aprender cosas nuevas. Están muy contentos.",
+    "foto_nave": "assets/foto-crew-dragon.jpg",
     "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Crew Dragon lleva astronautas a la Estación Espacial.",
     "figurita": {
       "nombre": "Estación Espacial",
       "palabra": "ESTACIÓN",
-      "dato": "En la Estación Espacial las cosas flotan. ¡Los astronautas también flotan!",
-      "imagen": "assets/vista-estacion.svg"
+      "dato": "ESTACIÓN. En la Estación Espacial las cosas flotan. ¡Los astronautas también flotan!",
+      "imagen": "assets/foto-estacion-espacial.jpg"
     }
   },
   "palabras_nuevas": [
@@ -101,5 +102,142 @@
     "PANEL",
     "ENERGÍA",
     "SEMILLA"
+  ],
+  "audios": [
+    {
+      "personaje": "lumi",
+      "texto": "astronauta, te presento a Ana y Tomás. Son científicos. Hoy viajan a la Estación Espacial. Es un lugar en el espacio donde viven astronautas. Ana y Tomás necesitan tu ayuda para llegar.",
+      "archivo": "assets/voz/lumi-cbd55a176b81.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Esta es nuestra nave! Se llama Crew Dragon. Va arriba de un cohete muy alto. El cohete se llama Falcon 9. Nos va a llevar al espacio. Tocá el botón DESPEGAR cuando quieras.",
+      "archivo": "assets/voz/bip-e0f1ca97ec54.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Ya estamos en el espacio! La Estación Espacial da vueltas alrededor de un planeta azul, con nubes blancas. ¿Sabés qué planeta es?",
+      "archivo": "assets/voz/bip-58111f6d7b22.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Marte",
+      "archivo": "assets/voz/bip-162427546431.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "La Tierra",
+      "archivo": "assets/voz/bip-56a6e057220a.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Júpiter",
+      "archivo": "assets/voz/bip-c35d7546ebcf.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Marte es rojo. El planeta que buscamos es azul.",
+      "archivo": "assets/voz/bip-4545b6a853f3.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! La Tierra es azul y tiene nubes blancas. La Estación Espacial da vueltas alrededor de la Tierra.",
+      "archivo": "assets/voz/bip-956cba6229df.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Júpiter tiene rayas naranjas y blancas. El planeta que buscamos es azul.",
+      "archivo": "assets/voz/bip-673c8ec8a3b3.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Ahí está la Estación Espacial! Mirá sus paneles dorados. Los paneles reciben la luz del Sol. Así se prenden las lámparas. ¿Para qué sirven los paneles?",
+      "archivo": "assets/voz/bip-da13a89a4aaa.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Para dormir",
+      "archivo": "assets/voz/bip-0da32e91b74e.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Para mirar afuera",
+      "archivo": "assets/voz/bip-590bd96cc765.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Para dar energía",
+      "archivo": "assets/voz/bip-f381aeff958f.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Los astronautas duermen adentro de la Estación. Los paneles están afuera.",
+      "archivo": "assets/voz/bip-7160a5c32c9a.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Para mirar afuera están las ventanas. Los paneles reciben la luz del Sol.",
+      "archivo": "assets/voz/bip-3450ff05a83a.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! Los paneles dan energía. Con esa energía se prenden las lámparas.",
+      "archivo": "assets/voz/bip-74ea2b69b1c4.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Ana y Tomás trajeron una caja. ¡Mirá! Está llena de semillas. ¿Qué van a estudiar con las semillas?",
+      "archivo": "assets/voz/bip-f314c18eccbe.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Las plantas",
+      "archivo": "assets/voz/bip-4770e96eab44.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "El fuego",
+      "archivo": "assets/voz/bip-2801b9bd1f86.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "El cuerpo",
+      "archivo": "assets/voz/bip-7979947e3dd9.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Muy bien! De las semillas crecen plantas. En la Estación Espacial todo flota. Ana y Tomás quieren saber cómo crecen las plantas ahí.",
+      "archivo": "assets/voz/bip-f965e99eff0f.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "En la Estación Espacial también se estudia el fuego. Pero en la caja hay semillas.",
+      "archivo": "assets/voz/bip-7721b3335d10.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "En la Estación Espacial también se estudia el cuerpo de los astronautas. Pero en la caja hay semillas.",
+      "archivo": "assets/voz/bip-a573c1c301f8.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Llegamos a la Estación Espacial! Ana y Tomás necesitan sus semillas. Tocá el botón ENTREGAR para darles la caja.",
+      "archivo": "assets/voz/bip-8de7b403b3cd.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¡Gracias, astronauta! Ana y Tomás ya tienen sus semillas. Van a mirar cómo crecen las plantas en el espacio. Así van a aprender cosas nuevas. Están muy contentos.",
+      "archivo": "assets/voz/bip-e9bfdf8f952b.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Crew Dragon lleva astronautas a la Estación Espacial.",
+      "archivo": "assets/voz/bip-15041d6a236a.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "ESTACIÓN. En la Estación Espacial las cosas flotan. ¡Los astronautas también flotan!",
+      "archivo": "assets/voz/bip-504b5e8a195a.mp3"
+    }
   ]
 }

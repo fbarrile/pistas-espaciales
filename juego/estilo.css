@@ -95,6 +95,7 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 .fila { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 10px 0; }
 .borrar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 16px; }
 .adulto .discreto { font-size: 16px; }
+.creditos { font-size: 14px; font-weight: 500; }
 
 /* Globo de diálogo: la punta señala a quien habla. */
 .globo { display: flex; align-items: center; gap: calc(var(--aire) + 14px); }
@@ -173,7 +174,7 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 /* En un celular apaisado, el pie entra sin tapar REPETIR. */
 @media (max-height: 500px) {
   .misiones .pie { gap: 8px; }
-  .misiones .pie .amarillo { flex: none; }
+  .misiones .pie .juega { display: none; }
   .misiones .tramos { gap: 8px; }
   .misiones .sostenido { padding: 6px 12px; font-size: 14px; }
 }
@@ -262,6 +263,13 @@ button:focus-visible, input:focus-visible { outline: 5px solid #2f6fb7; outline-
 .opcion .dibujo { width: 40px; height: 40px; }
 
 .pie { display: flex; justify-content: space-between; align-items: center; min-height: 66px; }
+
+.repetir { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.repetir .boton { flex: none; }
+.juega { max-width: 22vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8em; }
+/* Acá el pie ya tiene las flechas: el nombre va arriba de REPETIR. */
+.misiones .repetir { position: relative; flex: none; }
+.misiones .juega { position: absolute; left: 4px; bottom: 100%; max-width: 40vw; font-size: 15px; line-height: 1.5; color: #ffffff; }
 
 /* Guía: marca lo que se puede tocar. Crece despacio y no parpadea. */
 .lugar-seguir { display: flex; align-items: center; gap: 14px; }
