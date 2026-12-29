@@ -13,7 +13,7 @@ from pathlib import Path
 
 from validador.paquete import EXTENSIONES, ID_VALIDO, validar_paquete
 
-EXTENSIONES_MOTOR = (".html", ".css", ".js", ".mp3")
+EXTENSIONES_MOTOR = (".html", ".css", ".js", ".mp3", ".svg", ".png")
 
 PORTADA = """<!doctype html>
 <html lang="es-AR">
@@ -21,8 +21,38 @@ PORTADA = """<!doctype html>
   <meta charset="utf-8">
   <meta http-equiv="refresh" content="0; url=juego/">
   <title>Pistas Espaciales</title>
+  <link rel="icon" type="image/svg+xml" href="juego/icono.svg">
 </head>
 <body><a href="juego/">Abrir Pistas Espaciales</a></body>
+</html>
+"""
+
+# Cloudflare Pages la muestra, con el código 404, para cualquier dirección que
+# no existe. Sin este archivo mostraría la portada con el código 200. Las rutas
+# empiezan con / porque la dirección pedida puede estar en cualquier carpeta.
+# En /misiones/ se ve sin estilos ni dibujo, por la segunda política de CABECERAS:
+# el texto no los nombra.
+PAGINA_404 = """<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esta página no existe - Pistas Espaciales</title>
+  <link rel="icon" type="image/svg+xml" href="/juego/icono.svg">
+  <link rel="stylesheet" href="/juego/estilo.css">
+</head>
+<body>
+  <main id="pantalla" class="portada">
+    <div class="centro-portada">
+      <img class="personaje" src="/juego/icono.svg" alt="">
+      <div class="entrada">
+        <h1>Esta página no existe</h1>
+        <p>Para jugar, tocá IR AL JUEGO.</p>
+        <a class="boton verde" href="/juego/">Ir al juego</a>
+      </div>
+    </div>
+  </main>
+</body>
 </html>
 """
 
@@ -107,5 +137,6 @@ def armar_sitio(raiz: Path, salida: Path, ids_catalogo, con_borradores: bool = F
         encoding="utf-8",
     )
     (salida / "index.html").write_text(PORTADA, encoding="utf-8")
+    (salida / "404.html").write_text(PAGINA_404, encoding="utf-8")
     (salida / "_headers").write_text(CABECERAS, encoding="utf-8")
     return incluidas

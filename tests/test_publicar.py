@@ -9,6 +9,7 @@ import pytest
 
 from agents.fuentes import ids_del_catalogo
 from publicar.sitio import SitioInvalido, armar_sitio
+from validador.svg import errores_svg
 
 RAIZ = Path(__file__).resolve().parent.parent
 MISION = "foto-satelite"
@@ -85,7 +86,7 @@ def test_solo_sale_lo_permitido(repo, con_borradores):
         _publicables(RAIZ / "misiones" / id_mision / "assets", f"misiones/{id_mision}/assets/")
         for id_mision in esperadas
     ))
-    assert _archivos(salida) == motor | paquetes | {"_headers", "index.html", "misiones/indice.json"}
+    assert _archivos(salida) == motor | paquetes | {"404.html", "_headers", "index.html", "misiones/indice.json"}
 
 
 def _cabeceras(salida):
@@ -98,6 +99,30 @@ def _cabeceras(salida):
             nombre, valor = linea.strip().split(": ", 1)
             actual[nombre] = valor
     return reglas
+
+
+@pytest.mark.parametrize("pagina", ["404.html", "index.html", "juego/index.html"])
+def test_las_paginas_enlazan_archivos_que_existen(repo, pagina):
+    salida, _ = _armar(repo)
+    texto = (salida / pagina).read_text(encoding="utf-8")
+    enlaces = re.findall(r'(?:href|src)="([^"]+)"', texto)
+    assert any(e.endswith("icono.svg") for e in enlaces)
+    for enlace in enlaces:
+        # La 404 se muestra en cualquier carpeta: una ruta relativa se rompería.
+        assert pagina != "404.html" or enlace.startswith("/")
+        base = salida if enlace.startswith("/") else (salida / pagina).parent
+        assert (base / enlace.lstrip("/")).exists(), enlace
+
+
+def test_la_404_cumple_la_politica_del_sitio(repo):
+    # La política bloquea el código y los estilos escritos en la página.
+    salida, _ = _armar(repo)
+    texto = (salida / "404.html").read_text(encoding="utf-8")
+    assert "<script" not in texto and "<style" not in texto and "style=" not in texto
+
+
+def test_el_icono_es_solo_un_dibujo():
+    assert errores_svg(RAIZ / "juego" / "icono.svg") == []
 
 
 def test_las_cabeceras_repiten_la_politica_del_juego(repo):
