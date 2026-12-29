@@ -16,9 +16,11 @@ from validador.foto import EXTENSIONES_FOTO, errores_foto
 from validador.guion import _es_texto, validar_pasos
 from validador.svg import errores_svg
 
-FORMATOS_CONOCIDOS = (1,)
+FORMATOS_CONOCIDOS = (1, 2)
 ESTADOS = ("borrador", "publicada")
-TIPOS = ("foto", "entrega", "rescate", "reparacion")
+TIPOS = ("foto", "entrega", "rescate", "reparacion", "busqueda")
+# Un motor que solo conoce el formato 1 no puede reproducir estos tipos.
+TIPOS_DESDE_FORMATO_2 = ("busqueda",)
 ESTADOS_HECHO = ("pendiente", "verificado")
 EXTENSIONES = (".svg", ".png", ".jpg", ".webp", ".mp3", ".ogg")
 
@@ -168,6 +170,8 @@ def _validar_mision(mision, carpeta: Path) -> list[str]:
         errores.append(f"'estado' tiene que ser uno de {ESTADOS} (vale {mision.get('estado')!r})")
     if mision.get("tipo") not in TIPOS:
         errores.append(f"'tipo' tiene que ser uno de {TIPOS} (vale {mision.get('tipo')!r})")
+    elif mision["tipo"] in TIPOS_DESDE_FORMATO_2 and formato == 1:
+        errores.append(f"el tipo '{mision['tipo']}' necesita el formato 2")
     errores.extend(_faltan_textos(mision, ("titulo", "destino", "nave"), "misión"))
 
     for etapa in ("inicio", "pistas", "llegada"):

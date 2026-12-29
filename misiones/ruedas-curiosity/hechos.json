@@ -76,7 +76,7 @@
   },
   {
     "texto": "Un rover es un robot con ruedas que explora el suelo de otro planeta.",
-    "estado": "pendiente",
-    "catalogo": null
+    "estado": "verificado",
+    "catalogo": "rover-definicion"
   }
 ]

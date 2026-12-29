@@ -5,6 +5,6 @@
     { "id": "viaje-estacion", "titulo": "Viaje a la Estación Espacial", "tipo": "entrega" },
     { "id": "camara-apolo-11", "titulo": "La cámara del Apolo 11", "tipo": "rescate" },
     { "id": "ruedas-curiosity", "titulo": "Las ruedas de Curiosity", "tipo": "reparacion" },
-    { "id": "donde-esta-lumi", "titulo": "¿Dónde está Lumi?", "tipo": "rescate" }
+    { "id": "donde-esta-lumi", "titulo": "¿Dónde está Lumi?", "tipo": "busqueda" }
   ]
 }

@@ -26,7 +26,7 @@
           {
             "texto": "Marte",
             "imagen": "assets/opcion-marte.svg",
-            "devolucion": "¡Muy bien! Marte es de color rojo porque su suelo tiene óxido, como un hierro viejo."
+            "devolucion": "¡Muy bien! El suelo de Marte tiene hierro. El hierro se oxidó y quedó rojo."
           },
           {
             "texto": "Júpiter",
@@ -70,12 +70,12 @@
           {
             "texto": "La cámara",
             "imagen": "assets/opcion-camara.svg",
-            "devolucion": "La cámara sirve para sacar fotos de Marte. Las piedras no la tocaron."
+            "devolucion": "La cámara sirve para sacar fotos de Marte. Buscamos la parte que toca las piedras."
           },
           {
             "texto": "La antena",
             "imagen": "assets/opcion-antena.svg",
-            "devolucion": "La antena sirve para mandar mensajes a la Tierra. Las piedras no la tocaron."
+            "devolucion": "La antena sirve para mandar mensajes a la Tierra. Buscamos la parte que toca las piedras."
           }
         ],
         "indice_correcto": 0
@@ -102,5 +102,17 @@
     "CRÁTER",
     "RUEDA",
     "ANTENA"
+  ],
+  "audios": [
+    {
+      "personaje": "lumi",
+      "texto": "astronauta, te presento a Curiosity. Es un robot con ruedas y explora otro planeta. Hoy no puede avanzar. ¡Vamos a ayudarlo!",
+      "archivo": "assets/voz/lumi-eceb11e7df7a.mp3"
+    },
+    {
+      "personaje": "bip",
+      "texto": "Un rover es un robot con ruedas. Explora el suelo de otro planeta. Curiosity es un rover de verdad. ¡Está en Marte!",
+      "archivo": "assets/voz/bip-ceadf23a0ad8.mp3"
+    }
   ]
 }

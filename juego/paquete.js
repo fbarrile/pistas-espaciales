@@ -3,12 +3,15 @@
 // No repite el validador (validador/paquete.py): solo revisa el formato y
 // los campos que el motor va a leer.
 
-export const FORMATO = 1;
+// El 2 sumó el tipo de misión "busqueda".
+const FORMATOS = [1, 2];
+const FORMATO_INDICE = 1;
 export const TIPOS = {
   foto: { palabra: "Foto", accion: "Sacar la foto" },
   entrega: { palabra: "Entrega", accion: "Entregar" },
   rescate: { palabra: "Rescate", accion: "Rescatar" },
   reparacion: { palabra: "Reparación", accion: "Reparar" },
+  busqueda: { palabra: "Búsqueda", accion: "Encontrar" },
 };
 
 const esTexto = (v) => typeof v === "string" && v.trim() !== "";
@@ -20,7 +23,7 @@ async function traerJson(url) {
 }
 
 function revisar(m) {
-  if (m?.formato !== FORMATO) return `formato desconocido (${m?.formato})`;
+  if (!FORMATOS.includes(m?.formato)) return `formato desconocido (${m?.formato})`;
   if (!Object.hasOwn(TIPOS, m.tipo)) return `tipo desconocido (${m.tipo})`;
   const f = m.llegada?.figurita;
   const textos = [
@@ -65,7 +68,7 @@ export async function cargarPaquete(direccion, desde = location.href) {
 export async function cargarIndice(direccion) {
   const url = new URL(direccion, location.href);
   const indice = await traerJson(url);
-  if (indice?.formato !== FORMATO || !Array.isArray(indice.misiones)) {
+  if (indice?.formato !== FORMATO_INDICE || !Array.isArray(indice.misiones)) {
     throw new Error("El índice de misiones no tiene el formato esperado");
   }
   return Promise.all(

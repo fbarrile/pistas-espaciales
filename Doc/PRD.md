@@ -68,7 +68,8 @@ El jugador es astronauta, y el juego lo llama así. El juego no pide el nombre (
 
 | Tipo | Encargo | Ejemplo | Lugar a encontrar |
 | --- | --- | --- | --- |
-| Rescate | Encontrar a alguien o algo | Lumi juega a las escondidas en el espacio | Europa, una luna de Júpiter |
+| Rescate | Recuperar algo que quedó en un lugar | La cámara que dejó el Apolo 11 | La Luna |
+| Búsqueda | Encontrar a alguien o algo | Lumi juega a las escondidas en el espacio | Europa, una luna de Júpiter |
 | Entrega | Llevar algo a quien lo necesita | Dos científicos llevan semillas para estudiar las plantas | La Estación Espacial Internacional |
 | Foto | Sacar una foto del lugar correcto | La primera foto de un satélite nuevo | Argentina, vista desde el espacio |
 | Reparación | Arreglar algo que dejó de funcionar | Un rover se quedó sin batería | Monte Olimpo, en Marte |
@@ -386,7 +387,7 @@ Hay dos formas de implementarlo:
 
 ## MVP, roadmap, riesgos y preguntas abiertas
 
-**Alcance del MVP:** 5 misiones en nivel 1, de lo más cercano a lo más lejano (la Tierra, la Estación Espacial, la Luna, Marte y Europa, una luna de Júpiter). Son de cuatro tipos (foto, entrega, rescate y reparación) y cada una tiene una nave real asignada. Incluye los requerimientos RF1 a RF13, salvo RF4, con los modos solo y en grupo y la narración en español. Alcanza para validar la mecánica, la claridad de los pictogramas y la experiencia sensorial. El detalle de cada misión está en [Misiones del MVP](Misiones%20del%20MVP.md).
+**Alcance del MVP:** 5 misiones en nivel 1, de lo más cercano a lo más lejano (la Tierra, la Estación Espacial, la Luna, Marte y Europa, una luna de Júpiter). Son de cinco tipos (foto, entrega, rescate, reparación y búsqueda) y cada una tiene una nave real asignada. Incluye los requerimientos RF1 a RF13, salvo RF4, con los modos solo y en grupo y la narración en español. Alcanza para validar la mecánica, la claridad de los pictogramas y la experiencia sensorial. El detalle de cada misión está en [Misiones del MVP](Misiones%20del%20MVP.md).
 
 **Roadmap**
 

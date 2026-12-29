@@ -30,18 +30,18 @@ Las eligió Facundo el 28 de diciembre de 2026. Están recortadas, achicadas y s
 
 ## Fuentes encontradas
 
-Los hechos siguen pendientes hasta que Facundo los revise y entren al catálogo.
+Facundo aprobó los hechos y ya están en el catálogo.
 
 - Curiosity: [NASA, Curiosity](https://science.nasa.gov/mission/msl-curiosity/) y [dónde está](https://science.nasa.gov/mission/msl-curiosity/location-map/).
 - Ruedas gastadas por las piedras: [NASA, partes de Perseverance](https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/).
-- Qué es un rover: [NASA, los rovers de Marte](https://spaceplace.nasa.gov/mars-rovers/en/). Falta que Facundo apruebe este hecho para sumarlo al catálogo.
+- Qué es un rover: [NASA, los rovers de Marte](https://spaceplace.nasa.gov/mars-rovers/en/). Facundo aprobó este hecho y ya está en el catálogo.
+- Origen del cráter Gale: [NASA, dentro del cráter Gale](https://science.nasa.gov/3d-resources/mars-trek-inside-gale-crater/).
+- La cámara: [NASA, instrumentos](https://science.nasa.gov/mission/msl-curiosity/science-instruments/). La antena: [NASA, conocé a Curiosity](https://mars.nasa.gov/multimedia/interactives/learncuriosity/index-2.html).
 - Color de Marte, Monte Olimpo y hielo: [NASA, Marte](https://science.nasa.gov/mars/facts/).
 - Venus: [NASA, Venus](https://science.nasa.gov/venus/venus-facts/).
 - El cohete Atlas V: [NASA/JPL, lanzamiento de Curiosity](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/).
 
 ## Para revisar
 
-- Al generar los audios, escuchar cómo dice la voz "rover" y "Curiosity", que son palabras en inglés.
-- Facundo aceptó sin fuente para qué sirven la cámara y la antena, y que las piedras no las tocaron.
-- Falta una fuente para el origen del cráter Gale.
-- "Como un hierro viejo" compara el suelo de Marte con algo conocido. Hay que ver si se entiende.
+- Facundo escuchó cómo dicen las voces "rover" y "Curiosity" y las aprobó, el 28 de diciembre de 2026. Están los audios de esas dos frases; faltan los otros 25.
+- "Se oxidó" puede ser una palabra nueva para un chico de 4 años. La frase la explica con el resultado: quedó rojo.

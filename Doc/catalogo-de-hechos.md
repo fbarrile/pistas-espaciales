@@ -113,6 +113,7 @@ El **Id** identifica el hecho. Lo usan los `hechos.json` de las misiones, así q
 | curiosity-camara | Marte — Curiosity | Dato categórico | Curiosity tiene una cámara que saca fotos de Marte. | [NASA](https://science.nasa.gov/mission/msl-curiosity/science-instruments/) |
 | curiosity-antena | Marte — Curiosity | Dato categórico | Curiosity tiene una antena que manda mensajes a la Tierra. | [NASA](https://mars.nasa.gov/multimedia/interactives/learncuriosity/index-2.html) |
 | curiosity-cohete | Marte — Curiosity | Dato categórico | Un cohete Atlas V llevó a Curiosity al espacio. | [NASA](https://www.jpl.nasa.gov/news/nasa-launches-most-capable-and-robust-rover-to-mars/) |
+| rover-definicion | Marte — Rovers | Dato categórico | Un rover es un robot con ruedas que explora el suelo de otro planeta. | [NASA](https://spaceplace.nasa.gov/mars-rovers/en/) |
 | jupiter-mancha | Júpiter | Dato categórico | Júpiter tiene rayas y una mancha roja. | [NASA](https://science.nasa.gov/jupiter/jupiter-facts/) |
 | jupiter-tormenta | Júpiter | Dato categórico | La mancha roja de Júpiter es una tormenta muy grande. | [NASA](https://science.nasa.gov/jupiter/jupiter-facts/) |
 | saturno-anillos | Saturno | Dato categórico | Saturno tiene anillos grandes. | [NASA](https://science.nasa.gov/saturn/facts/) |
