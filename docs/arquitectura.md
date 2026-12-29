@@ -4,7 +4,7 @@ Dos fotos: cómo funciona hoy (según `main.py`) y adónde vamos (ver [ADR 0002]
 
 ## Actual
 
-El motor, en `juego/`, lee `misiones/indice.json` y reproduce los paquetes. Todavía se sirve solo en la computadora local. La Misión 1 tiene su paquete en `misiones/foto-satelite/`, y `python -m validador` lo revisa. Aparte, en el pipeline editorial, `main.py` genera un guion en el momento, lo valida, lo recorre por consola y lo pasa al divulgador. El juez de estilo y los evals corren aparte, a mano.
+El motor, en `juego/`, lee `misiones/indice.json` y reproduce los paquetes. `python -m publicar` arma el sitio con las misiones publicadas, y Cloudflare Pages lo publica con cada merge a `main`: [pistas-espaciales.pages.dev/juego/](https://pistas-espaciales.pages.dev/juego/). Hay cinco paquetes en `misiones/`, tres publicados y dos en borrador, y `python -m validador` los revisa. Aparte, en el pipeline editorial, `main.py` genera un guion en el momento, lo valida, lo recorre por consola y lo pasa al divulgador. El juez de estilo y los evals corren aparte, a mano.
 
 ```mermaid
 flowchart LR
@@ -85,7 +85,7 @@ flowchart LR
         adulto["Para quien acompaña<br/>guía rápida + ajustes"]
     end
 
-    sitio{{"Sitio web<br/>juego/ + paquetes publicados"}}
+    sitio{{"Cloudflare Pages<br/>juego/ + paquetes publicados"}}
     tablet(["Tablet del chico"])
 
     guion -- "materia prima" --> humano
