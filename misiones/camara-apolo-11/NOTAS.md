@@ -10,6 +10,13 @@ El o la astronauta viaja a la Luna para encontrar la cámara de fotos que dejaro
 - **El guion** lo escribió Claude. No pasó por el guionista ni por el juez de estilo.
 - **Los dibujos** son provisorios y propios.
 
+## Fotos reales
+
+Las eligió Facundo el 28 de diciembre de 2026. Están achicadas y sin metadatos; la de la nave está recortada.
+
+- `foto-luna.jpg`: la Luna llena, fotografiada desde el Apolo 11 cuando volvía a la Tierra, el 21 de julio de 1969. Foto de la NASA. [Original](https://images.nasa.gov/details/as11-44-6667).
+- `foto-orion.jpg`: la Orion en el viaje Artemis II, el 3 de abril de 2026, con los cuatro astronautas a bordo. La sacó una cámara de la propia nave. Foto de la NASA. [Original](https://images.nasa.gov/details/art002e004357).
+
 ## Decisiones
 
 - Las opciones incorrectas son cosas y lugares reales, y su devolución enseña algo sobre ellos.

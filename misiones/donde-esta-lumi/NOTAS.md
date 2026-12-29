@@ -10,6 +10,13 @@ Lumi juega a las escondidas en el espacio. El o la astronauta y Bip la encuentra
 - **El guion** lo escribió Claude. No pasó por el guionista ni por el juez de estilo.
 - **Los dibujos** son provisorios y propios.
 
+## Fotos reales
+
+Las eligió Facundo el 28 de diciembre de 2026. Están achicadas y sin metadatos; la del cohete está recortada.
+
+- `foto-europa.jpg`: Europa, con imágenes que tomó la nave Galileo a fines de los años 90. NASA/JPL-Caltech/SETI Institute. [Original](https://images.nasa.gov/details/PIA19048).
+- `foto-despegue-falcon-heavy.jpg`: el Falcon Heavy que llevó a la Europa Clipper, el 14 de octubre de 2024. Foto de NASA/Amber Jean Notvest. [Original](https://images.nasa.gov/details/KSC-20241014-PH-AJN01_0022).
+
 ## Decisiones
 
 - Lumi misma cuenta al inicio que se va a esconder. Así se sabe desde el principio que es un juego y que Lumi está bien.

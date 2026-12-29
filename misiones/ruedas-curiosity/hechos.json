@@ -73,5 +73,10 @@
     "texto": "Curiosity viajó a Marte sin personas.",
     "estado": "verificado",
     "catalogo": "curiosity-sin-personas"
+  },
+  {
+    "texto": "Un rover es un robot con ruedas que explora el suelo de otro planeta.",
+    "estado": "pendiente",
+    "catalogo": null
   }
 ]

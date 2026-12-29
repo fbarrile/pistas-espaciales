@@ -78,7 +78,7 @@ def test_audios_invalidos(carpeta, audios, error):
 def test_las_frases_son_las_que_arma_el_motor():
     # Si el motor cambia cómo arma una frase, los audios dejarían de coincidir.
     assert f"${{actual.mision.inicio.nave}} {FRASE_DESPEGAR}`" in MOTOR
-    assert "`${figurita.palabra}. ${figurita.dato}`" in MOTOR
+    assert 'escena.contar("bip", figurita.dato)' in MOTOR
 
 
 def test_las_frases_dicen_astronauta_en_lugar_del_nombre():

@@ -87,12 +87,13 @@
     "accion": "Seguimos las marcas de las botas. ¡Ahí está la cámara! Tocá el botón RESCATAR para guardarla.",
     "imagen": "assets/llegada-museo.svg",
     "cierre": "¡Gracias, [nombre]! Encontramos la cámara del Apolo 11. Ahora la van a poder ver muchas personas en un museo.",
+    "foto_nave": "assets/foto-orion.jpg",
     "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! Cuatro astronautas viajaron en la Orion alrededor de la Luna.",
     "figurita": {
       "nombre": "La Luna",
       "palabra": "LUNA",
-      "dato": "Cuando Neil Armstrong pisó la Luna, dijo: Es un pequeño paso para un hombre y un gran salto para la humanidad.",
-      "imagen": "assets/opcion-luna.svg"
+      "dato": "LUNA. Cuando Neil Armstrong pisó la Luna, dijo: Es un pequeño paso para un hombre y un gran salto para la humanidad.",
+      "imagen": "assets/foto-luna.jpg"
     }
   },
   "palabras_nuevas": [

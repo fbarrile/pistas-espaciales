@@ -87,12 +87,13 @@
     "accion": "¡Llegamos a la Estación Espacial! Ana y Tomás necesitan sus semillas. Tocá el botón ENTREGAR para darles la caja.",
     "imagen": "assets/llegada-plantas.svg",
     "cierre": "¡Gracias, [nombre]! Ana y Tomás ya tienen sus semillas. Van a mirar cómo crecen las plantas en el espacio. Así van a aprender cosas nuevas. Están muy contentos.",
+    "foto_nave": "assets/foto-crew-dragon.jpg",
     "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Crew Dragon lleva astronautas a la Estación Espacial.",
     "figurita": {
       "nombre": "Estación Espacial",
       "palabra": "ESTACIÓN",
-      "dato": "En la Estación Espacial las cosas flotan. ¡Los astronautas también flotan!",
-      "imagen": "assets/vista-estacion.svg"
+      "dato": "ESTACIÓN. En la Estación Espacial las cosas flotan. ¡Los astronautas también flotan!",
+      "imagen": "assets/foto-estacion-espacial.jpg"
     }
   },
   "palabras_nuevas": [

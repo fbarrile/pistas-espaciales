@@ -26,7 +26,7 @@ def frases_de_mision(mision: dict) -> list[tuple[str, str]]:
         frases.extend(("bip", o["texto"]) for o in paso["opciones"])
         frases.extend(("bip", o["devolucion"]) for o in paso["opciones"])
     frases.extend(("bip", llegada[campo]) for campo in ("accion", "cierre", "porque_nave"))
-    frases.append(("bip", f"{figurita['palabra']}. {figurita['dato']}"))
+    frases.append(("bip", figurita["dato"]))
     # Sin repetir: la misma frase usa el mismo audio.
     return list(dict.fromkeys((p, t.replace("[nombre]", SIN_NOMBRE)) for p, t in frases))
 

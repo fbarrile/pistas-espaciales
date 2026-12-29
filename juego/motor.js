@@ -576,7 +576,7 @@ function verFigurita() {
 function llegadaFigurita() {
   const { figurita } = actual.mision.llegada;
   verFigurita();
-  escena.contar("bip", `${figurita.palabra}. ${figurita.dato}`);
+  escena.contar("bip", figurita.dato);
   escena.seguir(cierre);
 }
 

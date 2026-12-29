@@ -87,12 +87,13 @@
     "accion": "¡Ahí está Lumi! Está atrás del hielo. Tocá el botón RESCATAR para ir con Lumi.",
     "imagen": "assets/llegada-lumi.svg",
     "cierre": "¡Encontraste a Lumi, [nombre]! Lumi está muy contenta. Le gustó jugar a las escondidas con vos.",
+    "foto_nave": "assets/foto-despegue-falcon-heavy.jpg",
     "porque_nave": "¿Sabés por qué vinimos en esta nave? ¡Porque existe de verdad! La Europa Clipper es una sonda espacial. Una sonda es una nave que viaja sin personas. Un cohete Falcon Heavy la llevó al espacio. Ahora está viajando hacia Júpiter.",
     "figurita": {
       "nombre": "Europa",
       "palabra": "EUROPA",
-      "dato": "Europa es una luna de Júpiter. Está cubierta de hielo.",
-      "imagen": "assets/opcion-europa.svg"
+      "dato": "EUROPA. Europa es una luna de Júpiter. Está cubierta de hielo.",
+      "imagen": "assets/foto-europa.jpg"
     }
   },
   "palabras_nuevas": [
