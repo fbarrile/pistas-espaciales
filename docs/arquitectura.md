@@ -81,7 +81,8 @@ flowchart LR
     subgraph juego["juego/ · Motor"]
         direction TB
         motor["Motor (HTML/CSS/JS estático)<br/>chequea formato y campos<br/>pictogramas de tipo · ruta · nave"]
-        adulto["Pantalla del adulto<br/>nombre + aviso de BORRADOR"]
+        portada["Portada<br/>JUGAR + aviso de BORRADOR"]
+        adulto["Para quien acompaña<br/>guía rápida + ajustes"]
     end
 
     sitio{{"Sitio web<br/>juego/ + paquetes publicados"}}
@@ -103,7 +104,7 @@ flowchart LR
     ci -- "verde" --> main
 
     paquete -- "?paquete=../misiones/{id}/" --> motor
-    motor --> adulto
+    motor --> portada --> adulto
     main -- "publica" --> sitio
     juego --> sitio --> tablet
 ```

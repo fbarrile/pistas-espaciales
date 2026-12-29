@@ -97,7 +97,7 @@ No sirvas la carpeta del repo: una misión con código malicioso podría leer `.
 
 - El orden de las misiones está en `misiones/indice.json`. Una misión con `"id": null` todavía no tiene paquete y se ve en gris.
 - Para probar una misión sin pasar por las anteriores: `juego/?paquete=../misiones/<id>/`. No cambia el avance.
-- Cada frase suena con su audio, si la misión lo trae en el campo `audios`. Si no, la dice la voz del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en la primera pantalla.
+- Cada frase suena con su audio, si la misión lo trae en el campo `audios`. Si no, la dice la voz del navegador. Se elige primero una del dispositivo, y Lumi y Bip tienen cada uno la suya. El adulto puede cambiarlas en "Para quien acompaña", que se abre manteniendo apretado el botón de la portada. Esa opción aparece solo si alguna misión no trae audios.
 
 ## Generar los audios
 

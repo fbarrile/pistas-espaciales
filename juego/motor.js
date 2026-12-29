@@ -1,6 +1,6 @@
 // Motor de Pistas Espaciales: reproduce cualquier paquete de misión válido.
 //
-// Recorrido: adulto → presentación → elegir misión → Inicio → Pistas → Llegada → cierre.
+// Recorrido: portada → presentación → elegir misión → Inicio → Pistas → Llegada → cierre.
 // Nada avanza solo: cada cambio de pantalla lo pide un toque.
 
 import { AUDIOS_DEL_MOTOR } from "./audios.js";
@@ -17,7 +17,7 @@ import {
 const INDICE = "../misiones/indice.json";
 
 const raiz = document.getElementById("pantalla");
-const ajustes = { nombre: "", sonido: true, cuenta: false, ...leerAjustes() };
+const ajustes = { sonido: true, cuenta: false, ...leerAjustes() };
 let misiones = []; // vacío cuando se abre una sola misión con ?paquete=
 let suelta = null;
 let actual = null; // { paquete, entrada }
@@ -48,12 +48,7 @@ function mostrar(clase, ...hijos) {
   raiz.scrollTop = 0;
 }
 
-// El globo muestra lo mismo que dice la voz: "astronauta". El nombre de
-// quien juega se ve aparte, al lado de REPETIR.
-const armarRepetir = (funcion) =>
-  crear("div", { clase: "repetir" },
-    boton("amarillo", "repetir", "Repetir", funcion),
-    ajustes.nombre && crear("span", { clase: "juega", texto: `Juega: ${ajustes.nombre}` }));
+const armarRepetir = (funcion) => boton("amarillo repetir", "repetir", "Repetir", funcion);
 
 // Dice las partes con la voz de ese personaje.
 const hablar = (personaje, ...partes) =>
@@ -116,12 +111,40 @@ function narrar(personaje, ...partes) {
   hablar(personaje, ...partes, { ...parte, alTerminar: () => { parte.alTerminar?.(); terminar(); } });
 }
 
+// ---------- Portada ----------
+
+const paquetesJugables = () => (suelta ? [suelta] : misiones.map((m) => m.paquete).filter(Boolean));
+
+// El toque en JUGAR hace falta: sin uno, el navegador no deja sonar la voz.
+function portada() {
+  const hayBorrador = paquetesJugables().some((p) => p.mision.estado === "borrador");
+  mostrar("portada",
+    crear("div", { clase: "centro-portada" },
+      dibujo("lumi", "personaje"),
+      crear("div", { clase: "entrada" },
+        crear("h1", { texto: "Pistas Espaciales" }),
+        boton("verde", "seguir", "Jugar", () => presentar(0))),
+      dibujo("bip", "personaje")),
+    crear("div", { clase: "pie" },
+      crear("div", {},
+        hayBorrador && crear("p", { clase: "borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
+        crear("p", { texto: "Voces generadas con elevenlabs.io" })),
+      paraQuienAcompana(portada)));
+}
+
+const paraQuienAcompana = (volver) =>
+  botonSostenido("Para quien acompaña: mantener apretado", () => pantallaAdulto(volver));
+
 // ---------- Pantalla del adulto ----------
 
-function pantallaAdulto() {
-  const nombre = crear("input", {
-    type: "text", id: "nombre", placeholder: "Nombre o equipo", maxLength: 30, autocomplete: "off", spellcheck: false, value: ajustes.nombre,
-  });
+const GUIA = [
+  ["Antes de empezar", "Contale que van a viajar al espacio y a responder preguntas. Una misión dura entre 5 y 10 minutos. Probá el volumen."],
+  ["Durante la misión", "Lumi y Bip leen todo en voz alta. El juego espera, sin límite de tiempo. Si una respuesta no es la correcta, Bip cuenta algo sobre ella y se elige de nuevo. No hace falta ayudar enseguida."],
+  ["Para terminar", "Cada misión termina con una foto real. Es un buen momento para conversar sobre lo que vieron, y para parar o elegir otra misión."],
+];
+
+// `volver` es la pantalla desde la que se entró.
+function pantallaAdulto(volver) {
   const casilla = (clave, texto) =>
     crear("label", { clase: "casilla" },
       crear("span", { texto }),
@@ -129,69 +152,57 @@ function pantallaAdulto() {
         type: "checkbox", checked: ajustes[clave],
         onchange: (e) => { ajustes[clave] = e.target.checked; guardarAjustes(ajustes); },
       }));
+  // Elegir la voz del dispositivo sirve solo si alguna misión no trae audios.
+  const usaVozDelDispositivo = paquetesJugables().some((p) => !p.audios.length);
 
-  const avisoVoz = crear("p", { clase: "aviso" });
-  const NOMBRES = { lumi: "Lumi", bip: "Bip" };
-  const SALUDOS = {
-    lumi: { personaje: "lumi", texto: "Hola, [nombre]. Soy Lumi." },
-    bip: { personaje: "bip", texto: "Hola, [nombre]. Soy Bip." },
-  };
-  const probarVoces = (...personajes) => decir(personajes.map((p) => SALUDOS[p]));
-  const listas = Object.keys(SALUDOS).map((personaje) => {
+  mostrar("adulto",
+    crear("div", { clase: "encabezado" },
+      dibujo("acompanar"),
+      crear("h1", { texto: "Para quien acompaña" }),
+      boton("verde", null, "Volver al juego", volver)),
+    crear("div", { clase: "columnas" },
+      crear("section", {},
+        crear("h2", { texto: "Guía rápida" }),
+        ...GUIA.flatMap(([titulo, texto]) => [crear("h3", { texto: titulo }), crear("p", { texto })])),
+      crear("section", {},
+        crear("h2", { texto: "Ajustes" }),
+        boton("amarillo", "repetir", "Probar el volumen", () => decir(SALUDOS)),
+        casilla("sonido", "Sonido suave en el despegue"),
+        casilla("cuenta", "Cuenta regresiva antes del despegue"),
+        ...(usaVozDelDispositivo ? elegirVoces() : []),
+        !suelta && completadas().size > 0 && controlBorrar())));
+}
+
+const SALUDOS = [
+  { personaje: "lumi", texto: "Hola, [nombre]. Soy Lumi." },
+  { personaje: "bip", texto: "Hola, [nombre]. Soy Bip." },
+];
+
+// Las voces del dispositivo, para las misiones que todavía no tienen audios.
+function elegirVoces() {
+  const aviso = crear("p", { clase: "aviso", hidden: true, texto: "Este dispositivo no tiene una voz en español. Vas a tener que leer en voz alta los textos de las misiones sin audios." });
+  const listas = SALUDOS.map((saludo) => {
     const lista = crear("select", {
-      id: `voz-${personaje}`,
-      onchange: () => { elegirVoz(personaje, lista.value); revisarVoz(); probarVoces(personaje); },
+      id: `voz-${saludo.personaje}`,
+      onchange: () => { elegirVoz(saludo.personaje, lista.value); revisar(); decir([{ ...saludo, sinAudio: true }]); },
     });
-    return { personaje, lista };
+    return { personaje: saludo.personaje, lista };
   });
-  const campoVoces = crear("div", { clase: "voces" }, ...listas.map(({ personaje, lista }) =>
-    crear("label", { clase: "campo", htmlFor: lista.id }, crear("span", { texto: `Voz de ${NOMBRES[personaje]}` }), lista)));
-  const revisarVoz = () => {
+  const campos = crear("div", { clase: "voces" },
+    crear("p", { clase: "detalle", texto: "Algunas misiones todavía usan la voz del dispositivo:" }),
+    ...listas.map(({ personaje, lista }) =>
+      crear("label", { clase: "campo", htmlFor: lista.id }, crear("span", { texto: { lumi: "Voz de Lumi", bip: "Voz de Bip" }[personaje] }), lista)));
+  const revisar = () => {
     const elegidas = listas.map(({ personaje }) => vozElegida(personaje));
     listas.forEach(({ lista }, i) => lista.replaceChildren(...vocesDisponibles().map((v) =>
       crear("option", { value: v.voiceURI, selected: v === elegidas[i], texto: nombreDeVoz(v) }))));
     const hay = elegidas.every(Boolean);
-    campoVoces.hidden = !hay;
-    avisoVoz.hidden = hay;
-    avisoVoz.textContent = "Este dispositivo no tiene una voz en español. Vas a tener que leer los textos en voz alta.";
+    campos.hidden = !hay;
+    aviso.hidden = hay;
   };
-  avisoVoz.hidden = true;
-  setTimeout(revisarVoz, 800); // las voces tardan un momento en cargar
-  alCambiarVoces(revisarVoz);
-
-  const paquetes = suelta ? [suelta] : misiones.map((m) => m.paquete).filter(Boolean);
-  const hayBorrador = paquetes.some((p) => p.mision.estado === "borrador");
-
-  const empezar = () => {
-    ajustes.nombre = nombre.value.trim();
-    presentar(0);
-  };
-  // Con llaves: si la función devolviera false, el navegador anularía la tecla.
-  nombre.onkeydown = (e) => { if (e.key === "Enter") empezar(); };
-
-  const datos = crear("div", { clase: "datos" },
-    crear("h1", { texto: "Pistas Espaciales" }),
-    crear("div", { clase: "para-quien" }, dibujo("acompanar"),
-      crear("p", { clase: "subtitulo", texto: "Esta pantalla es para quien acompaña a jugar." })),
-    hayBorrador && crear("p", { clase: "aviso borrador", texto: "BORRADOR: no mostrar a chicos fuera de una prueba." }),
-    crear("label", { clase: "quien-juega", htmlFor: "nombre" },
-      crear("span", { texto: "¿Quién juega?" }), nombre,
-      crear("span", { clase: "detalle", texto: "El nombre se ve en la pantalla. Lumi y Bip dicen “astronauta”." })),
-    boton("verde", "seguir", "Empezar", empezar),
-    avisoVoz,
-    // Se tocan pocas veces: quedan guardados y arrancan cerrados.
-    crear("details", { clase: "ajustes" },
-      crear("summary", { texto: "Ajustes de voz y sonido" }),
-      campoVoces,
-      casilla("sonido", "Sonido suave en el despegue"),
-      casilla("cuenta", "Cuenta regresiva antes del despegue"),
-      crear("div", { clase: "fila" },
-        boton("amarillo", "repetir", "Probar las voces", () => probarVoces("lumi", "bip")),
-        !suelta && completadas().size > 0 && controlBorrar())),
-    crear("p", { clase: "creditos", texto: "Voces generadas con elevenlabs.io" }));
-  mostrar("adulto portada",
-    crear("div", { clase: "cielo" }, dibujo("lumi", "personaje"), dibujo("bip", "personaje")),
-    datos);
+  setTimeout(revisar, vocesDisponibles().length ? 0 : 800); // las voces pueden tardar en cargar
+  alCambiarVoces(revisar);
+  return [campos, aviso];
 }
 
 // "Paulina · México". Las que usan internet lo dicen.
@@ -313,7 +324,7 @@ function pantallaMisiones() {
     crear("div", { clase: "pie" },
       armarRepetir(() => { globo.cambiar("lumi", invitacion); narrar("lumi", invitacion); }),
       navegacion,
-      botonSostenido("Para quien acompaña: mantener apretado", pantallaAdulto)));
+      paraQuienAcompana(pantallaMisiones)));
   terminoDeHablar = null;
   // Se abre donde está la próxima misión o, si no queda ninguna, la última.
   const proxima = misiones.findIndex((_, i) => estadoDe(i) === "disponible");
@@ -597,7 +608,7 @@ function cierre() {
   verFigurita();
   escena.contar("lumi", texto);
   if (entrada) escena.seguir(pantallaMisiones, "Ver las misiones", "misiones");
-  else escena.seguir(pantallaAdulto, "Volver al principio", "seguir");
+  else escena.seguir(portada, "Volver al principio", "seguir");
 }
 
 // ---------- Arranque ----------
@@ -612,11 +623,11 @@ async function arrancar() {
     if (!suelta && !misiones.some((m) => m.paquete)) {
       mostrar("adulto",
         crear("h1", { texto: "Pistas Espaciales" }),
-        crear("p", { clase: "subtitulo", texto: "Este mensaje es para quien acompaña a jugar." }),
+        crear("p", { texto: "Este mensaje es para quien acompaña a jugar." }),
         crear("p", { clase: "aviso", texto: "Todavía no hay misiones listas para jugar. Las estamos preparando." }));
       return;
     }
-    pantallaAdulto();
+    portada();
   } catch (error) {
     console.error(error);
     mostrar("adulto",
