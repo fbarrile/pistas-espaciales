@@ -71,21 +71,14 @@ flowchart LR
 
 The engine is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
-## How I built it
+## Design decisions
 
-I worked from a [spec](https://github.com/fbarrile/pistas-espaciales/issues/1) split into issues. Claude Code agents did most of the coding on branches. CI ran the tests and the validator on each pull request, and I decided what to merge.
+- **Wrong answers teach something.** There is no losing. Pick the wrong place and Bip tells you something true about it, then you try again.
+- **A person approves every fact.** AI helps write the missions, but none of the [84 facts](Doc/Datos%20para%20revisar.md) went in without my approval.
+- **Children change the script.** After the first test with a child, I had the lines that sounded flat rewritten and made the game show what to tap next.
+- **Missions are data, not code.** Most new missions need no changes to the engine.
 
-**What AI did:** Claude co-wrote most commits and wrote most mission scripts. Gemini drafted the first mission's original clues. ElevenLabs generated the voices.
-
-**What I decided:** the ideas behind missions 2, 3 and 4, the photos in missions 2 to 5, and the voices. I also approved all [84 facts](Doc/Datos%20para%20revisar.md) used in the five missions.
-
-Three decisions and their trade-offs:
-
-- **Checks without a model before publishing.** They are repeatable and free, but cannot judge tone or meaning.
-- **Facts approved by a person.** An AI verdict is never enough to publish, but each mission takes longer.
-- **Missions separate from the engine.** Most new missions need no code, but a new mission type changes both the format and the engine.
-
-**A real limit:** no specialist in inclusion or early childhood education has reviewed the game yet.
+Built with [Claude Code](https://claude.com/claude-code). No specialist in inclusion or early childhood education has reviewed the game yet.
 
 ## Run it locally
 
