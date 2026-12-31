@@ -71,6 +71,15 @@ flowchart LR
 
 The engine is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
+## Design decisions
+
+- **Wrong answers teach something.** There is no losing. Pick the wrong place and Bip tells you something true about it, then you try again.
+- **A person approves every fact.** AI helps write the missions, but none of the [84 facts](Doc/Datos%20para%20revisar.md) went in without my approval.
+- **Children change the script.** After the first test with a child, I had the lines that sounded flat rewritten and made the game show what to tap next.
+- **Missions are data, not code.** Most new missions need no changes to the engine.
+
+Built with [Claude Code](https://claude.com/claude-code). No specialist in inclusion or early childhood education has reviewed the game yet.
+
 ## Run it locally
 
 You need Python 3. From the repo folder:
@@ -101,4 +110,4 @@ These documents are in Spanish.
 ## Credits
 
 - **Photos:** NASA and the U.S. Space Force. Each mission's `NOTAS.md` file lists its photos, credits and original links.
-- **Voices:** generated with [ElevenLabs](https://elevenlabs.io) on its free plan, which does not allow commercial use.
+- **Voices:** generated with [ElevenLabs](https://elevenlabs.io) on its free plan. The audio files may not be used commercially.

@@ -50,8 +50,8 @@ Misiones del MVP.md.
   guionista y del divulgador, que valida solo la regla de lenguaje
   literal de arriba. No opina de precisión científica. Corre a mano
   (evals/estilo.py), no dentro de main.py.
-- Experto en autismo y Docente de nivel inicial: humanos por ahora
-  (Facundo). No automatizar — no hay fuente documentada real todavía.
+- Revisión humana de inclusión y de nivel inicial: pendiente de
+  especialistas. No automatizar — no hay fuente documentada real todavía.
 
 ## Specs
 - specs/ tiene un archivo por agente (contrato de input/output, reglas
@@ -60,10 +60,9 @@ Misiones del MVP.md.
   comportamiento, no toques la spec.
 
 ## Stack
-- Agentes en Python. Proveedor del modelo: en transición. El código usa
-  Gemini (SDK `google-genai`); Groq (SDK `groq`, modelo
-  `llama-3.3-70b-versatile`) está en evaluación. La constante del
-  modelo vive en agents/client.py, no repetida en cada script.
+- Agentes en Python. Proveedor del modelo: Gemini (SDK `google-genai`).
+  El modelo por defecto vive en agents/client.py, no repetido en cada
+  script, y se cambia con la variable `GEMINI_MODEL`.
 - agents/ — cliente y lógica de cada agente.
 - validador/ — validadores de forma, sin red: guion.py, paquete.py, svg.py, foto.py y la
   entrada `python -m validador <ruta>` (un guion o una carpeta de misión). No vive en evals/.

@@ -36,10 +36,16 @@ El o la astronauta lleva al espacio un satélite que saca fotos, y la primera fo
 
 ## Para revisar
 
-- El dato del Falcon 9 y los SAOCOM está pendiente de verificar con la CONAE. Se puede jugar en el prototipo, pero no mostrar a chicos hasta verificarlo.
-- "Arriba" y "abajo" de la Tierra se refieren a cómo se ve en la pantalla, con el norte arriba. Hay que revisar si es literal para un chico de 4 años. Además, el norte de Sudamérica está en el hemisferio norte, y una parte chica de Asia está en el sur.
-- La pista del paso 1 dice que cerca de nuestro país hay "mucho hielo y muchos pingüinos". Hay que verificarlo y agregarlo al catálogo.
+- "Arriba" y "abajo" de la Tierra se refieren a cómo se ve en la pantalla, con el norte arriba. Hay que revisar si es literal para un chico de 4 años.
 - Las palabras nuevas están pendientes de validar.
+
+## Ya revisado
+
+Facundo aprobó estos datos el 28 de diciembre de 2026. El número es el de [Datos para revisar](../../Doc/Datos%20para%20revisar.md), donde están las fuentes.
+
+- El Falcon 9 y los SAOCOM: 1.11 a 1.14.
+- El hielo y los pingüinos cerca del sur de Argentina: 1.4.
+- "Arriba" y "abajo", como dato de geografía: 1.3, 1.5 y 1.6. Los textos dicen "la punta de Sudamérica" y "casi toda Asia", porque una parte de cada una está en el otro hemisferio.
 
 ## Voces
 
