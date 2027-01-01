@@ -180,7 +180,7 @@ pytest
 
 Hay un workflow de GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) que corre en cada pull request a `main`: instala las dependencias, corre `pytest` y corre `python -m validador` sobre cada carpeta de `misiones/`. No llama al modelo ni usa secretos (los evals no corren en CI).
 
-No se pushea directo a `main` ni se mergea un PR con el CI en rojo. La rama todavía no se puede proteger (cuenta Free con repo privado); antes de aceptar misiones de otras personas hay que activar la protección real.
+`main` está protegida por una regla de GitHub, sin excepciones: no se pushea directo, y un PR se mergea solo con el CI en verde.
 
 ## Estructura del proyecto
 

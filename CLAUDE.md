@@ -99,10 +99,8 @@ Misiones del MVP.md.
     dejalo anotado en el resumen final para que Facundo decida.
 - El mensaje referencia el ticket (#N) o la spec que motivó el cambio.
 - El CI (GitHub Actions) corre pytest y el validador en cada PR a `main`.
-  No se pushea directo a `main` ni se mergea un PR con el CI en rojo. La
-  rama no se puede proteger en la cuenta Free con repo privado; antes de
-  aceptar misiones de otras personas hay que activar la protección real
-  (repo público o GitHub Pro).
+  `main` está protegida por una regla de GitHub, sin excepciones: no se
+  pushea directo, y un PR se mergea solo con el CI en verde.
 
 ## Agent skills
 
