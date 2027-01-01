@@ -111,3 +111,11 @@ These documents are in Spanish.
 
 - **Photos:** NASA and the U.S. Space Force. Each mission's `NOTAS.md` file lists its photos, credits and original links.
 - **Voices:** generated with [ElevenLabs](https://elevenlabs.io) on its free plan. The audio files may not be used commercially.
+
+## License
+
+- **Code:** [MIT](LICENSE).
+- **Mission texts, documents and original drawings:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Share and adapt them with credit, for non-commercial use.
+- **Photos and voices:** not covered by these licenses.
+
+[LICENCIAS.md](LICENCIAS.md) (in Spanish) lists which files fall under each one.

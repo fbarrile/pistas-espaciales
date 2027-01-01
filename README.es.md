@@ -233,3 +233,7 @@ El juego y las misiones viven en este mismo repo. `misiones/` tiene un paquete p
 - **"Falta la variable de entorno GEMINI_API_KEY"**: falta cargar el `.env` en esa terminal (ver Configuración).
 - **Modelo no encontrado**: indicá otro con `GEMINI_MODEL=otro-modelo python main.py`, o cambiá el que viene por defecto en [agents/client.py](agents/client.py). Los nombres vigentes están en [ai.google.dev/gemini-api/docs/models](https://ai.google.dev/gemini-api/docs/models).
 - **Error 429 o de cuota**: es el límite del plan gratuito. Esperá un rato y reintentá.
+
+## Licencias
+
+El código usa la licencia [MIT](LICENSE). Los textos de las misiones, los documentos y los dibujos propios usan [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es), sin uso comercial. Las fotos y las voces tienen sus propias condiciones. El detalle está en [LICENCIAS.md](LICENCIAS.md).
